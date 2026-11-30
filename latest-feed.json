@@ -1,16 +1,16 @@
 {
   "source": "verified-youtube-channel-uploads",
   "policy": "full-length-standard-title-no-shorts",
-  "generatedAt": "2026-11-27T20:49:40.407146Z",
+  "generatedAt": "2026-11-30T18:57:34.412159Z",
   "latest": {
-    "id": "1mcXhXn-VP0",
-    "contentType": "long-mix",
-    "artist": "Off The Hinges",
-    "title": "Knock Knock Who's There Mix",
-    "rawTitle": "Off The Hinges - Knock Knock Who's There Mix | Special Mix | NextGen Sessions",
-    "published": "2026-11-27T18:00:29Z",
-    "durationSeconds": 1458,
-    "url": "/mixes/",
+    "id": "iSebMrECDXs",
+    "contentType": "full-release",
+    "artist": "Reeko",
+    "title": "We Run Dat",
+    "rawTitle": "Reeko - We Run Dat | Dancehall 2026 | NextGen Sessions",
+    "published": "2026-11-30T18:00:11Z",
+    "durationSeconds": 270,
+    "url": "/releases/",
     "discoverySource": "youtube-channel-feed"
   }
 }

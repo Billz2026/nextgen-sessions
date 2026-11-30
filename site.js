@@ -132,6 +132,12 @@
   }
 
   latestVideoPlay?.addEventListener("click", loadLatestPlayer);
+  document.getElementById("latestWatchLink")?.addEventListener("click", event => {
+    if (!latestPlayer || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    loadLatestPlayer();
+    latestPlayer.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"center"});
+  });
   document.addEventListener("ngs:stop-hero", () => {
     if (!latestPlayerLoaded || !latestPlayer || !latestVideoPlay) return;
     latestPlayerLoaded = false;

@@ -193,7 +193,7 @@ for (const marker of [
   'fetchLiveChannelLatest()',
   'selectLongMixes',
   'selectAlbums',
-  'new URL("/api/latest?v=r7"',
+  'new URL("/api/latest?v=r8"',
 ]) {
   assert.ok(source.includes(marker), `Latest API source is missing: ${marker}`);
 }
@@ -342,7 +342,8 @@ async function simulateHomepageLinks(payloads) {
       // The page already loads the analytics script; avoid adding a DOM mock.
       return selector === 'script[src^="/site-metrics.js"]' || selector === 'script[src="/site-metrics.js"]' ? {} : null;
     },
-    getElementById(id) { return nodes[id] || null; }
+    getElementById(id) { return nodes[id] || null; },
+    addEventListener() {}
   };
   const fetch = async url => {
     const source = String(url).split("?")[0];
@@ -402,7 +403,7 @@ assert.equal(watchFallback.hero.attributes.target, "_blank", "YouTube links must
 assert.equal(watchFallback.hero.attributes.rel, "noopener noreferrer", "External Latest links must be safe");
 assert.equal(watchFallback.hero.textContent, "Watch latest release on YouTube");
 assert.ok(watchFallback.grid.includes('href="' + watchUrl + '"'), "Uncatalogued release cards must point at the correct video");
-assert.ok(watchFallback.grid.includes("Watch on YouTube"), "Uncatalogued release cards must be accurately labelled");
+assert.ok(watchFallback.grid.includes("Play here"), "Uncatalogued release cards must be accurately labelled");
 assert.ok(!watchFallback.grid.includes('href="/releases/"'), "No fresh upload should have a generic archive link");
 
 const albumFallback = await simulateHomepageLinks({
@@ -487,7 +488,7 @@ const syncing = await simulateHomepageLinks({
 });
 assert.equal(syncing.hero.href, "https://www.youtube.com/watch?v=UUUUUUUUUUU", "Keep fast public-upload hero discovery");
 assert.ok(syncing.grid.includes(deepLinkTrack.url), "Verified recent release must remain visible");
-assert.ok(!syncing.grid.includes(freshUncatalogued.id), "Recent-release grid must match the archive");
+assert.ok(syncing.grid.includes(freshUncatalogued.id), "Verified new public single must enter the recent-release grid before the archive refreshes");
 
 const conflicting = { ...genericFeedTrack, published: new Date(Date.now() - 100).toISOString(), title: "Wrong feed title", artist: "Wrong feed artist" };
 const canonical = await simulateHomepageLinks({

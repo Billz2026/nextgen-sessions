@@ -69,7 +69,7 @@ function trustedLatestFeedTitle(rawTitle) {
     title &&
     /NextGen Sessions/i.test(title) &&
     !BLOCKED_LATEST_TITLE.test(title) &&
-    (segments.length >= 3 || /\b(?:album|mash\s*up|mashup|riddim|mix|qawwali\s+nights?|desi\s+junction)\b/i.test(title))
+    (segments.length >= 3 || (segments.length >= 2 && /^(.*?)\s+[-–—]\s+(.+)$/.test(segments[0])) || /\b(?:album|mash\s*up|mashup|riddim|mix|qawwali\s+nights?|desi\s+junction)\b/i.test(title))
   );
 }
 
@@ -312,18 +312,22 @@ function combinedItems(releases, mixes, albums, liveItems = []) {
 
 export async function onRequestGet(context) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL("/api/latest?v=r7", context.request.url).toString());
+  const cacheKey = new Request(new URL("/api/latest?v=r8", context.request.url).toString());
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
-  const [releases, mixes, albums, liveLatest] = await Promise.all([
+  const [releases, mixes, albums, liveLatest, savedFeed] = await Promise.all([
     fetchReleaseCatalogue(context).catch(() => []),
     fetchMixCatalogue(context),
     fetchAlbumCatalogue(context),
-    fetchLiveChannelLatest().catch(() => null)
+    fetchLiveChannelLatest().catch(() => null),
+    fetchAssetJson(context, "/latest-feed.json", "r8").catch(() => null)
   ]);
 
-  const items = combinedItems(releases, mixes, albums, liveLatest ? [liveLatest] : []);
+  const saved = savedFeed?.source === "verified-youtube-channel-uploads" ? savedFeed.latest : null;
+  const verifiedSaved = saved && validVideoId(saved.id) && ["full-release", "album", "long-mix"].includes(saved.contentType) && releasedNow(saved) && safeTitle(saved) && Number(saved.durationSeconds) >= (saved.contentType === "long-mix" ? 600 : 181) ? saved : null;
+  const feedItems = [verifiedSaved, liveLatest].filter(Boolean).sort((a,b) => publishedTimestamp(b)-publishedTimestamp(a));
+  const items = combinedItems(releases, mixes, albums, feedItems);
   if (!items.length) {
     return jsonResponse({
       source: "latest-unavailable",
@@ -339,7 +343,7 @@ export async function onRequestGet(context) {
     releases,
     [],
     [],
-    liveLatest?.contentType === "full-release" ? [liveLatest] : []
+    feedItems.filter(item => item.contentType === "full-release")
   ).filter(item => item?.contentType === "full-release");
 
   const output = jsonResponse({

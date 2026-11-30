@@ -88,7 +88,7 @@
   function wireReleaseGrid(grid) {
     if (!grid) return;
     prepareReleaseCards(grid);
-    new MutationObserver(() => prepareReleaseCards(grid)).observe(grid,{childList:true});
+    new MutationObserver(() => { if (active && active.panel === players.get(grid) && !active.card.isConnected) stop(); prepareReleaseCards(grid); }).observe(grid,{childList:true});
     grid.addEventListener("click", e => {
       const card = e.target.closest("a.release-card");
       if (!card || !grid.contains(card) || !plainClick(e)) return;

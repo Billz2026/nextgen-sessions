@@ -59,3 +59,16 @@
 #ngsMixGrid{margin-top:22px}
 .ngs-shelf-close:focus-visible,.ngs-shelf-external:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:520px){.ngs-shelf-player{scroll-margin-top:90px;border-radius:12px}.ngs-shelf-player .media-label{padding:10px 12px}.ngs-card-play{width:40px;height:40px;right:7px;bottom:7px}.ngs-shelf-info{align-items:flex-start}.ngs-album-copy .ngs-album-play-link{font-size:.65rem}}
+
+/* Match the signature hero's restrained metallic frame and editorial spacing. */
+.ngs-shelf-player{border:1px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(140deg,#d4b66e,#846a35 34%,#b79851 70%,#705b32) border-box}
+.ngs-shelf-player .media-label strong{color:#e5c36d;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.ngs-shelf-player .video-frame{min-height:0}
+.ngs-shelf-info h3:focus{outline:none}
+.ngs-card-play,.ngs-album-play{background:linear-gradient(145deg,#ffe094,#d4a43d)}
+.ngs-mixes-section .release-grid{margin-top:0}
+.ngs-mixes-section .release-card,.ngs-album-card{border-radius:16px}
+.ngs-album-copy h3{font-weight:800}
+.ngs-album-copy .ngs-album-play-link{color:#e5c36d;text-decoration:none}
+.ngs-album-copy .ngs-album-play-link:hover{text-decoration:underline}
+@media(max-width:520px){.ngs-mixes-section .release-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ngs-mixes-section .release-meta{padding:10px}.ngs-mixes-section .release-meta h3{font-size:.93rem}.ngs-shelf-player .video-frame{min-height:200px}}

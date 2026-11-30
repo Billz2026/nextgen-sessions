@@ -138,7 +138,7 @@
     loadLatestPlayer();
     latestPlayer.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"center"});
   });
-  document.addEventListener("ngs:stop-hero", () => {
+  document.addEventListener?.("ngs:stop-hero", () => {
     if (!latestPlayerLoaded || !latestPlayer || !latestVideoPlay) return;
     latestPlayerLoaded = false;
     latestPlayer.classList.remove("is-loaded");
@@ -402,6 +402,8 @@
       trackTitle: String(release?.trackTitle || (artist && releaseTitle.startsWith(`${artist} – `) ? releaseTitle.slice(artist.length + 3) : releaseTitle)),
       group: String(release?.group || "").trim(),
       published,
+      durationSeconds,
+      discoverySource: String(release?.discoverySource || ""),
       url: releaseUrl
     };
   }
@@ -474,18 +476,19 @@
     // Keep the recent-release grid aligned with the published archive whenever the
     // complete catalogue is available. The hero may still preview a verified public
     // channel upload while the next catalogue build is pending.
-    const releaseCandidates = catalogueReleases.length
-      ? catalogueReleases
-      : [...apiReleases, ...(feedLatest?.contentType === "full-release" ? [feedLatest] : []), ...fallbackReleases];
+    const releaseCandidates = [...catalogueReleases, ...apiReleases, ...(feedLatest?.contentType === "full-release" ? [feedLatest] : []), ...fallbackReleases];
     const releases = uniqueHomepageReleases(mergeHomepageReleases(releaseCandidates.map(resolveRelease)));
 
     const apiLatest = normaliseHomepageRelease(apiPayload?.latest);
     const fallbackLatest = normaliseHomepageRelease(FALLBACK_LATEST);
-    const latest = [apiLatest, feedLatest, fallbackLatest, releases[0]]
+    let remembered = null;
+    try { remembered = normaliseHomepageRelease(JSON.parse(window.localStorage.getItem("ngs-verified-latest-v1") || "null")); } catch (_) {}
+    const latest = [apiLatest, feedLatest, fallbackLatest, releases[0], remembered]
       .filter(Boolean)
       .map(resolveRelease)
       .sort((a, b) => releaseTimestamp(b) - releaseTimestamp(a))[0] || FALLBACK_LATEST;
 
+    try { window.localStorage.setItem("ngs-verified-latest-v1", JSON.stringify(latest)); } catch (_) {}
     return { latest, releases };
   }
 
@@ -500,7 +503,7 @@
 
   if (latestPlayer || releaseGrid) {
     Promise.allSettled([
-      fetchJson("/api/latest?v=r7"),
+      fetchJson("/api/latest?v=r8"),
       fetchJson("/latest-feed.json?v=3"),
       fetchJson("/releases.json?v=latest-links1")
     ]).then(results => {

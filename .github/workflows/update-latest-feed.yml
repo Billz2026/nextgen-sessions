@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/update-latest-feed.yml"
       - "scripts/update-latest-feed.py"
+      - "functions/api/latest.js"
 
 permissions:
   contents: write

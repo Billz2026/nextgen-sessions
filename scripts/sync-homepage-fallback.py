@@ -104,10 +104,10 @@ def homepage_card(release: dict) -> str:
     shown_title = esc(display_title(release))
     published = esc(format_date(str(release.get("published", ""))))
     return (
-        f'<a class="release-card" href="{url}">'
+        f'<a class="release-card" data-video-id="{video_id}" href="{url}">'
         f'<img loading="lazy" decoding="async" src="/api/release-image?id={video_id}&amp;size=card" alt="{title} by {artist} release thumbnail">'
         '<div class="release-meta"><span class="tag">Official release</span>'
-        f'<h3>{shown_title}</h3><p>View release</p><span class="release-date">{published}</span>'
+        f'<h3>{shown_title}</h3><p>Play here</p><span class="release-date">{published}</span>'
         '</div></a>'
     )
 

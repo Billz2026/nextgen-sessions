@@ -96,7 +96,7 @@
       if (frame && frame.dataset.videoId !== next.id) {
         frame.dataset.videoId = next.id;
         frame.title = next.title;
-        frame.src = `https://www.youtube-nocookie.com/embed/${next.id}?rel=0&modestbranding=1&autoplay=1`;
+        frame.src = `https://www.youtube-nocookie.com/embed/${next.id}?rel=0&autoplay=1&playsinline=1`;
       }
       return;
     }
@@ -116,6 +116,7 @@
 
   function loadLatestPlayer() {
     if (!latestPlayer || latestPlayerLoaded) return;
+    document.dispatchEvent(new Event("ngs:hero-play"));
     const release = activeLatest || FALLBACK_LATEST;
     const frame = document.createElement("iframe");
     frame.dataset.videoId = validVideoId(release.id);
@@ -124,13 +125,26 @@
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
-    frame.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.videoId}?rel=0&modestbranding=1&autoplay=1`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.videoId}?rel=0&autoplay=1&playsinline=1`;
     latestPlayerLoaded = true;
     latestPlayer.classList.add("is-loaded");
     latestPlayer.replaceChildren(frame);
   }
 
   latestVideoPlay?.addEventListener("click", loadLatestPlayer);
+  document.getElementById("latestWatchLink")?.addEventListener("click", event => {
+    if (!latestPlayer || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    loadLatestPlayer();
+    latestPlayer.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"center"});
+  });
+  document.addEventListener("ngs:stop-hero", () => {
+    if (!latestPlayerLoaded || !latestPlayer || !latestVideoPlay) return;
+    latestPlayerLoaded = false;
+    latestPlayer.classList.remove("is-loaded");
+    latestPlayer.replaceChildren(latestVideoPlay);
+    updateLatestPlayer(activeLatest || FALLBACK_LATEST);
+  });
   latestVideoThumbnail?.addEventListener("error", () => {
     const id = validVideoId(activeLatest?.id || FALLBACK_LATEST.id);
     const stage = latestVideoThumbnail.dataset.fallbackStage || "proxy";
@@ -259,12 +273,12 @@
     const destination = latestDestination(release);
     const onYoutube = destination.startsWith("https://www.youtube.com/watch?v=");
     return `
-      <a class="release-card" href="${escapeHtml(destination)}"${onYoutube ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+      <a class="release-card" data-video-id="${id}" href="${escapeHtml(destination)}"${onYoutube ? ' target="_blank" rel="noopener noreferrer"' : ""}>
         <img loading="lazy" decoding="async" src="/api/release-image?id=${encodeURIComponent(release.id)}&size=card" alt="${title} release thumbnail">
         <div class="release-meta">
           <span class="tag">Official release</span>
           <h3>${title}</h3>
-          <p>${onYoutube ? "Watch on YouTube" : "View release"}</p>
+          <p>Play here</p>
           ${date ? `<span class="release-date">${escapeHtml(date)}</span>` : ""}
         </div>
       </a>`;

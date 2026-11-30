@@ -32,7 +32,7 @@ MIX_HINT = re.compile(r"\b(mash\s*up|mashup|riddim|mix|qawwali\s+nights?|desi\s+
 ALBUM_HINT = re.compile(r"\balbum\b", re.IGNORECASE)
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 SEPARATOR = re.compile(r"^(.*?)\s+[-–—]\s+(.+)$")
-UA = "Mozilla/5.0 (compatible; NextGenSessionsLatestFeed/2.0)"
+UA = "Mozilla/5.0 (compatible; NextGenSessionsLatestFeed/2.1)"
 
 
 def request_text(url: str, timeout: int = 25) -> str:

@@ -6,17 +6,22 @@
   const releaseGrid = document.getElementById("releaseGrid");
   const albumGrid = document.querySelector(".ngs-album-grid");
   let active = null;
-  const players = new Map();
+  let sharedPanel = null;
+  const dockStyle = document.createElement("style");
+  dockStyle.textContent = `.ngs-docked-player.ngs-shelf-player{position:fixed;z-index:10000;right:18px;bottom:18px;width:min(420px,calc(100vw - 36px));max-width:none;margin:0;max-height:calc(100dvh - 36px);overflow:auto;box-shadow:0 16px 60px #000c;border-radius:16px}.ngs-docked-player.ngs-shelf-player .video-frame{position:relative;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;padding:0}.ngs-docked-player .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ngs-docked-player .media-label{gap:8px;padding:10px 12px}.ngs-docked-player .media-label strong{flex:1;font-size:.68rem}.ngs-docked-player .ngs-shelf-expand,.ngs-docked-player .ngs-shelf-close{background:#24221e;border:1px solid #655536;border-radius:8px;color:#e6cf9a;min-height:36px;padding:6px 10px;font:inherit;font-size:.75rem;cursor:pointer}.ngs-docked-player .ngs-shelf-info{padding:12px 16px;gap:6px}.ngs-docked-player .ngs-shelf-info h3{font-size:1rem;margin:4px 0}.ngs-docked-player .ngs-shelf-links{gap:10px}.ngs-docked-player.ngs-expanded{width:min(820px,calc(100vw - 36px))}.ngs-docked-player .ngs-shelf-expand:focus-visible{outline:2px solid white;outline-offset:2px}@media(max-width:600px){.ngs-docked-player.ngs-shelf-player{right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:min(420px,calc(100vw - 16px));max-height:calc(100dvh - 16px)}.ngs-docked-player.ngs-expanded{width:calc(100vw - 16px)}.ngs-docked-player .ngs-shelf-info{padding:8px 12px}.ngs-docked-player .ngs-shelf-links a{min-height:32px}}`;
+  document.head.append(dockStyle);
   function playerFor(grid) {
-    if (players.has(grid)) return players.get(grid);
+    if (sharedPanel) return sharedPanel;
     const panel = document.createElement("section");
     panel.className = "ngs-shelf-player media-shell";
     panel.hidden = true;
     panel.setAttribute("aria-label", "NextGen Sessions player");
-    panel.innerHTML = '<div class="media-label"><strong>NextGen Sessions · Player</strong><button class="ngs-shelf-close" type="button">Close player ×</button></div><div class="video-frame"></div><div class="ngs-shelf-info"><div><p class="eyebrow" data-player-kind></p><h3 data-player-title tabindex="-1"></h3><p data-player-artist></p></div><div class="ngs-shelf-links"><a class="button button-secondary" data-player-details hidden>Release details</a><a class="ngs-shelf-external" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div></div>';
-    grid.before(panel);
+    panel.innerHTML = '<div class="media-label"><strong>Now playing · NextGen Sessions</strong><button class="ngs-shelf-expand" type="button" aria-pressed="false">Expand</button><button class="ngs-shelf-close" type="button">Close ×</button></div><div class="video-frame"></div><div class="ngs-shelf-info"><div><p class="eyebrow" data-player-kind></p><h3 data-player-title tabindex="-1"></h3><p data-player-artist></p></div><div class="ngs-shelf-links"><a class="button button-secondary" data-player-details hidden>Release details</a><a class="ngs-shelf-external" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div></div>';
+    document.body.append(panel);
+    panel.classList.add("ngs-docked-player");
+    panel.querySelector(".ngs-shelf-expand").addEventListener("click", e => { const expanded = panel.classList.toggle("ngs-expanded"); e.currentTarget.textContent = expanded ? "Dock" : "Expand"; e.currentTarget.setAttribute("aria-pressed", String(expanded)); });
     panel.querySelector(".ngs-shelf-close").addEventListener("click", () => stop(true));
-    players.set(grid, panel);
+    sharedPanel = panel;
     return panel;
   }
   function stop(restoreFocus = false) {
@@ -53,10 +58,11 @@
     active = {panel,card,trigger};
     import('/listening-library.js').then(m=>m.recordListening({id:data.id,title:[data.artist,data.title].filter(Boolean).join(' — ')})).catch(()=>{});
     panel.hidden = false;
-    panel.querySelector("[data-player-title]").focus({preventScroll:true});
-    panel.scrollIntoView({behavior:reduced() ? "instant" : "smooth",block:"start"});
+
   }
   document.addEventListener("ngs:hero-play", () => stop());
+  document.addEventListener("ngs:play-docked", e => { const d = e.detail; if (d && d.card && d.trigger) play(null,d.card,d.trigger,d); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && active && !e.defaultPrevented) stop(true); });
   function videoFromImage(card) {
     const image = card.querySelector("img");
     if (!image) return "";
@@ -89,7 +95,7 @@
   function wireReleaseGrid(grid) {
     if (!grid) return;
     prepareReleaseCards(grid);
-    new MutationObserver(() => { if (active && active.panel === players.get(grid) && !active.card.isConnected) stop(); prepareReleaseCards(grid); }).observe(grid,{childList:true});
+    new MutationObserver(() => { prepareReleaseCards(grid); }).observe(grid,{childList:true});
     grid.addEventListener("click", e => {
       const card = e.target.closest("a.release-card");
       if (!card || !grid.contains(card) || !plainClick(e)) return;

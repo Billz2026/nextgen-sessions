@@ -83,6 +83,16 @@
   function standardizeFooter() {
     const footerLinks = document.querySelector(".footer-links");
     if (!footerLinks) return;
+    // Preserve homepage-specific catalogue controls in the approved dashboard.
+    if (document.body.classList.contains("ngs-dashboard-2027")) {
+      if (!footerLinks.querySelector('a[href="/privacy/"]')) {
+        const privacy = document.createElement("a");
+        privacy.href = "/privacy/";
+        privacy.textContent = "Privacy";
+        footerLinks.append(privacy);
+      }
+      return;
+    }
 
     const links = [
       { label: "Artists", href: "/artists/" },

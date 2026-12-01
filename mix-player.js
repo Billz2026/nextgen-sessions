@@ -158,6 +158,7 @@
       page.prepend(section);
     }
 
+    const hero=page?.querySelector(".mix-detail-hero");const art=hero?.querySelector(".mix-detail-art img");if(art&&hero)hero.style.setProperty("--collection-art","url("+JSON.stringify(art.getAttribute("src"))+")");
     const originalPoster = player.querySelector("[data-mix-play] img");
     const state = {
       kind: String(player.dataset.kind || "").trim(),
@@ -218,6 +219,15 @@
       experience.append(player, selector);
     }
 
+    const selector=experience.querySelector(".mix-selector");
+    if(selector&&!selector.querySelector(".mix-selector-info")){
+      const info=document.createElement("div");info.className="mix-selector-info";
+      const heading=document.createElement("strong");heading.textContent="About this collection";
+      const desc=document.createElement("p");desc.textContent=page?.querySelector(".mix-description")?.textContent||"Explore the NextGen Sessions collection.";
+      const help=document.createElement("p");help.textContent="Choose a recording to play. Use the heart to save it to your personal library.";
+      const link=document.createElement("a");link.href="/library/";link.textContent="Open My Library";
+      info.append(heading,desc,help,link);selector.append(info);
+    }
     const optionsRoot =
       experience.querySelector("[data-mix-options]") || document;
     const actionLabel = String(

@@ -255,6 +255,7 @@
       kicker.textContent = status;
       title.textContent = state.title;
       youtubeLink.href = getYouTubeUrl(state.kind, state.id);
+      const note=section?.querySelector(".mix-listen-note"); if(note) note.textContent="Playback uses YouTube’s privacy-enhanced player.";
       youtubeLink.setAttribute("aria-label", `Open ${state.title} on YouTube`);
     }
 

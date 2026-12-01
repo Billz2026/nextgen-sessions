@@ -126,8 +126,8 @@ body.ngs-dashboard-2027::before{content:"";position:fixed;inset:0;pointer-events
 
 /* Artist submissions: same grid footprint, authentic studio photography. */
 .ngs-dashboard-2027 .dash-quick .dash-label h2{font-size:clamp(.85rem,1.05vw,1.15rem);font-weight:750;letter-spacing:-.025em;line-height:1.2;text-transform:none}
-.ngs-dashboard-2027 .dash-tile.dash-submit{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#17120eef 0%,#17120ebd 65%,#17120e65),url("/assets/submit-studio.jpg") 72% 48%/cover,#211a12;border-color:#b18b4d}
-.ngs-dashboard-2027 .dash-tile.dash-submit:hover{background:linear-gradient(90deg,#21170de8,#21170d7a),url("/assets/submit-studio.jpg") 72% 48%/cover,#211a12;border-color:#e5c478}
+.ngs-dashboard-2027 .dash-tile.dash-submit{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#17120eef 0%,#17120ebd 65%,#17120e65),url("https://images.pexels.com/photos/4988132/pexels-photo-4988132.jpeg?auto=compress&w=640") 72% 48%/cover,#211a12;border-color:#b18b4d}
+.ngs-dashboard-2027 .dash-tile.dash-submit:hover{background:linear-gradient(90deg,#21170de8,#21170d7a),url("https://images.pexels.com/photos/4988132/pexels-photo-4988132.jpeg?auto=compress&w=640") 72% 48%/cover,#211a12;border-color:#e5c478}
 .ngs-dashboard-2027 .dash-submit strong{color:#f4d38b}.ngs-dashboard-2027 .dash-submit small{color:#e4d9c5}.ngs-dashboard-2027 .dash-submit .dash-for-artists{font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:#d5b578;font-weight:800;margin:0 0 4px}
 .ngs-dashboard-2027 .dash-submit:focus-visible{outline:2px solid #e5c478;outline-offset:2px}
 @media(max-width:1100px){.ngs-dashboard-2027 .dash-submit{gap:6px;padding:7px}.ngs-dashboard-2027 .dash-submit strong{font-size:13px}.ngs-dashboard-2027 .dash-submit .dash-for-artists{display:block;font-size:.52rem}}

@@ -346,7 +346,7 @@
         );
         if (!items.length) return;
 
-        const selectedId = hasInteracted ? state.id : items[0].id;
+        const selectedId = hasInteracted ? state.id : (new URLSearchParams(location.search).get("mix") || items[0].id);
         const selected =
           items.find((item) => item.id === selectedId) || items[0];
         optionsRoot.replaceChildren(

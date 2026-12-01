@@ -234,6 +234,39 @@ try {
       assert.equal(new URL(page.url()).hash,"#genre-artists-title");
       console.log("PASS: "+viewport.label+" "+slug+" catalogue, layout and navigation");
     }
+    await page.goto(site+"/library/",{waitUntil:"domcontentloaded"});
+    const library=page.locator("#listening-library");
+    await library.waitFor();
+    const recent=library.locator("[data-library-recent] .library-item");
+    await recent.first().waitFor();
+    assert.ok(await recent.count()>=2,"Actual previous player openings must populate library");
+    const first=await recent.nth(0).getAttribute("data-library-id"), second=await recent.nth(1).getAttribute("data-library-id");
+    await recent.nth(0).getByRole("button",{name:"Save favourite",exact:true}).click();
+    await recent.nth(0).getByRole("button",{name:"Add to queue",exact:true}).click();
+    await recent.nth(1).getByRole("button",{name:"Add to queue",exact:true}).click();
+    const queue=library.locator("[data-library-queue] .library-item");
+    assert.equal(await queue.count(),2);
+    await queue.nth(1).getByRole("button",{name:"Move up",exact:true}).click();
+    assert.equal(await queue.first().getAttribute("data-library-id"),second);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await queue.first().waitFor();
+    assert.equal(await queue.first().getAttribute("data-library-id"),second);
+    assert.equal(await library.locator("[data-library-favorites] .library-item").first().getAttribute("data-library-id"),first);
+    await library.locator("[data-play-next]").click();
+    assert.equal(await queue.count(),1);
+    assert.equal(await library.locator("[data-library-frame] iframe").count(),1);
+    assert.ok((await library.locator("[data-library-frame] iframe").getAttribute("src")).includes("/embed/"+second+"?"));
+    await library.locator("[data-close-player]").click();
+    assert.equal(await library.locator("[data-library-frame] iframe").count(),0);
+    await library.locator("[data-clear-recent]").click();
+    assert.equal(await recent.count(),0);
+    assert.equal(await queue.count(),1);
+    await library.locator("[data-clear-favorites]").click();
+    await library.locator("[data-clear-queue]").click();
+    assert.equal(await queue.count(),0);
+    assert.ok(await library.locator("[data-play-next]").isDisabled());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": library overflow");
+    console.log("PASS: "+viewport.label+" library history, favourites, queue, persistence and player");
     await page.close();
   }
 } finally {

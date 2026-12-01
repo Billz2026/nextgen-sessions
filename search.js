@@ -20,6 +20,13 @@
   let items = [];
   let activeFilter = "all";
   let activeResultIndex = -1;
+  let library=null; const valid=id=>/^[A-Za-z0-9_-]{11}$/.test(id||""); let playingId="";
+  const player=document.getElementById("ngs-search-player");
+  function paintSaves(){for(const b of resultsNode.querySelectorAll("[data-search-save]")){const saved=!!library?.isFavourite(b.dataset.searchSave);b.setAttribute("aria-pressed",String(saved));b.textContent=saved?"♥":"♡";b.title=saved?"Remove from My Library":"Save to My Library";b.setAttribute("aria-label",b.title+" — "+b.dataset.title);}}
+  function closePlayer(){if(!player)return;player.querySelector("[data-search-frame]").replaceChildren();player.hidden=true;playingId="";page.classList.remove("has-search-player");}
+  player?.querySelector("[data-search-close]").addEventListener("click",closePlayer);document.addEventListener("ngs-search-clear",closePlayer);
+  function playItem(id,title){if(!player||!valid(id))return;document.dispatchEvent(new CustomEvent("ngs-search-play"));const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";frame.title=title;frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";player.querySelector("[data-search-frame]").replaceChildren(frame);player.querySelector("[data-search-playing]").textContent=title;player.hidden=false;page.classList.add("has-search-player");playingId=id;library?.recordListening({id,title});}
+  import("/listening-library.js").then(m=>{library=m;paintSaves();}).catch(()=>{});window.addEventListener("storage",paintSaves);
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -85,12 +92,12 @@
 
   function resultCard(item) {
     const labels = TYPE_LABELS[item.type] || ["Results", "Result"];
-    return `<a class="search-result-card" href="${escapeHtml(item.url)}" data-search-result data-track="search_result_open" data-track-label="${escapeHtml(item.type)}">
+    const title=[item.subtitle,item.title].filter(Boolean).join(" — ");const playable=valid(item.videoId);return `<article class="search-result-row"><a class="search-result-card" href="${escapeHtml(item.url)}" data-search-result data-track="search_result_open" data-track-label="${escapeHtml(item.type)}">
       ${item.thumbnail?'<img class="search-art" src="'+escapeHtml(item.thumbnail)+'" alt="" loading="lazy">':'<span class="search-art search-art-placeholder" aria-hidden="true">♫</span>'}<div class="search-result-copy"><span class="search-result-type">${escapeHtml(labels[1])}</span>
       <strong>${escapeHtml(item.title)}</strong>
       <small>${escapeHtml(item.subtitle || "NextGen Sessions")}</small>
       </div><span class="search-arrow" aria-hidden="true">›</span>
-    </a>`;
+    </a>${playable?`<div class="search-actions">${player?`<button type="button" data-search-play="${escapeHtml(item.videoId)}" data-title="${escapeHtml(title)}" aria-label="Play ${escapeHtml(title)}" title="Play">▶</button>`:""}<button type="button" data-search-save="${escapeHtml(item.videoId)}" data-title="${escapeHtml(title)}" aria-pressed="false" aria-label="Save ${escapeHtml(title)} to My Library">♡</button></div>`:""}</article>`;
   }
 
   function emptyState(query) {
@@ -135,7 +142,7 @@
     const grouped = new Map(TYPE_ORDER.map((type) => [type, []]));
     for (const match of matches.slice(1)) grouped.get(match.item.type)?.push(match.item);
 
-    const perGroupLimit = activeFilter === "all" ? 8 : 30;
+    const perGroupLimit = Infinity;
     const sections = [`<section class="search-best"><h3>Closest match</h3>${resultCard(matches[0].item)}</section>`];
     for (const type of TYPE_ORDER) {
       const group = grouped.get(type) || [];
@@ -149,7 +156,7 @@
       </section>`);
     }
 
-    resultsNode.innerHTML = sections.join("");
+    resultsNode.innerHTML = sections.join("");paintSaves();
     statusNode.textContent = `${matches.length} matching item${matches.length === 1 ? "" : "s"}`;
   }
 
@@ -191,6 +198,7 @@
   });
 
   resultsNode.addEventListener("click", (event) => {
+    const play=event.target.closest("[data-search-play]"),save=event.target.closest("[data-search-save]");if(play){playItem(play.dataset.searchPlay,play.dataset.title);return;}if(save){if(!library){statusNode.textContent="Library is loading. Try again.";return;}const saved=library.toggleFavourite({id:save.dataset.searchSave,title:save.dataset.title});paintSaves();statusNode.textContent=saved===null?"Unable to save on this browser":saved?"Saved to My Library":"Removed from My Library";return;}
     const shortcut = event.target.closest("[data-search-shortcut]");
     if (!shortcut) return;
     input.value = shortcut.dataset.searchShortcut || "";
@@ -229,12 +237,12 @@
       const paths={grime:"grime-mashup-series-1","hip-hop":"hip-hop-mashup-series-1","uk-rap":"uk-rap-mashup-series-1",dancehall:"dancehall-mashups",summer:"sound-of-summer",bhangra:"desi-mixes",other:"special-mixes"};
       const art=id=>"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
       const releases=new Map((r.releases||[]).map(x=>[x.url,x]));
-      const portraits={"/artists/alia-bleu/":"/assets/artists/alia-bleu-card.webp?v=20260805-alia7","/artists/alonzo-ray/":"/assets/artists/alonzo-ray-card.webp?v=20260805-alonzo6","/artists/arif-sial/":"/assets/artists/arif-sial-portrait-hd.webp","/artists/asif-sultaan/":"/assets/artists/asif-sultaan-portrait-final.webp?v=20260805-asif-final1","/artists/brix-knox/":"/assets/artists/brix-knox-portrait.webp","/artists/darian-gayle/":"/assets/artists/darian-gayle-card.webp?v=20260806-darian6","/artists/dean-lawson/":"/assets/artists/dean-lawson-portrait.webp","/artists/deon-creed/":"/assets/artists/deon-creed-card.webp?v=20260805-deon5","/artists/jahmari-danza/":"/assets/artists/jahmari-danza-card.webp?v=20260806-jahmari1","/artists/javon-ranks/":"/assets/artists/javon-ranks-card.webp?v=20260806-javon1","/artists/jay-starks/":"/assets/artists/jay-starks-portrait-approved.webp?v=20260805-jay4","/artists/karvell-reign/":"/assets/artists/karvell-reign-card.webp?v=20260806-karvell1","/artists/kastro/":"/assets/artists/kastro-card.webp?v=20260806-kastro1","/artists/keisha/":"/assets/artists/keisha-card.webp?v=20260806-keisha1","/artists/kemar-ranka/":"/assets/artists/kemar-ranka-portrait.webp?v=20260805-kemar4","/artists/kemarco/":"/assets/artists/kemarco-card.webp","/artists/killa-k/":"/assets/artists/killa-k-card.webp?v=20260807-killak1","/artists/leila-nour/":"/assets/artists/leila-nour-card.webp?v=20260807-leila1","/artists/mace-k/":"/assets/artists/mace-k-card.webp?v=20260807-mace1","/artists/manny-virk/":"/assets/artists/manny-virk-card.webp?v=20260807-manny1","/artists/mariana-lo/":"/assets/artists/mariana-lo-card.webp?v=20260807-mariana1","/artists/marlo-saint/":"/assets/artists/marlo-saint-card.webp?v=20260805-marlo2","/artists/nyah-rae/":"/assets/artists/nyah-rae-card.webp?v=20260807-nyah1","/artists/omari-v/":"/assets/artists/omari-v-card.webp","/artists/rafe/":"/assets/artists/rafe-card.webp?v=20260807-rafe1","/artists/ragga-blaze/":"/assets/artists/ragga-blaze-card.webp?v=20260807-ragga1","/artists/reeko/":"/assets/artists/reeko-card.webp?v=20260805-reeko6","/artists/reiss/":"/assets/artists/reiss-card.webp?v=20260805-reiss4","/artists/rell-danja/":"/assets/artists/rell-danja-card.webp?v=20260804-rell1","/artists/renz-cole/":"/assets/artists/renz-cole-card.webp?v=20260805-renz6","/artists/rudii-marka/":"/assets/artists/rudii-marka-card.webp?v=20260805-rudii6","/artists/voss-carter/":"/assets/artists/voss-carter-card.webp?v=20260807-final3","/artists/yung-tafari/":"/assets/artists/yung-tafari-card.webp?v=20260807-final3","/artists/zara-veli/":"/assets/artists/zara-veli-card.webp?v=20260807-final3","/artists/zion-daley/":"/assets/artists/zion-daley-portrait.webp?v=20260824-zion1"};items=(payload.items||[]).map(x=>({...x,thumbnail:releases.has(x.url)?art(releases.get(x.url).id):portraits[x.url]||x.thumbnail}));
-      items.push(...(a.albums||[]).map(x=>({type:"album",title:x.albumTitle,subtitle:x.artist,url:"/albums/view/?id="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published})));
-      items.push(...(m.mixes||[]).filter(x=>paths[x.collection]).map(x=>({type:"mix",title:x.title,subtitle:"Full-length mix",url:"/mixes/"+paths[x.collection]+"/?mix="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published,keywords:[x.name,x.collection]})));
+      const portraits={"/artists/alia-bleu/":"/assets/artists/alia-bleu-card.webp?v=20260805-alia7","/artists/alonzo-ray/":"/assets/artists/alonzo-ray-card.webp?v=20260805-alonzo6","/artists/arif-sial/":"/assets/artists/arif-sial-portrait-hd.webp","/artists/asif-sultaan/":"/assets/artists/asif-sultaan-portrait-final.webp?v=20260805-asif-final1","/artists/brix-knox/":"/assets/artists/brix-knox-portrait.webp","/artists/darian-gayle/":"/assets/artists/darian-gayle-card.webp?v=20260806-darian6","/artists/dean-lawson/":"/assets/artists/dean-lawson-portrait.webp","/artists/deon-creed/":"/assets/artists/deon-creed-card.webp?v=20260805-deon5","/artists/jahmari-danza/":"/assets/artists/jahmari-danza-card.webp?v=20260806-jahmari1","/artists/javon-ranks/":"/assets/artists/javon-ranks-card.webp?v=20260806-javon1","/artists/jay-starks/":"/assets/artists/jay-starks-portrait-approved.webp?v=20260805-jay4","/artists/karvell-reign/":"/assets/artists/karvell-reign-card.webp?v=20260806-karvell1","/artists/kastro/":"/assets/artists/kastro-card.webp?v=20260806-kastro1","/artists/keisha/":"/assets/artists/keisha-card.webp?v=20260806-keisha1","/artists/kemar-ranka/":"/assets/artists/kemar-ranka-portrait.webp?v=20260805-kemar4","/artists/kemarco/":"/assets/artists/kemarco-card.webp","/artists/killa-k/":"/assets/artists/killa-k-card.webp?v=20260807-killak1","/artists/leila-nour/":"/assets/artists/leila-nour-card.webp?v=20260807-leila1","/artists/mace-k/":"/assets/artists/mace-k-card.webp?v=20260807-mace1","/artists/manny-virk/":"/assets/artists/manny-virk-card.webp?v=20260807-manny1","/artists/mariana-lo/":"/assets/artists/mariana-lo-card.webp?v=20260807-mariana1","/artists/marlo-saint/":"/assets/artists/marlo-saint-card.webp?v=20260805-marlo2","/artists/nyah-rae/":"/assets/artists/nyah-rae-card.webp?v=20260807-nyah1","/artists/omari-v/":"/assets/artists/omari-v-card.webp","/artists/rafe/":"/assets/artists/rafe-card.webp?v=20260807-rafe1","/artists/ragga-blaze/":"/assets/artists/ragga-blaze-card.webp?v=20260807-ragga1","/artists/reeko/":"/assets/artists/reeko-card.webp?v=20260805-reeko6","/artists/reiss/":"/assets/artists/reiss-card.webp?v=20260805-reiss4","/artists/rell-danja/":"/assets/artists/rell-danja-card.webp?v=20260804-rell1","/artists/renz-cole/":"/assets/artists/renz-cole-card.webp?v=20260805-renz6","/artists/rudii-marka/":"/assets/artists/rudii-marka-card.webp?v=20260805-rudii6","/artists/voss-carter/":"/assets/artists/voss-carter-card.webp?v=20260807-final3","/artists/yung-tafari/":"/assets/artists/yung-tafari-card.webp?v=20260807-final3","/artists/zara-veli/":"/assets/artists/zara-veli-card.webp?v=20260807-final3","/artists/zion-daley/":"/assets/artists/zion-daley-portrait.webp?v=20260824-zion1"};items=(payload.items||[]).map(x=>({...x,videoId:releases.get(x.url)?.id,thumbnail:releases.has(x.url)?art(releases.get(x.url).id):portraits[x.url]||x.thumbnail}));
+      items.push(...(a.albums||[]).map(x=>({type:"album",videoId:x.id,title:x.albumTitle,subtitle:x.artist,url:"/mixes/full-albums/?mix="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published})));
+      items.push(...(m.mixes||[]).filter(x=>paths[x.collection]).map(x=>({type:"mix",videoId:x.id,title:x.title,subtitle:"Full-length mix",url:"/mixes/"+paths[x.collection]+"/?mix="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published,keywords:[x.name,x.collection]})));
 
       render();
-      if (initialQuery) input.focus();
+      if (initialQuery && !input.closest("[hidden]")) input.focus();
     })
     .catch(() => {
       statusNode.textContent = "Search is temporarily unavailable";

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Real Chromium smoke test; this catches CSS regressions a source-only test misses.
 import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const site = process.env.NGS_PREVIEW_ORIGIN || "http://127.0.0.1:8765";
@@ -13,6 +14,29 @@ const pages = [
   { width: 1920, height: 1080, label: "widescreen" },
   { width: 1692, height: 755, label: "user desktop" },
 ];
+
+
+const previewDir = process.env.NGS_SCREENSHOT_DIR;
+if (previewDir) await mkdir(previewDir, { recursive: true });
+async function capture(page, viewport, name) {
+  if (!previewDir) return;
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (const img of document.images) {
+      if (img.getBoundingClientRect().width > 0 && img.getBoundingClientRect().height > 0) img.loading = "eager";
+    }
+  });
+  await page.evaluate(async () => {
+    const images = [...document.images].filter(img=>img.getBoundingClientRect().width>0 && img.getBoundingClientRect().height>0);
+    await Promise.race([Promise.allSettled(images.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,8000))]);
+    window.scrollTo(0,0);
+  });
+  const stem = previewDir + "/" + name + "-" + viewport.width + "x" + viewport.height;
+  await page.screenshot({path:stem+".png",animations:"disabled"});
+  if(name==="dancehall" || viewport.width<1000) await page.screenshot({path:stem+"-full.png",fullPage:true,animations:"disabled"});
+  const missing = await page.evaluate(()=>[...document.images].filter(i=>i.getBoundingClientRect().width>0 && i.getBoundingClientRect().height>0 && !i.naturalWidth).map(i=>({src:i.currentSrc||i.src,alt:i.alt})));
+  await writeFile(stem+"-artwork.json",JSON.stringify({viewport,missing,source:page.url()},null,2));
+}
 
 try {
   for (const viewport of pages) {
@@ -64,6 +88,7 @@ try {
       assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
     }
     if (viewport.width >= 1000) { const layout = await page.evaluate(() => ({height:innerHeight,scrollHeight:document.documentElement.scrollHeight,footerBottom:document.querySelector(".site-footer").getBoundingClientRect().bottom,sections:[...document.querySelectorAll(".site-header,main > .hero,main > #genres,.site-footer")].map(el=>({name:el.className || el.id,height:el.getBoundingClientRect().height,top:el.getBoundingClientRect().top}))})); assert.ok(layout.scrollHeight <= layout.height + 2 && layout.footerBottom <= layout.height + 2, viewport.label + ": complete dashboard must fit without clipping " + JSON.stringify(layout)); }
+    await capture(page, viewport, "homepage");
     await page.locator("#dashAlbumSpotlight .ngs-album-link").click();
     assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
     await page.locator("[data-ngs-albums] .ngs-shelf-player:not([hidden]) iframe").waitFor();
@@ -172,6 +197,7 @@ try {
     assert.equal(await division.locator(".genre-release-card").count(),8);
     assert.equal(await division.locator(".genre-artist-card").count(),Number(await division.locator("[data-hub-artist-count]").textContent()));
     for(const tile of await division.locator(".division-quick a").all()){const b=await tile.boundingBox();assert.ok(b&&b.height>=44&&b.width>=44);}
+    await capture(page, viewport, "dancehall");
     await division.locator('.division-quick a[href="#genre-artists-title"]').click();
     assert.equal(new URL(page.url()).hash,"#genre-artists-title");
     if(viewport.width===390){

@@ -156,6 +156,24 @@ try {
     await page.locator("[data-archive-close]").click();
     assert.equal(await page.locator(".archive-release-player").count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),viewport.label+": archive overflow");
+    await page.goto(site + "/genres/dancehall/", {waitUntil:"domcontentloaded"});
+    const division = page.locator(".ngs-division-2027");
+    await division.waitFor();
+    assert.equal(await division.locator(".division-quick a").count(),4);
+    assert.equal(await division.locator(".division-project").count(),2);
+    const expected = await page.evaluate(async () => {
+      const [r,a,m] = await Promise.all(["releases","albums","mixes"].map(async key => (await (await fetch("/"+key+".json")).json())[key]));
+      const latest = items => items.filter(x=>Date.parse(x.published)<=Date.now()).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published))[0];
+      return {release:r.find(x=>x.group==="Dancehall"),album:latest(a.filter(x=>/\\bdancehall\\b/i.test(x.rawTitle||"")&&x.albumTitle&&x.artist)),mix:latest(m.filter(x=>x.collection==="dancehall"))};
+    });
+    await page.waitForFunction(x=>document.querySelector("[data-division-album-title]").textContent===x.album.albumTitle && document.querySelector("[data-division-mix-title]").textContent===x.mix.title && document.querySelector("[data-genre-latest-link]").getAttribute("href")===x.release.url,expected);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": Dancehall overflow");
+    assert.equal(await division.locator(".genre-release-card").count(),8);
+    assert.equal(await division.locator(".genre-artist-card").count(),Number(await division.locator("[data-hub-artist-count]").textContent()));
+    for(const tile of await division.locator(".division-quick a").all()){const b=await tile.boundingBox();assert.ok(b&&b.height>=44&&b.width>=44);}
+    await division.locator('.division-quick a[href="#genre-artists-title"]').click();
+    assert.equal(new URL(page.url()).hash,"#genre-artists-title");
+    console.log("PASS: "+viewport.label+" Dancehall layout, catalogue and navigation");
     await page.close();
   }
 } finally {

@@ -33,7 +33,7 @@ CTR_METADATA = {
     },
     "mixes/dancehall-mashups/index.html": {
         "title": "Dancehall Mix 2026 | Mashup Series | NextGen Sessions",
-        "description": "Play three Dancehall Mashup mixes from 2026, including the 1-hour Gullyside Takeover. Discover original NextGen dancehall releases and artists.",
+        "description": "Play the growing Dancehall Mashup series, including Gullyside Takeover and Bruk Out. Discover original NextGen dancehall releases and artists.",
     },
 }
 

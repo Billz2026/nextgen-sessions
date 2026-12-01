@@ -33,6 +33,7 @@
       });
     }
     spot.replaceChildren(clone);
+    if (image) spot.closest(".dash-album").style.setProperty("--dash-album-art", `url("${image.src.replace(/["\\]/g, "")}")`);
   }
   sync();
   new MutationObserver(sync).observe(shelf, {childList:true});
@@ -54,11 +55,14 @@
   });
   function openAnchor() {
     const id = location.hash.slice(1);
+    if (id === "about" || id === "music-catalogue") { const panel = document.getElementById(id); if (panel) { panel.open = true; panel.scrollIntoView(); } }
     if (["releases","featured-artists","mixes","ngs-albums-title"].includes(id)) {
       catalogue.open = true;
       document.getElementById(id)?.scrollIntoView();
     }
   }
+  document.querySelectorAll("[data-dash-open]").forEach(link => link.addEventListener("click", () => { const panel = document.getElementById(link.dataset.dashOpen); if (panel) panel.open = true; }));
+  document.querySelectorAll(".dash-portrait").forEach(img => img.addEventListener("error", () => { if (img.closest(".dash-division")?.getAttribute("href") === "/genres/reggae-lovers-rock/" && !img.dataset.fallback) { img.dataset.fallback = "1"; img.src = "/assets/artists/omari-v-card.webp"; } else img.hidden = true; }));
   window.addEventListener("hashchange", openAnchor);
   openAnchor();
 })();

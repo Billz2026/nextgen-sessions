@@ -1,0 +1,64 @@
+(() => {
+  "use strict";
+  const spot = document.getElementById("dashAlbumSpotlight");
+  const shelf = document.querySelector(".ngs-album-grid");
+  const catalogue = document.getElementById("music-catalogue");
+  if (!spot || !shelf || !catalogue) return;
+  const idOK = id => /^[A-Za-z0-9_-]{11}$/.test(id || "");
+  let featuredId = "";
+  function sync() {
+    const card = shelf.querySelector("[data-album-id]");
+    if (!card || !idOK(card.dataset.albumId)) return;
+    if (featuredId === card.dataset.albumId) return;
+    featuredId = card.dataset.albumId;
+    const clone = card.cloneNode(true);
+    clone.classList.remove("ngs-is-playing");
+    const link = clone.querySelector(".ngs-album-link");
+    if (link) {
+      link.textContent = "Play album";
+      link.setAttribute("aria-label", "Play full album: " + (clone.querySelector("h3")?.textContent || "Album"));
+      link.removeAttribute("target");
+    }
+    const art = clone.querySelector(".ngs-album-art > a");
+    if (art) art.setAttribute("aria-label", "Play full album: " + (clone.querySelector("h3")?.textContent || "Album"));
+    clone.querySelector(".ngs-album-play")?.remove();
+    const image = clone.querySelector("img");
+    if (image) {
+      image.loading = "eager";
+      image.addEventListener("error", () => {
+        if (!image.dataset.spotFallback) {
+          image.dataset.spotFallback = "1";
+          image.src = "https://i.ytimg.com/vi/" + featuredId + "/hqdefault.jpg";
+        }
+      });
+    }
+    spot.replaceChildren(clone);
+  }
+  sync();
+  new MutationObserver(sync).observe(shelf, {childList:true});
+  spot.addEventListener("click", e => {
+    const trigger = e.target.closest("a");
+    if (!trigger || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const card = [...shelf.querySelectorAll("[data-album-id]")].find(c => c.dataset.albumId === featuredId);
+    const play = card?.querySelector(".ngs-album-play");
+    if (!play || play.hidden) return;
+    e.preventDefault();
+    catalogue.open = true;
+    play.click();
+  });
+  // A collapsed catalogue must never continue playing a hidden video.
+  catalogue.addEventListener("toggle", () => {
+    if (!catalogue.open) {
+      catalogue.querySelector(".ngs-shelf-player:not([hidden]) .ngs-shelf-close")?.click();
+    }
+  });
+  function openAnchor() {
+    const id = location.hash.slice(1);
+    if (["releases","featured-artists","mixes","ngs-albums-title"].includes(id)) {
+      catalogue.open = true;
+      document.getElementById(id)?.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+})();

@@ -215,6 +215,7 @@
   }
 
   function installConversionFunnel() {
+    if (location.pathname.replace(/\/$/, "") === "/albums/view") return;
     if (document.querySelector("[data-ngs-conversion]")) return;
     const path = currentPath();
     if (path === "/privacy" || path === "/submit" || path === "/submit.html" || path === "/404.html" || path.startsWith("/ops/")) return;

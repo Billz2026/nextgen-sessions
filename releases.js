@@ -75,8 +75,9 @@
   const reset = document.getElementById("resetArchive");
   const more = document.getElementById("archiveMore");
   const progress = document.getElementById("archiveProgress");
-  const pageSize = 24;
-  let limit = pageSize;
+  const pageSize = () => innerWidth >= 1400 ? (innerHeight >= 650 ? 12 : 6) : innerWidth >= 1000 ? (innerHeight >= 650 ? 10 : 5) : innerWidth >= 760 ? 8 : 4;
+  let page = 0;
+  const prev = document.getElementById("prevReleases");
   let catalogue = [];
   let activeFilter = "All";
   let activeCard = null;
@@ -198,11 +199,12 @@
 
   function imageForCard(card) {
     const image = document.createElement("img");
-    image.loading = "lazy";
+    image.loading = "eager";
     image.decoding = "async";
     image.src = card.dataset.imageSrc || "";
     image.alt = card.dataset.imageAlt || "";
     image.addEventListener("error", () => {
+      if (!image.dataset.retried && /^[A-Za-z0-9_-]{11}$/.test(card.dataset.videoId)) { image.dataset.retried="1"; image.src="https://i.ytimg.com/vi/"+card.dataset.videoId+"/hqdefault.jpg"; return; }
       image.hidden = true;
       image.closest(".archive-release-art")?.classList.add("image-unavailable");
     });
@@ -339,14 +341,18 @@
       && (!term || normaliseText([release.title, release.artist, release.group, release.rawTitle].join(" ")).includes(term)));
     const time = item => Date.parse(item.published) || 0;
     visible.sort((a,b) => sort?.value === "artist" ? a.artist.localeCompare(b.artist,"en-GB") || a.title.localeCompare(b.title,"en-GB") : sort?.value === "oldest" ? time(a)-time(b) : time(b)-time(a));
-    if (append) grid.append(...visible.slice(grid.children.length,limit).map(createReleaseCard));
-    else grid.replaceChildren(...visible.slice(0,limit).map(createReleaseCard));
+    const size=pageSize();
+    page=Math.max(0,Math.min(page,Math.ceil(visible.length/size)-1));
+    grid.replaceChildren(...visible.slice(page*size,(page+1)*size).map(createReleaseCard));
     grid.classList.remove("is-loading");
     grid.setAttribute("aria-busy", "false");
     empty.hidden = visible.length !== 0;
-    if (count) count.textContent = `${visible.length} release${visible.length === 1 ? "" : "s"}${term || activeFilter !== "All" || year?.value !== "All" ? " found" : " in the catalogue"}`;
-    if (more) more.hidden = visible.length <= limit;
-    if (progress) progress.textContent = `Showing ${Math.min(limit,visible.length)} of ${visible.length} releases`;
+    if (count) count.textContent = "";
+    if (more) more.hidden = visible.length <= size;
+    if (prev) prev.disabled = page === 0;
+    const next = document.getElementById("loadMoreReleases");
+    if (next) next.disabled = (page+1)*size >= visible.length;
+    if (progress) progress.textContent = "";
   }
 
   function resetFilters() {
@@ -358,7 +364,7 @@
 
   function setFilter(value) {
     activeFilter = value;
-    limit = pageSize;
+    page = 0;
     filterButtons.forEach(button => {
       const selected = button.dataset.filter === value;
       button.classList.toggle("is-active", selected);
@@ -385,11 +391,13 @@
     }
   });
   controls?.addEventListener("submit", event => event.preventDefault());
-  search?.addEventListener("input", () => { limit = pageSize; render(); });
-  year?.addEventListener("change", () => { limit = pageSize; render(); });
-  sort?.addEventListener("change", () => { limit = pageSize; render(); });
+  search?.addEventListener("input", () => { page = 0; render(); });
+  year?.addEventListener("change", () => { page = 0; render(); });
+  sort?.addEventListener("change", () => { page = 0; render(); });
   reset?.addEventListener("click", resetFilters);
-  document.getElementById("loadMoreReleases")?.addEventListener("click", () => { limit += pageSize; render(true); });
+  document.getElementById("loadMoreReleases")?.addEventListener("click", () => { page++; render(); });
+  prev?.addEventListener("click",()=>{page--;render();});
+  let previousSize=pageSize(); window.addEventListener("resize",()=>{if(previousSize!==pageSize()){previousSize=pageSize();page=0;render();}});
   clear?.addEventListener("click", () => {
     resetFilters();
     search?.focus();

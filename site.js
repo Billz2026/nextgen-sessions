@@ -129,6 +129,7 @@
     latestPlayerLoaded = true;
     latestPlayer.classList.add("is-loaded");
     latestPlayer.replaceChildren(frame);
+    import('/listening-library.js').then(m=>m.recordListening({id:frame.dataset.videoId,title:frame.title})).catch(()=>{});
   }
 
   latestVideoPlay?.addEventListener("click", loadLatestPlayer);

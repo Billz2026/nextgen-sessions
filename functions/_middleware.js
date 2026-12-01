@@ -15,7 +15,7 @@ export const SECURITY_HEADERS = Object.freeze({
     "object-src 'none'",
     "frame-ancestors 'self'",
     "form-action 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    "script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https://i.ytimg.com",
     "font-src 'self' data:",

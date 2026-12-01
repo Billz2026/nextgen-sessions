@@ -63,7 +63,7 @@ try {
       const box = await tile.boundingBox();
       assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
     }
-    if (viewport.width >= 1000) assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 2 && document.querySelector(".site-footer").getBoundingClientRect().bottom <= innerHeight + 2), viewport.label + ": complete dashboard must fit without clipping");
+    if (viewport.width >= 1000) { const layout = await page.evaluate(() => ({height:innerHeight,scrollHeight:document.documentElement.scrollHeight,footerBottom:document.querySelector(".site-footer").getBoundingClientRect().bottom,sections:[...document.querySelectorAll(".site-header,main > .hero,main > #genres,.site-footer")].map(el=>({name:el.className || el.id,height:el.getBoundingClientRect().height,top:el.getBoundingClientRect().top}))})); assert.ok(layout.scrollHeight <= layout.height + 2 && layout.footerBottom <= layout.height + 2, viewport.label + ": complete dashboard must fit without clipping " + JSON.stringify(layout)); }
     await page.locator("#dashAlbumSpotlight .ngs-album-link").click();
     assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
     await page.locator("[data-ngs-albums] .ngs-shelf-player:not([hidden]) iframe").waitFor();

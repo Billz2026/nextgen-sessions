@@ -91,12 +91,12 @@
       rosterPagination.hidden=pageCount<=1;
       rosterPrev.disabled=rosterPage===0;
       rosterNext.disabled=rosterPage>=pageCount-1;
-      rosterPageStatus.textContent="Page "+(rosterPage+1)+" of "+pageCount;
+      rosterPageStatus.textContent="Browse artists";
     }
     rosterGrid.innerHTML = filtered.length ? visible.map(rosterCard).join("") : '<p class="roster-empty">No matching artists. Try a different search or clear your filters.</p>';
     installImageFallbacks(rosterGrid);
     if (rosterCount) {
-      rosterCount.textContent = term || selected !== "all" ? `${filtered.length} artist${filtered.length === 1 ? "" : "s"} found` : `${filtered.length} artists`;
+      rosterCount.textContent = "";
     }
     if (artistReset) artistReset.hidden = !term && selected === "all";
   }

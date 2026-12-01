@@ -139,7 +139,7 @@
     label.className = "mix-option-number";
     label.textContent = item.label;
     const name = document.createElement("strong");
-    name.textContent = item.name;
+    name.textContent = item.name && !/^(bhangra mix|full-length mix)$/i.test(item.name) ? item.name : item.title;
     const status = document.createElement("span");
     status.className = "mix-option-status";
     status.dataset.optionStatus = "";
@@ -261,6 +261,7 @@
     function loadCurrent() {
       if (!isValid(state.kind, state.id)) return;
       hasInteracted = true;
+      if(state.kind==="video") import("/listening-library.js").then(m=>m.recordListening({id:state.id,title:state.title})).catch(()=>{});
       syncToolbar("Now playing");
       optionsRoot.querySelectorAll("[data-mix-option]").forEach((item) => {
         const status = item.querySelector("[data-option-status]");

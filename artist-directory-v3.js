@@ -26,6 +26,7 @@
           image.src = fallback;
           return;
         }
+        if (image.dataset.portrait) { const portrait=image.dataset.portrait; image.dataset.portrait=""; image.removeAttribute("srcset"); image.src=portrait; return; }
         image.hidden = true;
         image.closest(".featured-artist-card, .artist-roster-card")?.classList.remove("has-image");
       }, { once: false });
@@ -36,11 +37,11 @@
     const destination = artistDestination(artist);
     const image = artistImages[artist.slug];
     const hasImage = Boolean(image?.src);
-    const fallback = image?.fallback ? ` data-fallback="${escapeHtml(image.fallback)}"` : "";
-    const srcset = image?.srcset ? ` srcset="${escapeHtml(image.srcset)}" sizes="(max-width: 720px) calc(50vw - 28px), (max-width: 980px) 33vw, 25vw"` : "";
+    const fallback = image?.fallback ? ` data-fallback="${escapeHtml(image.fallback)}" data-portrait="${escapeHtml(image.portrait || image.src)}"` : "";
+    const srcset = image?.srcset ? ` srcset="${escapeHtml(image.srcset)}" sizes="(min-width: 1400px) 11vw, (min-width: 1201px) 17vw, (min-width: 801px) 25vw, (min-width: 501px) 33vw, 50vw"` : "";
     const position = escapeHtml(image?.position || "50% 38%");
     const portrait = hasImage
-      ? `<img class="artist-roster-image featured-artist-image" loading="lazy" decoding="async" src="${escapeHtml(image.src)}"${srcset}${fallback} alt="${escapeHtml(artist.name)} portrait" style="--artist-image-position:${position}">`
+      ? `<img class="artist-roster-image featured-artist-image" loading="eager" decoding="async" src="${escapeHtml(image.src)}"${srcset}${fallback} alt="${escapeHtml(artist.name)} portrait" style="--artist-image-position:${position}">`
       : "";
     return `
       <a class="artist-roster-card${hasImage ? " has-image" : ""}" href="${escapeHtml(destination.href)}"${destination.attributes} aria-label="${escapeHtml(destination.label)}">

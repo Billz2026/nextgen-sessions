@@ -96,8 +96,19 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Verify actual mobile and desktop presentation
+        env:
+          NGS_SCREENSHOT_DIR: browser-previews
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/nextgen-preview.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
           node scripts/test-mobile-browser.mjs
+
+      - name: Upload actual browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextgen-browser-previews
+          path: browser-previews/
+          if-no-files-found: warn
+          retention-days: 14

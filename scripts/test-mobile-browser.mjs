@@ -213,6 +213,27 @@ try {
       await page.waitForFunction(title=>document.querySelector("[data-division-album-title]").textContent===title,expected.album.albumTitle);
     }
     console.log("PASS: "+viewport.label+" Dancehall layout, catalogue and navigation");
+    // Verify every upgraded division, preserving the real catalogue and route targets.
+    for (const slug of ["hip-hop-g-funk","uk-rap-grime","reggae-lovers-rock","rnb-soul","us-drill","pop","global-sounds"]) {
+      await page.goto(site+"/genres/"+slug+"/",{waitUntil:"domcontentloaded"});
+      const hub=page.locator(".ngs-division-2027");
+      await hub.waitFor();
+      assert.equal(await hub.locator(".division-quick a").count(),4,slug+": four discovery tiles");
+      const catalogue=await page.evaluate(async()=> (await (await fetch("/releases.json")).json()).releases);
+      const groups={"hip-hop-g-funk":["Hip-Hop / G-Funk"],"uk-rap-grime":["UK Rap & Grime"],"reggae-lovers-rock":["Reggae","Lovers Rock"],"rnb-soul":["R&B & Soul"],"us-drill":["US Drill"],pop:["Pop"],"global-sounds":["Asian","Arabic","Late Night Afro","Late Night Vibes"]};
+      const items=catalogue.filter(x=>groups[slug].includes(x.group));
+      assert.ok(items.length,slug+": published catalogue exists");
+      await page.waitForFunction(x=>document.querySelector("[data-hub-release-count]").textContent===String(x.length)&&document.querySelector("[data-genre-latest-link]").getAttribute("href")===x[0].url,items);
+      assert.equal(await hub.locator(".genre-release-card").count(),Math.min(items.length,8));
+      assert.equal(await hub.locator(".genre-artist-card").count(),Number(await hub.locator("[data-hub-artist-count]").textContent()));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": "+slug+" horizontal overflow");
+      const spots={"hip-hop-g-funk":2,"uk-rap-grime":2,"reggae-lovers-rock":1,"rnb-soul":1,"us-drill":0,pop:0,"global-sounds":1};
+      assert.equal(await hub.locator(".division-project").count(),spots[slug]);
+      for(const tile of await hub.locator(".division-quick a").all()){const b=await tile.boundingBox();assert.ok(b&&b.height>=44&&b.width>=44,slug+": touch target");}
+      await hub.locator('.division-quick a[href="#genre-artists-title"]').click();
+      assert.equal(new URL(page.url()).hash,"#genre-artists-title");
+      console.log("PASS: "+viewport.label+" "+slug+" catalogue, layout and navigation");
+    }
     await page.close();
   }
 } finally {

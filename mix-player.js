@@ -139,7 +139,7 @@
     label.className = "mix-option-number";
     label.textContent = item.label;
     const name = document.createElement("strong");
-    name.textContent = item.name && !/^(bhangra mix|full-length mix)$/i.test(item.name) ? item.name : item.title;
+    name.textContent = item.title;
     const status = document.createElement("span");
     status.className = "mix-option-status";
     status.dataset.optionStatus = "";

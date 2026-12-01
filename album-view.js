@@ -1,4 +1,5 @@
-import {toggleFavourite,isFavourite} from "/listening-library.js";
+let toggleFavourite=()=>null,isFavourite=()=>false;
+const libraryReady=import("/listening-library.js?v=2").then(m=>{toggleFavourite=m.toggleFavourite;isFavourite=m.isFavourite;return true}).catch(()=>false);
 const root=document.getElementById("album-view");
 const id=new URLSearchParams(location.search).get("id");
 const valid=/^[A-Za-z0-9_-]{11}$/;
@@ -6,7 +7,7 @@ const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.cla
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 async function mount(){
  if(!valid.test(id||""))throw Error("Album not found");
- const [a,t]=await Promise.all([fetch("/albums.json").then(r=>{if(!r.ok)throw Error();return r.json()}),fetch("/album-tracks.json").then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>({}))]);
+ const [a,t]=await Promise.all([fetch("/albums.json",{cache:"no-cache",signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch("/album-tracks.json",{cache:"no-cache",signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>({}))]);
  const album=a.albums.find(x=>x.id===id&&Date.parse(x.published)<=Date.now());if(!album)throw Error("Album not found");
  const tracks=Array.isArray(t[id])?t[id]:[];
  document.title=album.albumTitle+" — "+album.artist+" | NextGen Sessions";
@@ -14,7 +15,7 @@ async function mount(){
  const copy=el("div","ngs-view-copy");copy.append(el("p","eyebrow","Official album"),el("h1","",album.albumTitle),el("p","ngs-view-artist",album.artist),el("p","ngs-view-meta",[new Date(album.published).getUTCFullYear(),tracks.length?tracks.length+" tracks":null,"NextGen Sessions"].filter(Boolean).join(" · ")));
  const actions=el("div","ngs-view-actions"),play=el("button","button button-primary","▶ Play album"),save=el("button","button button-secondary"),status=el("p","ngs-view-status");play.type=save.type="button";status.setAttribute("role","status");
  function refresh(){const saved=isFavourite(id);save.textContent=saved?"✓ Saved to My Library":"+ Save album";save.setAttribute("aria-pressed",String(saved))}
- refresh();save.onclick=()=>{const result=toggleFavourite({id,title:album.artist+" — "+album.albumTitle});refresh();status.textContent=result===null?"Device storage unavailable.":result?"Album saved to My Library.":"Album removed from My Library."};
+ save.disabled=true;libraryReady.then(ok=>{refresh();save.disabled=!ok;if(!ok)save.title="Library temporarily unavailable";});save.onclick=()=>{const result=toggleFavourite({id,title:album.artist+" — "+album.albumTitle});refresh();status.textContent=result===null?"Device storage unavailable.":result?"Album saved to My Library.":"Album removed from My Library."};
  function launch(trigger,start=0){document.dispatchEvent(new CustomEvent("ngs:play-docked",{detail:{id,card:hero,trigger,title:album.albumTitle,artist:album.artist,kind:"Official full album",start}}))}
  play.onclick=()=>launch(play);actions.append(play,save);copy.append(actions,status);hero.append(art,copy);
  const list=el("section","ngs-view-list");list.append(el("h2","","Tracklist"));const header=el("div","ngs-view-row ngs-view-label");header.append(el("span","","#"),el("span","","Title"),el("span","","Duration"));list.append(header);

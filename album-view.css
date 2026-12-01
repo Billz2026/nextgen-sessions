@@ -22,3 +22,17 @@ body.ngs-album-page .site-footer{padding-block:10px}body.ngs-album-page .site-fo
 @media(max-width:800px){#album-view{grid-template-columns:1fr}.ngs-view-related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ngs-album-view.container{width:calc(100% - 24px)}.ngs-view-hero{grid-template-columns:110px minmax(0,1fr);padding:14px;gap:14px}.ngs-view-copy h1{font-size:1.65rem}.ngs-view-row{min-height:44px}.ngs-album-page .dash-search{display:none}}
 @media(max-width:480px){.ngs-view-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ngs-view-row{grid-template-columns:22px minmax(0,1fr) 45px 14px;gap:5px}.ngs-view-actions{gap:8px}}
 body.ngs-player-open #album-view{grid-template-columns:1fr}body.ngs-player-open .ngs-view-related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Text-safe controls even when older markup is cached. */
+body.ngs-album-page .ngs-view-actions button.button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:44px;height:auto;min-height:42px;padding:10px 15px;border-radius:24px;font-size:.8rem;line-height:1.2;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:normal;box-sizing:border-box}
+body.ngs-album-page .ngs-view-actions .button-primary{background:#e5c478;color:#15110b}
+body.ngs-album-page .ngs-view-actions .button-secondary{color:#f0dfba}
+body.ngs-album-page .ngs-view-actions .button-secondary[aria-pressed=true]{color:#15110b}
+body.ngs-album-page [data-ngs-conversion],body.ngs-album-page .ngs-conversion{display:none!important}
+body.ngs-album-page .header-inner>a.dash-search{display:flex!important;flex:none;max-width:240px}
+body.ngs-album-page .nav{margin-inline:auto}
+.ngs-view-hero:before{background:linear-gradient(90deg,#1b1815 5%,#1b1815e8 36%,#17141166 100%),var(--album-art,none) right 40%/cover}
+.ngs-view-row{font-size:.94rem}
+.ngs-view-label{font-size:.75rem}
+@media(max-width:800px){body.ngs-album-page .header-inner>a.dash-search{display:none!important}body.ngs-album-page .header-inner{width:calc(100% - 24px)}}
+@media(min-width:801px) and (max-width:1100px){body.ngs-album-page .nav{gap:10px}body.ngs-album-page .header-inner>a.dash-search span{display:none}}

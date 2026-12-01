@@ -226,7 +226,17 @@
     "pop": /\bpop\b/,
     "global": /punjabi|saraiki|south asian|arabic|afro|bhangra|qawwali/
   };
-  function renderRoster(query) {
+  let rosterPage=0;
+  const rosterPagination=document.getElementById("rosterPagination");
+  const rosterPrev=document.getElementById("rosterPrev");
+  const rosterNext=document.getElementById("rosterNext");
+  const rosterPageStatus=document.getElementById("rosterPageStatus");
+  function rosterPageSize(){
+    if(!rosterPagination)return Infinity;
+    const columns=innerWidth>1200?6:innerWidth>800?4:innerWidth>500?3:2;
+    return columns*(innerWidth>800&&innerHeight<540?1:2);
+  }
+  function renderRoster(query, keepPage=false) {
     if (!rosterGrid) return;
     const term = String(query || "").trim().toLowerCase();
     const selected = artistGenre?.value || "all";
@@ -235,12 +245,30 @@
       .filter(artist => (!pattern || pattern.test(String(artist.genre || "").toLowerCase())) && (!term || [artist.name, artist.genre, artist.summary].join(" ").toLowerCase().includes(term)))
       .sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
 
-    rosterGrid.innerHTML = filtered.length ? filtered.map(rosterCard).join("") : '<p class="roster-empty">No matching artists. Try a different search or clear your filters.</p>';
+    if(!keepPage)rosterPage=0;
+    const size=rosterPageSize(),pageCount=Math.max(1,Math.ceil(filtered.length/size));
+    rosterPage=Math.max(0,Math.min(rosterPage,pageCount-1));
+    const start=Number.isFinite(size)?rosterPage*size:0;
+    const visible=filtered.slice(start,start+size);
+    if(rosterPagination){
+      rosterPagination.hidden=pageCount<=1;
+      rosterPrev.disabled=rosterPage===0;
+      rosterNext.disabled=rosterPage>=pageCount-1;
+      rosterPageStatus.textContent="Page "+(rosterPage+1)+" of "+pageCount;
+    }
+    rosterGrid.innerHTML = filtered.length ? visible.map(rosterCard).join("") : '<p class="roster-empty">No matching artists. Try a different search or clear your filters.</p>';
     installImageFallbacks(rosterGrid);
     if (rosterCount) {
-      rosterCount.textContent = term || selected !== "all" ? `${filtered.length} artist${filtered.length === 1 ? "" : "s"} found` : "All artists";
+      rosterCount.textContent = term || selected !== "all" ? `${filtered.length} artist${filtered.length === 1 ? "" : "s"} found` : `${filtered.length} artists`;
     }
     if (artistReset) artistReset.hidden = !term && selected === "all";
+  }
+
+  if(rosterPagination){
+    rosterPrev.addEventListener("click",()=>{rosterPage--;renderRoster(artistSearch?.value,true);});
+    rosterNext.addEventListener("click",()=>{rosterPage++;renderRoster(artistSearch?.value,true);});
+    let oldSize=rosterPageSize();
+    window.addEventListener("resize",()=>{const size=rosterPageSize();if(size!==oldSize){oldSize=size;renderRoster(artistSearch?.value);}});
   }
 
   function formatDate(value) {

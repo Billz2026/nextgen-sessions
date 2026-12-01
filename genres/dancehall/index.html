@@ -610,6 +610,71 @@ body.ngs-dancehall-dashboard{min-height:100dvh;display:flex;flex-direction:colum
 .ngs-dancehall-dashboard .genre-release-card{grid-template-columns:54px minmax(0,1fr)}
 .ngs-dancehall-dashboard .genre-hub-copy{padding:10px 12px}
 }
+
+/* Fit the actual desktop viewport; override portrait-card aspect ratios. */
+@media(min-width:1001px){
+body.ngs-dancehall-dashboard{min-height:100dvh;display:flex;flex-direction:column}
+body.ngs-dancehall-dashboard .site-header .header-inner{min-height:56px;width:calc(100% - 32px);max-width:1740px}
+body.ngs-dancehall-dashboard .site-footer .footer-inner{min-height:36px;padding:4px 0;width:calc(100% - 32px);font-size:.72rem}
+body.ngs-dancehall-dashboard main#main-content{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"back quick" "hero projects" "releases artists" "editorial related";width:calc(100% - 32px);max-width:1740px;margin:0 auto;flex:1;padding:8px 0;gap:8px;align-content:start}
+body.ngs-dancehall-dashboard .genre-back{grid-area:back;margin:0;align-self:center}
+body.ngs-dancehall-dashboard .division-quick{grid-area:quick;margin:0;gap:6px}
+body.ngs-dancehall-dashboard .division-quick a{display:flex;justify-content:center;min-height:30px;padding:3px 6px;gap:5px}
+body.ngs-dancehall-dashboard .division-quick a span{font-size:16px}
+body.ngs-dancehall-dashboard .division-quick strong{font-size:.75rem}
+body.ngs-dancehall-dashboard .division-quick small{display:none}
+body.ngs-dancehall-dashboard .genre-hub-hero{grid-area:hero;min-height:0;margin:0;grid-template-columns:minmax(0,1fr) minmax(0,.55fr)}
+body.ngs-dancehall-dashboard .genre-hub-copy{padding:10px 14px}
+body.ngs-dancehall-dashboard .genre-hub-copy h1{font-size:clamp(1.55rem,2.1vw,2.3rem);margin:0 0 5px;line-height:1.05}
+body.ngs-dancehall-dashboard .genre-hub-copy h1 span{display:inline}
+body.ngs-dancehall-dashboard .genre-hub-copy .eyebrow{margin-bottom:4px;font-size:.6rem}
+body.ngs-dancehall-dashboard .hero-copy{font-size:.8rem;line-height:1.3;margin:0}
+body.ngs-dancehall-dashboard .genre-index-stats{margin-top:6px;gap:6px}
+body.ngs-dancehall-dashboard .genre-stat{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 8px}
+body.ngs-dancehall-dashboard .genre-stat strong{font-size:.95rem}
+body.ngs-dancehall-dashboard .genre-stat span{margin:0;font-size:.6rem}
+body.ngs-dancehall-dashboard .genre-hero-actions{margin-top:6px;gap:5px}
+body.ngs-dancehall-dashboard .genre-hub-page .button{min-height:28px;padding:4px 8px;font-size:.65rem}
+body.ngs-dancehall-dashboard .genre-hero-media{order:0;width:calc(100% - 10px);margin:6px 10px 6px 0;max-height:130px;justify-self:end}
+body.ngs-dancehall-dashboard .division-spotlights{grid-area:projects;gap:6px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.ngs-dancehall-dashboard .division-project{padding:8px}
+body.ngs-dancehall-dashboard .division-project-label{margin-bottom:5px;font-size:.62rem}
+body.ngs-dancehall-dashboard .division-project-body{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:7px}
+body.ngs-dancehall-dashboard .division-project-body img{aspect-ratio:16/9;max-height:90px}
+body.ngs-dancehall-dashboard .division-project-body h2{font-size:.95rem;margin:0 0 3px}
+body.ngs-dancehall-dashboard .division-project-body p{font-size:.7rem;margin:0 0 4px}
+body.ngs-dancehall-dashboard .genre-hub-section{padding:8px;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0}
+body.ngs-dancehall-dashboard [aria-labelledby="genre-releases-title"]{grid-area:releases}
+body.ngs-dancehall-dashboard [aria-labelledby="genre-artists-title"]{grid-area:artists}
+body.ngs-dancehall-dashboard [data-search-growth="dancehall"]{grid-area:editorial}
+body.ngs-dancehall-dashboard [aria-labelledby="related-genres-title"]{grid-area:related}
+body.ngs-dancehall-dashboard .genre-hub-section .section-heading{margin:0 0 6px;max-width:none}
+body.ngs-dancehall-dashboard .genre-hub-section h2{font-size:1.05rem;line-height:1.15;margin:0 0 3px;text-transform:none}
+body.ngs-dancehall-dashboard .section-heading p{font-size:.72rem;line-height:1.3;margin:0}
+body.ngs-dancehall-dashboard .section-heading .eyebrow{font-size:.6rem;margin-bottom:3px}
+body.ngs-dancehall-dashboard .genre-release-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+body.ngs-dancehall-dashboard .genre-release-card{display:grid;grid-template-columns:56px minmax(0,1fr);min-height:56px;border-radius:7px;box-shadow:none}
+body.ngs-dancehall-dashboard .genre-release-art{aspect-ratio:auto;height:100%;max-height:none}
+body.ngs-dancehall-dashboard .genre-release-art img{object-fit:cover}
+body.ngs-dancehall-dashboard .genre-release-body{padding:4px 6px;align-self:center;min-width:0}
+body.ngs-dancehall-dashboard .genre-release-body .tag{display:none}
+body.ngs-dancehall-dashboard .genre-release-body h3{font-size:.8rem;line-height:1.15;margin:0 0 2px;overflow-wrap:anywhere}
+body.ngs-dancehall-dashboard .genre-release-body p{font-size:.7rem;line-height:1.2}
+body.ngs-dancehall-dashboard .genre-release-date{font-size:.6rem;margin-top:2px;line-height:1.2}
+body.ngs-dancehall-dashboard .genre-artist-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body.ngs-dancehall-dashboard .genre-artist-card{display:grid;grid-template-columns:48px minmax(0,1fr);aspect-ratio:auto;min-height:56px;height:auto;border-radius:7px;box-shadow:none}
+body.ngs-dancehall-dashboard .genre-artist-card img{position:static;width:48px;height:56px;min-height:0;object-fit:cover}
+body.ngs-dancehall-dashboard .genre-artist-card:after{display:none}
+body.ngs-dancehall-dashboard .genre-artist-copy{position:static;inset:auto;padding:4px 6px;align-self:center;min-width:0}
+body.ngs-dancehall-dashboard .genre-artist-copy h3{font-size:.82rem;line-height:1.15;margin:0;overflow-wrap:anywhere}
+body.ngs-dancehall-dashboard .genre-artist-copy span{font-size:.57rem;line-height:1.15;margin-bottom:3px;letter-spacing:0}
+body.ngs-dancehall-dashboard .genre-artist-copy p{display:none}
+body.ngs-dancehall-dashboard .genre-artist-card.no-image{display:block;padding:0}
+body.ngs-dancehall-dashboard .genre-related-grid{gap:5px}
+body.ngs-dancehall-dashboard .genre-related-card{padding:5px 7px;border-radius:7px}
+body.ngs-dancehall-dashboard .genre-related-card span{font-size:.58rem}
+body.ngs-dancehall-dashboard .genre-related-card strong{font-size:.75rem;line-height:1.2;margin-top:2px}
+}
 </style>
 </head><body class="ngs-dancehall-dashboard">
 <a class="skip-link" href="#main-content">Skip to content</a>

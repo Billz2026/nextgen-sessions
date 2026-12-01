@@ -20,7 +20,8 @@
       link.removeAttribute("target");
     }
     const art = clone.querySelector(".ngs-album-art > a");
-    if (art) art.setAttribute("aria-label", "Play full album: " + (clone.querySelector("h3")?.textContent || "Album"));
+    if (art) { art.href="/albums/view/?id="+featuredId; art.setAttribute("aria-label", "View album: " + (clone.querySelector("h3")?.textContent || "Album")); }
+    const title=clone.querySelector("h3");if(title){const view=document.createElement("a");view.href="/albums/view/?id="+featuredId;view.textContent=title.textContent;view.style.color="inherit";view.style.textDecoration="none";title.replaceChildren(view);}
     clone.querySelector(".ngs-album-play")?.remove();
     const image = clone.querySelector("img");
     if (image) {
@@ -38,7 +39,7 @@
   sync();
   new MutationObserver(sync).observe(shelf, {childList:true});
   spot.addEventListener("click", e => {
-    const trigger = e.target.closest("a");
+    const trigger = e.target.closest("a.ngs-album-link");
     if (!trigger || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const card = [...shelf.querySelectorAll("[data-album-id]")].find(c => c.dataset.albumId === featuredId);
     const play = card?.querySelector(".ngs-album-play");

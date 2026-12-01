@@ -3,6 +3,8 @@ const validId=id=>/^[A-Za-z0-9_-]{11}$/.test(id||"");
 function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");return Object.fromEntries(Object.entries({recent:30,favorites:100,queue:100}).map(([k,n])=>[k,Array.isArray(v?.[k])?v[k].filter(x=>validId(x?.id)).slice(0,n):[]]));}catch{return {recent:[],favorites:[],queue:[]};}}
 function write(data){try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch{return false;}}
 export function recordListening(item){if(!validId(item?.id))return false;const data=read();const entry={id:item.id,title:String(item.title||"NextGen Sessions release").slice(0,180),time:Date.now()};data.recent=[entry,...data.recent.filter(x=>x.id!==entry.id)].slice(0,30);return write(data);}
+export function isFavourite(id){return validId(id)&&read().favorites.some(x=>x.id===id);}
+export function toggleFavourite(item){if(!validId(item?.id))return null;const data=read();const saved=data.favorites.some(x=>x.id===item.id);data.favorites=saved?data.favorites.filter(x=>x.id!==item.id):[{id:item.id,title:String(item.title||"NextGen Sessions album").slice(0,180),time:Date.now()},...data.favorites].slice(0,100);return write(data)?!saved:null;}
 function mount(){
  const root=document.getElementById("listening-library");if(!root)return;
  const message=root.querySelector("[data-library-status]");

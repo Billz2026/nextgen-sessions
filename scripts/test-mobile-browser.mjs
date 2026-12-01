@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Real Chromium smoke test; this catches CSS regressions a source-only test misses.
 import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const site = process.env.NGS_PREVIEW_ORIGIN || "http://127.0.0.1:8765";
@@ -11,7 +12,31 @@ const pages = [
   { width: 768, height: 900, label: "tablet / unfolded phone" },
   { width: 1280, height: 850, label: "desktop" },
   { width: 1920, height: 1080, label: "widescreen" },
+  { width: 1692, height: 755, label: "user desktop" },
 ];
+
+
+const previewDir = process.env.NGS_SCREENSHOT_DIR;
+if (previewDir) await mkdir(previewDir, { recursive: true });
+async function capture(page, viewport, name) {
+  if (!previewDir) return;
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (const img of document.images) {
+      if (img.getBoundingClientRect().width > 0 && img.getBoundingClientRect().height > 0) img.loading = "eager";
+    }
+  });
+  await page.evaluate(async () => {
+    const images = [...document.images].filter(img=>img.getBoundingClientRect().width>0 && img.getBoundingClientRect().height>0);
+    await Promise.race([Promise.allSettled(images.map(img=>img.decode())),new Promise(resolve=>setTimeout(resolve,8000))]);
+    window.scrollTo(0,0);
+  });
+  const stem = previewDir + "/" + name + "-" + viewport.width + "x" + viewport.height;
+  await page.screenshot({path:stem+".png",animations:"disabled"});
+  if(name==="dancehall" || viewport.width<1000) await page.screenshot({path:stem+"-full.png",fullPage:true,animations:"disabled"});
+  const missing = await page.evaluate(()=>[...document.images].filter(i=>i.getBoundingClientRect().width>0 && i.getBoundingClientRect().height>0 && !i.naturalWidth).map(i=>({src:i.currentSrc||i.src,alt:i.alt})));
+  await writeFile(stem+"-artwork.json",JSON.stringify({viewport,missing,source:page.url()},null,2));
+}
 
 try {
   for (const viewport of pages) {
@@ -53,46 +78,40 @@ try {
     assert.equal(new URL(page.url()).hash, "#featured-release", viewport.label + ": Play Here must reach embedded video");
     console.log("PASS: " + viewport.label + " (" + viewport.width + "px) artist artwork, navigation, buttons, and video");
     await page.goto(site + "/", { waitUntil: "domcontentloaded" });
+    await page.locator("#dashAlbumSpotlight .ngs-album-link").waitFor();
+    assert.equal(await page.locator(".dash-tile").count(), 6);
+    assert.equal(await page.locator("#genres .genre").count(), 8);
+    assert.equal(await page.locator("#music-catalogue").evaluate(el => el.open), false);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), viewport.label + ": homepage overflow");
+    for (const tile of await page.locator(".dash-tile, .dash-division").all()) {
+      const box = await tile.boundingBox();
+      assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
+    }
+    if (viewport.width >= 1000) { const layout = await page.evaluate(() => ({height:innerHeight,scrollHeight:document.documentElement.scrollHeight,footerBottom:document.querySelector(".site-footer").getBoundingClientRect().bottom,sections:[...document.querySelectorAll(".site-header,main > .hero,main > #genres,.site-footer")].map(el=>({name:el.className || el.id,height:el.getBoundingClientRect().height,top:el.getBoundingClientRect().top}))})); assert.ok(layout.scrollHeight <= layout.height + 2 && layout.footerBottom <= layout.height + 2, viewport.label + ": complete dashboard must fit without clipping " + JSON.stringify(layout)); }
+    await capture(page, viewport, "homepage");
+    await page.locator("#dashAlbumSpotlight .ngs-album-link").click();
+    assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
+    await page.locator("[data-ngs-albums] .ngs-shelf-player:not([hidden]) iframe").waitFor();
+    await page.locator("[data-ngs-albums] .ngs-shelf-close").click();
+    assert.equal(await page.locator("[data-ngs-albums] iframe").count(), 0);
+    await page.locator("#music-catalogue > summary").click();
+    assert.equal(await page.locator("#music-catalogue").evaluate(el => el.open), false);
+    await page.locator('[data-dash-open="music-catalogue"]').click();
+    assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
     await page.locator("#featuredArtistGrid .featured-artist-card").first().waitFor();
     assert.equal(await page.locator("#featuredArtistGrid .featured-artist-card").count(), 6);
-    assert.equal(await page.locator("#allArtistsLink").textContent(), "Explore all artists");
-    assert.ok(await page.locator("#releases").evaluate(el => el.compareDocumentPosition(document.querySelector("#featured-artists")) & Node.DOCUMENT_POSITION_FOLLOWING), "Recent releases must precede featured artists");
-    assert.equal(await page.locator("#new-this-week").count(), 0);
     assert.equal(await page.locator("#releaseGrid .release-card").count(), 6);
-    await page.locator("[data-ngs-conversion=home]").waitFor();
-    assert.ok(await page.locator("#releases").evaluate(el => el.nextElementSibling?.matches("[data-ngs-albums]") && el.nextElementSibling.nextElementSibling?.id === "featured-artists"), "Album shelf must sit between releases and featured artists");
-    assert.ok(await page.locator("#featured-artists").evaluate(el => el.nextElementSibling?.id === "mixes"), "Mixes must immediately follow featured artists");
-    assert.ok(await page.locator("#genres").evaluate(el => el.nextElementSibling?.dataset.ngsConversion === "home"), "Follow section must immediately follow genres");
-    assert.ok(await page.locator("#mixes").evaluate(el => el.nextElementSibling?.id === "genres"), "Mixes must precede genres");
-    assert.equal(await page.locator("#genres .genre").count(), 8);
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), viewport.label + ": homepage overflow");
-    assert.equal(await page.locator(".hero-brand h1 span").count(), 3);
-    assert.equal(await page.locator(".hero-brand .button").count(), 1);
-    assert.equal(await page.locator(".hero-social-links a").count(), 3);
-    const socialCards = await page.locator(".hero-social-links a").all();
-    const socialBounds = await Promise.all(socialCards.map(card => card.boundingBox()));
-    for (const rect of socialBounds) {
-      assert.ok(rect && rect.height >= 90 && rect.width >= 75, viewport.label + ": social cards must have prominent tap targets");
-      assert.ok(Math.abs(rect.width - socialBounds[0].width) <= 2 && Math.abs(rect.height - socialBounds[0].height) <= 2 && Math.abs(rect.y - socialBounds[0].y) <= 2, viewport.label + ": social cards must share equal size and alignment");
-    }
-    assert.deepEqual(await page.locator(".hero-social-action").allTextContents(), ["Subscribe →", "Follow →", "Follow →"]);
-    if (viewport.width >= 1100) {
-      const social = await page.locator(".hero-brand-social").boundingBox();
-      const media = await page.locator(".hero .media-shell").boundingBox();
-      assert.ok(Math.abs(social.y + social.height - media.y - media.height) <= 3, viewport.label + ": brand and video bottoms must align; " + JSON.stringify({social,media}));
-    }
-    assert.ok(await page.locator(".hero-brand-gold").isVisible());
     assert.equal(await page.locator("#heroLatestLink").count(), 0);
     assert.ok(await page.locator("#latestArtist").isVisible(), "Latest artist or content label must be visible");
     assert.equal(await page.locator("#latestGenre").count(), 1, "Latest genre field must remain available");
     assert.equal(await page.locator("#latestWatchLink svg").count(), 1);
     const playIcon = await page.locator("#latestVideoPlay .video-play-icon").boundingBox();
-    assert.ok(playIcon && playIcon.width >= 64 && Math.abs(playIcon.width - playIcon.height) < 2, viewport.label + ": play button must be prominent and circular");
+    assert.ok(playIcon && playIcon.width >= 56 && Math.abs(playIcon.width - playIcon.height) < 2, viewport.label + ": play button must be prominent and circular");
     const hero = await page.locator("main > .hero").boundingBox();
     const player = await page.locator("#latestVideoFrame").boundingBox();
     assert.ok(hero && player && Math.abs(player.width / player.height - 16 / 9) < .03, viewport.label + ": latest video must retain 16:9");
-    assert.ok(player.width / hero.width >= (viewport.width >= 1100 ? .60 : .97), viewport.label + ": latest player must occupy the intended layout width");
-    if (viewport.width >= 1920) assert.ok(hero.width >= 1400 && player.width >= 850, "Widescreen layout must use available space");
+    assert.ok(player.width / hero.width >= (viewport.width >= 1000 ? .35 : viewport.width >= 760 ? .45 : .96), viewport.label + ": latest player must occupy the intended layout width");
+    if (viewport.width >= 1920) assert.ok(hero.width >= 1400 && player.width >= 700, "Widescreen layout must use available space");
     const albumShelf = page.locator("[data-ngs-albums]");
     assert.ok(await albumShelf.locator(".ngs-album-card").count() >= 12, "Homepage must expose the full published album catalogue");
     const albumColumns = await albumShelf.locator(".ngs-album-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
@@ -162,6 +181,92 @@ try {
     await page.locator("[data-archive-close]").click();
     assert.equal(await page.locator(".archive-release-player").count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),viewport.label+": archive overflow");
+    await page.goto(site + "/genres/dancehall/", {waitUntil:"domcontentloaded"});
+    const division = page.locator(".ngs-division-2027");
+    await division.waitFor();
+    assert.equal(await division.locator(".division-quick a").count(),4);
+    assert.equal(await division.locator(".division-project").count(),2);
+    const expected = await page.evaluate(async () => {
+      const [r,a,m] = await Promise.all(["releases","albums","mixes"].map(async key => (await (await fetch("/"+key+".json")).json())[key]));
+      const latest = items => items.filter(x=>Date.parse(x.published)<=Date.now()).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published))[0];
+      return {release:r.find(x=>x.group==="Dancehall"),album:latest(a.filter(x=>/\bdancehall\b/i.test(x.rawTitle||"")&&x.albumTitle&&x.artist)),mix:latest(m.filter(x=>x.collection==="dancehall"))};
+    });
+    assert.ok(expected.release && expected.album && expected.mix, "Published Dancehall catalogue fixtures must exist");
+    await page.waitForFunction(x=>document.querySelector("[data-division-album-title]").textContent===x.album.albumTitle && document.querySelector("[data-division-mix-title]").textContent===x.mix.title && document.querySelector("[data-genre-latest-link]").getAttribute("href")===x.release.url,expected);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": Dancehall overflow");
+    assert.equal(await division.locator(".genre-release-card").count(),8);
+    assert.equal(await division.locator(".genre-artist-card").count(),Number(await division.locator("[data-hub-artist-count]").textContent()));
+    for(const tile of await division.locator(".division-quick a").all()){const b=await tile.boundingBox();assert.ok(b&&b.height>=44&&b.width>=44);}
+    await capture(page, viewport, "dancehall");
+    await division.locator('.division-quick a[href="#genre-artists-title"]').click();
+    assert.equal(new URL(page.url()).hash,"#genre-artists-title");
+    if(viewport.width===390){
+      const albums = await page.evaluate(async()=> (await (await fetch("/albums.json")).json()).albums);
+      const recent = {...expected.album,id:"TestAlbum01",albumTitle:"QA published album",published:new Date(Date.now()-60000).toISOString()};
+      const future = {...recent,id:"TestAlbum02",albumTitle:"QA unpublished album",published:new Date(Date.now()+86400000).toISOString()};
+      await page.route("**/albums.json",route=>route.fulfill({json:{albums:[future,recent,...albums]}}));
+      await page.goto(site+"/genres/dancehall/",{waitUntil:"domcontentloaded"});
+      await page.waitForFunction(()=>document.querySelector("[data-division-album-title]").textContent==="QA published album");
+      assert.ok(!(await division.locator("[data-division-album-title]").textContent()).includes("unpublished"));
+      await page.unroute("**/albums.json");
+      await page.goto(site+"/genres/dancehall/",{waitUntil:"domcontentloaded"});
+      await page.waitForFunction(title=>document.querySelector("[data-division-album-title]").textContent===title,expected.album.albumTitle);
+    }
+    console.log("PASS: "+viewport.label+" Dancehall layout, catalogue and navigation");
+    // Verify every upgraded division, preserving the real catalogue and route targets.
+    for (const slug of ["hip-hop-g-funk","uk-rap-grime","reggae-lovers-rock","rnb-soul","us-drill","pop","global-sounds"]) {
+      await page.goto(site+"/genres/"+slug+"/",{waitUntil:"domcontentloaded"});
+      const hub=page.locator(".ngs-division-2027");
+      await hub.waitFor();
+      assert.equal(await hub.locator(".division-quick a").count(),4,slug+": four discovery tiles");
+      const catalogue=await page.evaluate(async()=> (await (await fetch("/releases.json")).json()).releases);
+      const groups={"hip-hop-g-funk":["Hip-Hop / G-Funk"],"uk-rap-grime":["UK Rap & Grime"],"reggae-lovers-rock":["Reggae","Lovers Rock"],"rnb-soul":["R&B & Soul"],"us-drill":["US Drill"],pop:["Pop"],"global-sounds":["Asian","Arabic","Late Night Afro","Late Night Vibes"]};
+      const items=catalogue.filter(x=>groups[slug].includes(x.group));
+      assert.ok(items.length,slug+": published catalogue exists");
+      await page.waitForFunction(x=>document.querySelector("[data-hub-release-count]").textContent===String(x.length)&&document.querySelector("[data-genre-latest-link]").getAttribute("href")===x[0].url,items);
+      assert.equal(await hub.locator(".genre-release-card").count(),Math.min(items.length,8));
+      assert.equal(await hub.locator(".genre-artist-card").count(),Number(await hub.locator("[data-hub-artist-count]").textContent()));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": "+slug+" horizontal overflow");
+      const spots={"hip-hop-g-funk":2,"uk-rap-grime":2,"reggae-lovers-rock":1,"rnb-soul":1,"us-drill":0,pop:0,"global-sounds":1};
+      assert.equal(await hub.locator(".division-project").count(),spots[slug]);
+      for(const tile of await hub.locator(".division-quick a").all()){const b=await tile.boundingBox();assert.ok(b&&b.height>=44&&b.width>=44,slug+": touch target");}
+      await hub.locator('.division-quick a[href="#genre-artists-title"]').click();
+      assert.equal(new URL(page.url()).hash,"#genre-artists-title");
+      console.log("PASS: "+viewport.label+" "+slug+" catalogue, layout and navigation");
+    }
+    await page.goto(site+"/library/",{waitUntil:"domcontentloaded"});
+    const library=page.locator("#listening-library");
+    await library.waitFor();
+    const recent=library.locator("[data-library-recent] .library-item");
+    await recent.first().waitFor();
+    assert.ok(await recent.count()>=2,"Actual previous player openings must populate library");
+    const first=await recent.nth(0).getAttribute("data-library-id"), second=await recent.nth(1).getAttribute("data-library-id");
+    await recent.nth(0).getByRole("button",{name:"Save favourite",exact:true}).click();
+    await recent.nth(0).getByRole("button",{name:"Add to queue",exact:true}).click();
+    await recent.nth(1).getByRole("button",{name:"Add to queue",exact:true}).click();
+    const queue=library.locator("[data-library-queue] .library-item");
+    assert.equal(await queue.count(),2);
+    await queue.nth(1).getByRole("button",{name:"Move up",exact:true}).click();
+    assert.equal(await queue.first().getAttribute("data-library-id"),second);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await queue.first().waitFor();
+    assert.equal(await queue.first().getAttribute("data-library-id"),second);
+    assert.equal(await library.locator("[data-library-favorites] .library-item").first().getAttribute("data-library-id"),first);
+    await library.locator("[data-play-next]").click();
+    assert.equal(await queue.count(),1);
+    assert.equal(await library.locator("[data-library-frame] iframe").count(),1);
+    assert.ok((await library.locator("[data-library-frame] iframe").getAttribute("src")).includes("/embed/"+second+"?"));
+    await library.locator("[data-close-player]").click();
+    assert.equal(await library.locator("[data-library-frame] iframe").count(),0);
+    await library.locator("[data-clear-recent]").click();
+    assert.equal(await recent.count(),0);
+    assert.equal(await queue.count(),1);
+    await library.locator("[data-clear-favorites]").click();
+    await library.locator("[data-clear-queue]").click();
+    assert.equal(await queue.count(),0);
+    assert.ok(await library.locator("[data-play-next]").isDisabled());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": library overflow");
+    console.log("PASS: "+viewport.label+" library history, favourites, queue, persistence and player");
     await page.close();
   }
 } finally {

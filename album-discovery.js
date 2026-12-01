@@ -51,6 +51,7 @@
     card.classList.add("ngs-is-playing");
     card.querySelector(".ngs-album-play")?.setAttribute("aria-pressed","true");
     active = {panel,card,trigger};
+    import('/listening-library.js').then(m=>m.recordListening({id:data.id,title:[data.artist,data.title].filter(Boolean).join(' — ')})).catch(()=>{});
     panel.hidden = false;
     panel.querySelector("[data-player-title]").focus({preventScroll:true});
     panel.scrollIntoView({behavior:reduced() ? "instant" : "smooth",block:"start"});

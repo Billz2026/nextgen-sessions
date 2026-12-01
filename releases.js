@@ -260,6 +260,7 @@
     art.replaceChildren(frame, close);
     card.classList.add("is-playing");
     activeCard = card;
+    import('/listening-library.js').then(m=>m.recordListening({id:videoId,title:frame.title})).catch(()=>{});
   }
 
   function createReleaseCard(release) {

@@ -63,9 +63,9 @@ jobs:
       - name: Validate catalogue and cache references
         run: |
           set -euo pipefail
-          grep -q 'deon-creed-card.webp?v=20260803-4' artist-images.js
-          grep -q 'deon-creed-card-640.webp?v=20260803-4' artist-images.js
-          grep -q 'deon-creed-portrait.webp?v=20260803-4' artist-images.js
+          grep -q 'deon-creed-card.webp?v=20260805-deon5' artist-images.js
+          grep -q 'deon-creed-card-640.webp?v=20260805-deon5' artist-images.js
+          grep -q 'deon-creed-portrait.webp?v=20260805-deon5' artist-images.js
           grep -q 'ZSjRD_3B5uk' artist-profiles-expanded.js
           grep -q 'Days Like These' artist-profiles-expanded.js
           grep -q 'ZSjRD_3B5uk' deon-creed-profile-fix.js
@@ -139,7 +139,7 @@ jobs:
 
             const daysCard = page.locator('.discography-card', { hasText: 'Days Like These' });
             await daysCard.waitFor({ state: 'visible' });
-            await daysCard.getByRole('link', { name: /Play here/i }).click();
+            await daysCard.getByRole('button', { name: /Play here/i }).click();
 
             const iframe = page.locator('.profile-video-frame iframe');
             await iframe.waitFor({ state: 'attached' });

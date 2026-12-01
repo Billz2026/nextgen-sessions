@@ -36,7 +36,7 @@ const LANES = {
       searchDescription:
         "Discover independent hip-hop artists and original 2026 releases on NextGen Sessions, from New York storytelling to West Coast hip-hop, G-Funk and cinematic rap.",
       heroCopy:
-        "Discover independent hip-hop artists and original 2026 releases across NextGen Sessions, from New York storytelling and reflective rap to West Coast glide, G-Funk and cinematic production.",
+        "From Queens storytelling to West Coast G-Funk. Discover original hip-hop, cinematic production and the artists behind the sound.",
       eyebrow: "New hip-hop & G-Funk 2026",
       title: "Discover independent hip-hop artists and original 2026 releases.",
       body:
@@ -59,7 +59,7 @@ const LANES = {
       searchDescription:
         "Discover new independent dancehall artists and original 2026 music on NextGen Sessions, from Jamaican gully records and melodic dancehall to bashment mixes.",
       heroCopy:
-        "Discover new independent dancehall artists and original 2026 releases across NextGen Sessions, from melodic Jamaican records and bashment movement to harder gullyside pressure.",
+        "Original Jamaican dancehall. Melodic riddims, bashment and gullyside pressure. Discover the roster and hear the latest releases.",
       eyebrow: "New dancehall music 2026",
       title: "Discover independent dancehall artists and original 2026 releases.",
       body:

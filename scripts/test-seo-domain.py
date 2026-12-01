@@ -33,7 +33,7 @@ CTR_EXPECTED = {
     ),
     "mixes/dancehall-mashups/index.html": (
         "Dancehall Mix 2026 | Mashup Series | NextGen Sessions",
-        "Play three Dancehall Mashup mixes from 2026, including the 1-hour Gullyside Takeover. Discover original NextGen dancehall releases and artists.",
+        "Play the growing Dancehall Mashup series, including Gullyside Takeover and Bruk Out. Discover original NextGen dancehall releases and artists.",
     ),
 }
 
@@ -305,7 +305,11 @@ for path in sorted(ROOT.rglob("*.html")):
         assert 'href="/genres/dancehall/">Explore Dancehall</a>' in source, "Dancehall mix genre link is missing"
         assert 'href="/artists/kemarco/"' in source, "Dancehall mix Kemarco link is missing"
         assert 'href="/artists/reeko/"' in source, "Dancehall mix Reeko link is missing"
-        assert "more than 1 hour 45 minutes" in source, "Dancehall mix long-form context is missing"
+        assert "A growing collection of Dancehall Mashups" in source and "All published mixes." in source, "Dancehall mix collection context is missing"
+        mixes = [m for m in json.loads((ROOT / "mixes.json").read_text(encoding="utf-8"))["mixes"] if m.get("collection") == "dancehall"]
+        assert mixes, "Dancehall mix catalogue is empty"
+        for mix in mixes:
+            assert 'id="mix-{}"'.format(mix["id"]) in source, "Missing published Dancehall mix " + mix["id"]
 
     checked += 1
 

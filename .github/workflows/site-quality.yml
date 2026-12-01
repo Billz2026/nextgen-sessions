@@ -47,6 +47,19 @@ on:
       - "ops/**"
       - "trending.js"
       - "trending.css"
+      - "genres/**"
+      - "division-2027.*"
+      - "dashboard-2027.*"
+      - "library/**"
+      - "listening-library.js"
+      - "scripts/render-genres.mjs"
+      - "scripts/test-genre-static-render.py"
+      - "scripts/test-security-headers.mjs"
+      - "scripts/test-seo-domain.py"
+      - "scripts/test-catalogue-resilience.py"
+      - "functions/_middleware.js"
+      - "_headers"
+      - ".worker/**"
 
 permissions:
   contents: read
@@ -83,6 +96,39 @@ jobs:
       - name: Test analytics and Trending architecture
         run: node scripts/test-analytics-system.mjs
 
+  release-readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate security headers and redirect policy
+        run: node scripts/test-security-headers.mjs
+      - name: Validate canonical domain and SEO
+        run: python3 scripts/test-seo-domain.py
+      - name: Validate published static genre catalogue
+        run: python3 scripts/test-genre-static-render.py
+      - name: Validate catalogue resilience and album metadata
+        run: |
+          python3 scripts/test-catalogue-resilience.py
+          python3 scripts/test-album-collection.py
+      - name: Exercise catalogue regeneration without live API writes
+        run: |
+          node scripts/render-genres.mjs
+          python3 scripts/test-genre-static-render.py
+          python3 scripts/sync-homepage-fallback.py releases.json
+          python3 scripts/render-album-discovery.py
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path("genres").glob("*/index.html"):
+              source = p.read_text()
+              assert "ngs-division-2027" in source and "division-quick" in source, p
+          home = Path("index.html").read_text()
+          for marker in ("ngs-dashboard-2027", "dashAlbumSpotlight", "latestVideoPlay", "/library/"):
+              assert marker in home, marker
+          PY
+      - name: Validate SEO after regeneration
+        run: python3 scripts/test-seo-domain.py
+
   mobile-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -96,8 +142,19 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Verify actual mobile and desktop presentation
+        env:
+          NGS_SCREENSHOT_DIR: browser-previews
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/nextgen-preview.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
           node scripts/test-mobile-browser.mjs
+
+      - name: Upload actual browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextgen-browser-previews
+          path: browser-previews/
+          if-no-files-found: warn
+          retention-days: 14

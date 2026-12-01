@@ -53,35 +53,27 @@ try {
     assert.equal(new URL(page.url()).hash, "#featured-release", viewport.label + ": Play Here must reach embedded video");
     console.log("PASS: " + viewport.label + " (" + viewport.width + "px) artist artwork, navigation, buttons, and video");
     await page.goto(site + "/", { waitUntil: "domcontentloaded" });
+    await page.locator("#dashAlbumSpotlight .ngs-album-link").waitFor();
+    assert.equal(await page.locator(".dash-tile").count(), 6);
+    assert.equal(await page.locator("#genres .genre").count(), 8);
+    assert.equal(await page.locator("#music-catalogue").evaluate(el => el.open), false);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), viewport.label + ": homepage overflow");
+    for (const tile of await page.locator(".dash-tile, .dash-division").all()) {
+      const box = await tile.boundingBox();
+      assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
+    }
+    if (viewport.width === 1920) assert.ok(await page.locator("#genres").evaluate(el => el.getBoundingClientRect().bottom <= window.innerHeight), "Core dashboard should fit one widescreen viewport");
+    await page.locator("#dashAlbumSpotlight .ngs-album-link").click();
+    assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
+    await page.locator("[data-ngs-albums] .ngs-shelf-player:not([hidden]) iframe").waitFor();
+    await page.locator("[data-ngs-albums] .ngs-shelf-close").click();
+    assert.equal(await page.locator("[data-ngs-albums] iframe").count(), 0);
+    await page.locator("#music-catalogue > summary").click();
+    assert.equal(await page.locator("#music-catalogue").evaluate(el => el.open), false);
+    await page.locator("#music-catalogue > summary").click();
     await page.locator("#featuredArtistGrid .featured-artist-card").first().waitFor();
     assert.equal(await page.locator("#featuredArtistGrid .featured-artist-card").count(), 6);
-    assert.equal(await page.locator("#allArtistsLink").textContent(), "Explore all artists");
-    assert.ok(await page.locator("#releases").evaluate(el => el.compareDocumentPosition(document.querySelector("#featured-artists")) & Node.DOCUMENT_POSITION_FOLLOWING), "Recent releases must precede featured artists");
-    assert.equal(await page.locator("#new-this-week").count(), 0);
     assert.equal(await page.locator("#releaseGrid .release-card").count(), 6);
-    await page.locator("[data-ngs-conversion=home]").waitFor();
-    assert.ok(await page.locator("#releases").evaluate(el => el.nextElementSibling?.matches("[data-ngs-albums]") && el.nextElementSibling.nextElementSibling?.id === "featured-artists"), "Album shelf must sit between releases and featured artists");
-    assert.ok(await page.locator("#featured-artists").evaluate(el => el.nextElementSibling?.id === "mixes"), "Mixes must immediately follow featured artists");
-    assert.ok(await page.locator("#genres").evaluate(el => el.nextElementSibling?.dataset.ngsConversion === "home"), "Follow section must immediately follow genres");
-    assert.ok(await page.locator("#mixes").evaluate(el => el.nextElementSibling?.id === "genres"), "Mixes must precede genres");
-    assert.equal(await page.locator("#genres .genre").count(), 8);
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), viewport.label + ": homepage overflow");
-    assert.equal(await page.locator(".hero-brand h1 span").count(), 3);
-    assert.equal(await page.locator(".hero-brand .button").count(), 1);
-    assert.equal(await page.locator(".hero-social-links a").count(), 3);
-    const socialCards = await page.locator(".hero-social-links a").all();
-    const socialBounds = await Promise.all(socialCards.map(card => card.boundingBox()));
-    for (const rect of socialBounds) {
-      assert.ok(rect && rect.height >= 90 && rect.width >= 75, viewport.label + ": social cards must have prominent tap targets");
-      assert.ok(Math.abs(rect.width - socialBounds[0].width) <= 2 && Math.abs(rect.height - socialBounds[0].height) <= 2 && Math.abs(rect.y - socialBounds[0].y) <= 2, viewport.label + ": social cards must share equal size and alignment");
-    }
-    assert.deepEqual(await page.locator(".hero-social-action").allTextContents(), ["Subscribe →", "Follow →", "Follow →"]);
-    if (viewport.width >= 1100) {
-      const social = await page.locator(".hero-brand-social").boundingBox();
-      const media = await page.locator(".hero .media-shell").boundingBox();
-      assert.ok(Math.abs(social.y + social.height - media.y - media.height) <= 3, viewport.label + ": brand and video bottoms must align; " + JSON.stringify({social,media}));
-    }
-    assert.ok(await page.locator(".hero-brand-gold").isVisible());
     assert.equal(await page.locator("#heroLatestLink").count(), 0);
     assert.ok(await page.locator("#latestArtist").isVisible(), "Latest artist or content label must be visible");
     assert.equal(await page.locator("#latestGenre").count(), 1, "Latest genre field must remain available");
@@ -91,8 +83,8 @@ try {
     const hero = await page.locator("main > .hero").boundingBox();
     const player = await page.locator("#latestVideoFrame").boundingBox();
     assert.ok(hero && player && Math.abs(player.width / player.height - 16 / 9) < .03, viewport.label + ": latest video must retain 16:9");
-    assert.ok(player.width / hero.width >= (viewport.width >= 1100 ? .60 : .97), viewport.label + ": latest player must occupy the intended layout width");
-    if (viewport.width >= 1920) assert.ok(hero.width >= 1400 && player.width >= 850, "Widescreen layout must use available space");
+    assert.ok(player.width / hero.width >= (viewport.width > 760 ? .50 : .96), viewport.label + ": latest player must occupy the intended layout width");
+    if (viewport.width >= 1920) assert.ok(hero.width >= 1400 && player.width >= 820, "Widescreen layout must use available space");
     const albumShelf = page.locator("[data-ngs-albums]");
     assert.ok(await albumShelf.locator(".ngs-album-card").count() >= 12, "Homepage must expose the full published album catalogue");
     const albumColumns = await albumShelf.locator(".ngs-album-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);

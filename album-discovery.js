@@ -80,15 +80,16 @@ body.ngs-player-expanded{overflow:hidden}
 @media(min-width:1200px){.ngs-docked-player.ngs-shelf-player:not(.ngs-expanded){top:86px;max-height:calc(100dvh - 98px)}.ngs-docked-player:not(.ngs-expanded) .video-frame{height:200px;aspect-ratio:auto}}
 @media(min-width:900px){.ngs-docked-player.ngs-shelf-player.ngs-expanded{grid-template-rows:64px auto auto auto 1fr}.ngs-docked-player.ngs-expanded .ngs-song-progress{grid-column:1;grid-row:4;background:transparent;padding:8px 0}.ngs-docked-player.ngs-expanded .ngs-transport{grid-row:5}.ngs-docked-player.ngs-expanded .ngs-tracklist{grid-row:2/6}.ngs-docked-player.ngs-expanded .video-frame{max-height:48dvh}}
 `;
+  dockStyle.textContent += `.ngs-docked-player .ngs-volume{display:flex;align-items:center;gap:10px;padding:5px 16px 9px;background:#19191b;color:#aaa;font-size:.72rem;flex:none}.ngs-docked-player .ngs-volume input{flex:1;min-width:0;accent-color:#e5c478}.ngs-docked-player .ngs-shelf-links .button{font-size:.7rem;padding:5px 8px;min-height:28px}@media(min-width:900px){.ngs-docked-player.ngs-expanded .ngs-volume{grid-column:1;grid-row:6;background:transparent}.ngs-docked-player.ngs-expanded .ngs-tracklist{grid-row:2/7}.ngs-docked-player.ngs-shelf-player.ngs-expanded{grid-template-rows:64px auto auto auto auto 1fr}}`;
   document.head.append(dockStyle);
   function playerFor(grid) {
     if (sharedPanel) return sharedPanel;
     const panel = document.createElement("section");
     panel.className = "ngs-shelf-player media-shell";
-    panel.dataset.playerVersion="6.1";
+    panel.dataset.playerVersion="7";
     panel.hidden = true;
     panel.setAttribute("aria-label", "NextGen Sessions player");
-    panel.innerHTML = '<div class="media-label"><strong><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg> Now playing</strong><button class="ngs-shelf-expand" type="button" aria-label="Expand player" title="Expand player" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button class="ngs-shelf-close" type="button" aria-label="Close player" title="Close player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="video-frame"></div><div class="ngs-shelf-info"><img class="ngs-now-art" alt="" width="48" height="48"><div><p class="eyebrow" data-player-kind></p><h3 data-player-title tabindex="-1"></h3><p data-player-artist></p></div><div class="ngs-shelf-links"><a class="button button-secondary" data-player-details hidden>Release details</a><a class="ngs-shelf-external" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div><div class="ngs-song-progress" hidden><div class="ngs-progress-label"><span>Song progress</span><span data-song-duration>—</span></div><input type="range" data-song-seek min="0" max="1" value="0" step="1" aria-label="Seek within current song" disabled><div class="ngs-progress-times"><span data-song-elapsed>0:00</span><span data-song-remaining>—</span></div></div><div class="ngs-track-controls ngs-transport" hidden><button type="button" data-prev-track aria-label="Previous track"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm13 0L9 12l10 7z"/></svg></button><button type="button" data-toggle-play aria-label="Play" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg></button><button type="button" data-next-track aria-label="Next track"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button></div><section class="ngs-tracklist" hidden aria-label="Album tracklist"><h4 data-track-heading>Album tracklist</h4><div data-track-rows></div></section>';
+    panel.innerHTML = '<div class="media-label"><strong><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg> Now playing</strong><button class="ngs-shelf-expand" type="button" aria-label="Expand player" title="Expand player" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button class="ngs-shelf-close" type="button" aria-label="Close player" title="Close player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="video-frame"></div><div class="ngs-shelf-info"><img class="ngs-now-art" alt="" width="48" height="48"><div><p class="eyebrow" data-player-kind></p><h3 data-player-title tabindex="-1"></h3><p data-player-artist></p></div><div class="ngs-shelf-links"><a class="button button-secondary" data-player-details hidden>Release details</a><a class="ngs-shelf-external" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div><div class="ngs-song-progress" hidden><div class="ngs-progress-label"><span>Song progress</span><span data-song-duration>—</span></div><input type="range" data-song-seek min="0" max="1" value="0" step="1" aria-label="Seek within current song" disabled><div class="ngs-progress-times"><span data-song-elapsed>0:00</span><span data-song-remaining>—</span></div></div><div class="ngs-track-controls ngs-transport" hidden><button type="button" data-prev-track aria-label="Previous track"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zm13 0L9 12l10 7z"/></svg></button><button type="button" data-toggle-play aria-label="Play" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg></button><button type="button" data-next-track aria-label="Next track"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button></div><div class="ngs-volume" hidden><label for="ngs-volume-slider">Volume</label><input id="ngs-volume-slider" type="range" min="0" max="100" value="100" aria-label="Playback volume" disabled></div><section class="ngs-tracklist" hidden aria-label="Album tracklist"><h4 data-track-heading>Album tracklist</h4><div data-track-rows></div></section>';
     document.body.append(panel);
     panel.classList.add("ngs-docked-player");
     panel.querySelector(".ngs-shelf-expand").addEventListener("click", e => { const expanded = panel.classList.toggle("ngs-expanded"); document.body.classList.toggle("ngs-player-expanded",expanded); panel.scrollTop=0; e.currentTarget.querySelector("path").setAttribute("d",expanded?"M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5":"M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"); e.currentTarget.setAttribute("aria-label", expanded ? "Dock player" : "Expand player"); e.currentTarget.title = expanded ? "Dock player" : "Expand player"; e.currentTarget.setAttribute("aria-pressed", String(expanded)); });
@@ -106,6 +107,7 @@ body.ngs-player-expanded{overflow:hidden}
     const artist=session.panel.querySelector("[data-player-artist]");
     const prev=session.panel.querySelector("[data-prev-track]"),next=session.panel.querySelector("[data-next-track]");
     const toggle=session.panel.querySelector("[data-toggle-play]");
+    const volumeBox=session.panel.querySelector(".ngs-volume"),volume=volumeBox.querySelector("input");volumeBox.hidden=false;volume.disabled=true;volume.oninput=()=>{if(active===session&&session.yt)try{session.yt.setVolume(Number(volume.value));}catch{}};
     session.panel.querySelector(".ngs-transport").hidden=false;toggle.disabled=true;
     function syncTransport(state){const playing=state===1;toggle.innerHTML=playing?"<svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 5h4v14H6zm8 0h4v14h-4z\"/></svg>":"<svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l12-7z\"/></svg>";toggle.setAttribute("aria-label",playing?"Pause":"Play");session.panel.classList.toggle("ngs-playing",playing);}
     syncTransport(-1);toggle.onclick=()=>{if(!ready||!session.yt)return;try{if(session.yt.getPlayerState()===1)session.yt.pauseVideo();else session.yt.playVideo();}catch{}};
@@ -139,7 +141,7 @@ body.ngs-player-expanded{overflow:hidden}
       b.addEventListener("click",()=>select(i));return b;
     });
     function mark(i){
-      current=i;scrubbing=false;prev.disabled=i<=0;next.disabled=i>=tracks.length-1;
+      current=i;document.dispatchEvent(new CustomEvent("ngs:active-track",{detail:{id:data.id,start:tracks[i]?.start??null}}));scrubbing=false;prev.disabled=i<=0;next.disabled=i>=tracks.length-1;
       buttons.forEach((b,j)=>b.setAttribute("aria-current",j===i?"true":"false"));
       const row=buttons[i];if(row&&rows.scrollHeight>rows.clientHeight){const offset=row.getBoundingClientRect().top-rows.getBoundingClientRect().top;if(offset<0||offset+row.offsetHeight>rows.clientHeight)rows.scrollTop+=offset-rows.clientHeight/2+row.offsetHeight/2;}
     }
@@ -147,7 +149,7 @@ body.ngs-player-expanded{overflow:hidden}
       if(active!==session||!tracks[i])return;
       if(ready&&session.yt){try{session.yt.seekTo(tracks[i].start,true);session.yt.playVideo();mark(i);title.textContent=tracks[i].title;artist.textContent=[data.artist,data.title].filter(Boolean).join(" · ");return;}catch{}}
       // Direct embed timestamp fallback keeps listening on this page.
-      ready=false;toggle.disabled=true;seek.disabled=true;clearInterval(session.timer);
+      ready=false;toggle.disabled=true;seek.disabled=true;volume.disabled=true;clearInterval(session.timer);
       try{session.yt?.destroy();}catch{}
       session.yt=null;
       const replacement=frame.cloneNode(false);
@@ -164,7 +166,7 @@ body.ngs-player-expanded{overflow:hidden}
         if(active!==session||token!==generation||!target.isConnected)return;
         session.yt=new YT.Player(target,{events:{onReady:event=>{
           if(active!==session||token!==generation)return;
-          ready=true;toggle.disabled=false;syncTransport(event.target.getPlayerState());clearInterval(session.timer);
+          ready=true;toggle.disabled=false;volume.disabled=false;volume.value=String(event.target.getVolume());syncTransport(event.target.getPlayerState());clearInterval(session.timer);
           session.timer=setInterval(()=>{
             if(active!==session||token!==generation)return;
             try{
@@ -174,6 +176,7 @@ body.ngs-player-expanded{overflow:hidden}
               if(i!==current){mark(i);title.textContent=i<0?data.title:tracks[i].title;artist.textContent=[data.artist,data.title].filter(Boolean).join(" · ");}
               const duration=event.target.getDuration();
               paintProgress(t,duration);
+              if(Number.isFinite(duration)&&duration>0&&session.reportedDuration!==duration){session.reportedDuration=duration;document.dispatchEvent(new CustomEvent("ngs:active-track",{detail:{id:data.id,start:tracks[current]?.start??null,duration}}));}
               if(duration>tracks[tracks.length-1].start)buttons[buttons.length-1].querySelector("small").textContent=format(duration-tracks[tracks.length-1].start);
             }catch{}
           },500);
@@ -183,7 +186,7 @@ body.ngs-player-expanded{overflow:hidden}
     summary.replaceChildren(document.createTextNode("Tracklist"));const count=document.createElement("span");count.textContent=tracks.length+" tracks";summary.append(count);
     rows.replaceChildren(...buttons);
     prev.onclick=()=>select(current-1);next.onclick=()=>select(current+1);
-    mark(-1);connect();
+    const initial=tracks.findIndex(t=>t.start===Number(data.start||0));mark(initial);if(initial>=0){title.textContent=tracks[initial].title;artist.textContent=[data.artist,data.title].filter(Boolean).join(" · ");}connect();
   }
   function stop(restoreFocus = false) {
     if (!active) return;
@@ -194,6 +197,8 @@ body.ngs-player-expanded{overflow:hidden}
     previous.panel.querySelector(".ngs-tracklist").hidden=true;
     previous.panel.querySelector(".ngs-transport").hidden=true;
     previous.panel.querySelector(".ngs-song-progress").hidden=true;
+    previous.panel.querySelector(".ngs-volume").hidden=true;
+    document.dispatchEvent(new CustomEvent("ngs:active-track",{detail:{id:previous.id,start:null}}));
     previous.panel.classList.remove("ngs-playing");
     previous.panel.querySelector(".video-frame").replaceChildren();
     previous.panel.hidden = true;
@@ -217,19 +222,21 @@ body.ngs-player-expanded{overflow:hidden}
     panel.querySelector("[data-player-kind]").textContent = data.kind;
     panel.querySelector("[data-player-artist]").textContent = data.artist || "";
     const details = panel.querySelector("[data-player-details]");
-    details.hidden = !/^\/releases\/[a-z0-9-]+\/$/.test(data.details || "");
-    if (!details.hidden) details.href = data.details;
+    const isAlbum=/album/i.test(data.kind);
+    details.hidden = !isAlbum&&!/^\/releases\/[a-z0-9-]+\/$/.test(data.details || "");
+    details.textContent=isAlbum?"View album":"Release details";
+    if (!details.hidden) details.href = isAlbum?"/albums/view/?id="+data.id:data.details;
     panel.querySelector(".ngs-shelf-external").href = "https://www.youtube.com/watch?v=" + data.id;
     const frame = document.createElement("iframe");
     frame.title = data.title + " — NextGen Sessions";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = "https://www.youtube-nocookie.com/embed/" + data.id + "?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin="+encodeURIComponent(location.origin);
+    frame.src = "https://www.youtube-nocookie.com/embed/" + data.id + "?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start="+Math.max(0,Math.floor(Number(data.start)||0))+"&origin="+encodeURIComponent(location.origin);
     panel.querySelector(".video-frame").replaceChildren(frame);
     card.classList.add("ngs-is-playing");
     card.querySelector(".ngs-album-play")?.setAttribute("aria-pressed","true");
-    active = {panel,card,trigger};
+    active = {panel,card,trigger,id:data.id};
     import('/listening-library.js').then(m=>m.recordListening({id:data.id,title:[data.artist,data.title].filter(Boolean).join(' — ')})).catch(()=>{});
     panel.hidden = false;
     document.body.classList.add("ngs-player-open");
@@ -289,7 +296,7 @@ body.ngs-player-expanded{overflow:hidden}
       card.dataset.ngsReady = "1";
       const title = card.querySelector("h3")?.textContent || "Full album";
       const art = card.querySelector(".ngs-album-art > a");
-      if (art) { art.setAttribute("aria-label","Play full album: " + title); art.removeAttribute("target"); }
+      if (art) { art.href="/albums/view/?id="+card.dataset.albumId;art.setAttribute("aria-label","View album: " + title); art.removeAttribute("target"); }
       const button = card.querySelector(".ngs-album-play");
       if (button) button.hidden = false;
       const link = card.querySelector(".ngs-album-link");
@@ -309,7 +316,7 @@ body.ngs-player-expanded{overflow:hidden}
   if (albumGrid) {
     prepareAlbums();
     albumGrid.addEventListener("click", e => {
-      const trigger = e.target.closest(".ngs-album-art > a,.ngs-album-play,.ngs-album-link");
+      const trigger = e.target.closest(".ngs-album-play,.ngs-album-link");
       const card = trigger?.closest("[data-album-id]");
       if (!card || !plainClick(e) || !idOK(card.dataset.albumId)) return;
       e.preventDefault();

@@ -132,3 +132,8 @@ body.ngs-dashboard-2027::before{content:"";position:fixed;inset:0;pointer-events
 .ngs-dashboard-2027 .dash-submit:focus-visible{outline:2px solid #e5c478;outline-offset:2px}
 @media(max-width:1100px){.ngs-dashboard-2027 .dash-submit{gap:6px;padding:7px}.ngs-dashboard-2027 .dash-submit strong{font-size:13px}.ngs-dashboard-2027 .dash-submit .dash-for-artists{display:block;font-size:.52rem}}
 @media(max-width:759px){.ngs-dashboard-2027 .dash-submit .dash-for-artists{display:none}.ngs-dashboard-2027 .dash-submit strong{font-size:12px}}
+
+/* Final homepage finish: restrained metallic warmth, confined to the outer canvas. */
+body.ngs-dashboard-2027{background:radial-gradient(ellipse at 0% 18%,#b78b352e 0%,transparent 34%),radial-gradient(ellipse at 100% 82%,#c49b4b29 0%,transparent 35%),radial-gradient(ellipse at 48% 0%,#ad864411,transparent 55%),#080808}
+body.ngs-dashboard-2027::before{background-image:radial-gradient(circle,#e5c47888 0 .65px,transparent 1.5px),radial-gradient(circle,#b78b4255 0 .7px,transparent 1.6px),linear-gradient(125deg,transparent 12%,#bc984211 12.2%,transparent 12.5%,transparent 83%,#d5b57812 83.2%,transparent 83.5%);background-size:173px 137px,229px 193px,100% 100%;background-position:19px 41px,89px 23px,0 0;mask-image:linear-gradient(90deg,#000,transparent 22%,transparent 78%,#000);opacity:.65}
+@media(max-width:759px){body.ngs-dashboard-2027::before{opacity:.28}body.ngs-dashboard-2027{background:radial-gradient(ellipse at 0% 15%,#b78b3520,transparent 45%),radial-gradient(ellipse at 100% 90%,#b78b3518,transparent 40%),#080808}}

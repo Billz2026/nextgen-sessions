@@ -37,6 +37,30 @@ body.ngs-submit-page{min-height:100dvh;display:flex;flex-direction:column;backgr
 @media(min-width:1100px) and (max-height:850px){.submit-intro{min-height:0;padding:20px 28px}.submit-intro h1{font-size:clamp(2rem,3vw,3rem)}.dm-card{padding:14px 16px}.submit-page{padding-block:10px}.dm-template{padding:10px 12px}}
 @media(max-width:1100px){.ngs-submit-page .nav{gap:12px}.ngs-submit-page .dash-search span{display:none}}
 @media(max-width:800px){.submit-page,.ngs-submit-page .header-inner,.ngs-submit-page .footer-inner{width:calc(100% - 24px)}.dm-grid{grid-template-columns:1fr}.submit-intro{padding:20px;min-height:210px}.ngs-submit-page .dash-search{display:none}.dm-template ol{grid-template-columns:1fr}.dm-template li:nth-last-child(-n+2){grid-column:auto}.ngs-submit-page .header-inner{flex-wrap:wrap}.ngs-submit-page .nav{flex-wrap:wrap;justify-content:center;gap:10px}}
+
+/* Compact desktop fit; preserve natural scrolling on smaller devices. */
+@media(min-width:1000px){
+.submit-page{width:calc(100% - 40px);max-width:1560px;padding-block:10px 12px}
+.submit-intro{min-height:0;padding:22px 30px;margin-bottom:10px}
+.submit-intro h1{font-size:clamp(2rem,3.4vw,3.4rem);margin:5px 0 8px}
+.submit-actions{margin-top:12px}
+.dm-grid{gap:12px}
+.dm-card{padding:14px 18px}
+.sidebar-stack{gap:10px}
+.dm-template{margin-top:9px;padding:10px 12px}
+.notice{margin-top:9px;padding:8px 10px}
+body.ngs-submit-page .site-footer{padding:10px 0;min-height:0}
+body.ngs-submit-page .site-footer .footer-inner{padding-block:0;min-height:0}
+}
+@media(min-width:1000px) and (max-height:760px){
+.submit-intro{padding:16px 24px}
+.submit-intro h1{font-size:clamp(2rem,3vw,3rem)}
+.dm-card{padding:12px 16px}
+.dm-template ol{gap:4px 18px}
+.dm-card li+li{margin-top:3px}
+.dm-card p{margin:4px 0}
+.submit-page{padding-block:8px}
+}
 </style>
 </head>
 <body class="ngs-submit-page">

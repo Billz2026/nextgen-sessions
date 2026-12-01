@@ -123,7 +123,7 @@ jobs:
 
             const route = page.locator('.discography-card', { hasText: 'On Route' });
             await route.waitFor({ state: 'visible' });
-            await route.getByRole('link', { name: /Play here/i }).click();
+            await route.getByRole('button', { name: /Play here/i }).click();
             const iframe = page.locator('.profile-video-frame iframe');
             await iframe.waitFor({ state: 'attached' });
             const source = await iframe.getAttribute('src');

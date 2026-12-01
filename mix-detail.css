@@ -230,3 +230,28 @@ body.ngs-mix-detail .mix-selector{max-height:calc(100dvh - 250px)}
 body.ngs-mix-detail .mix-option-grid{align-content:start}
 }
 @media(max-width:759px){body.ngs-mix-detail .mix-detail-art{flex-basis:96px;width:96px;height:54px;max-height:54px}}
+
+/* V4: bounded desktop workspace, natural video aspect and independent selector. */
+body.ngs-mix-detail .mix-detail-page>.mix-detail-hero{position:relative;isolation:isolate;overflow:hidden;padding:8px 14px}
+body.ngs-mix-detail .mix-detail-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#21180df5 15%,#151413c9 65%,#15141399),var(--collection-art,none) right center/cover no-repeat;pointer-events:none}
+body.ngs-mix-detail .mix-now-playing>div:first-child{flex:1;min-width:160px}
+body.ngs-mix-detail .mix-now-playing .ngs-mix-save-host{margin:0;flex:none}
+body.ngs-mix-detail .mix-now-playing .ngs-mix-save{white-space:nowrap}
+body.ngs-mix-detail .mix-selector{align-self:stretch;gap:8px}
+body.ngs-mix-detail .mix-selector .mix-option-grid{flex:1 1 0;min-height:0;align-content:start;grid-auto-rows:max-content}
+body.ngs-mix-detail .mix-option{grid-template-columns:112px minmax(0,1fr);padding:8px;gap:12px}
+body.ngs-mix-detail .mix-option img{width:112px;height:63px;aspect-ratio:16/9;object-fit:contain}
+body.ngs-mix-detail .mix-option strong{font-size:1rem}
+body.ngs-mix-detail .mix-selector-info{flex:none;border-top:1px solid #a9824544;padding:10px 4px 2px;color:#c7bca8;font-size:.82rem;line-height:1.45}
+body.ngs-mix-detail .mix-selector-info strong{display:block;color:#f4f0e6;margin-bottom:5px;font-size:.98rem}
+body.ngs-mix-detail .mix-selector-info p{margin:0 0 7px}
+body.ngs-mix-detail .mix-selector-info a{color:#e5c478}
+@media(min-width:1000px) and (min-height:650px){
+body.ngs-mix-detail .mix-player-experience{grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);align-items:stretch}
+body.ngs-mix-detail .mix-player-shell .mix-player-frame{width:min(100%,calc((100dvh - 410px)*16/9));aspect-ratio:16/9;margin-inline:auto;background:#050505}
+body.ngs-mix-detail .mix-player-shell{align-self:stretch;background:#080808}
+body.ngs-mix-detail .mix-selector{min-height:0;max-height:calc(100dvh - 305px)}
+body.ngs-mix-detail .mix-player-experience>.mix-selector{height:100%;box-sizing:border-box}
+}
+@media(max-width:999px){body.ngs-mix-detail .mix-selector .mix-option-grid{flex:auto;max-height:360px}}
+@media(max-width:600px){body.ngs-mix-detail .mix-option{grid-template-columns:90px minmax(0,1fr)}body.ngs-mix-detail .mix-option img{width:90px;height:auto}}

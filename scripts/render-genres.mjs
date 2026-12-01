@@ -59,7 +59,7 @@ const LANES = {
       searchDescription:
         "Discover new independent dancehall artists and original 2026 music on NextGen Sessions, from Jamaican gully records and melodic dancehall to bashment mixes.",
       heroCopy:
-        "Discover new independent dancehall artists and original 2026 releases across NextGen Sessions, from melodic Jamaican records and bashment movement to harder gullyside pressure.",
+        "Original Jamaican dancehall. Melodic riddims, bashment and gullyside pressure. Discover the roster and hear the latest releases.",
       eyebrow: "New dancehall music 2026",
       title: "Discover independent dancehall artists and original 2026 releases.",
       body:

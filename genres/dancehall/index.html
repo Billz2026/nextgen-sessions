@@ -740,6 +740,32 @@ html body.ngs-dancehall-dashboard .genre-artist-grid .genre-artist-card{height:5
 html body.ngs-dancehall-dashboard .genre-artist-grid .genre-artist-card img{width:52px!important;height:52px!important;max-height:52px!important}
 }
 </style>
+<style id="dancehall-premium-finish">
+/* Cosmetic-only desktop finish: retain the approved grid and row heights. */
+@media(min-width:1001px){
+html body.ngs-dancehall-dashboard{--dancehall-champagne:#e3c17d;--dancehall-panel:#141311}
+html body.ngs-dancehall-dashboard .genre-hub-section{background:linear-gradient(145deg,#1b1915 0%,#111110 48%);border-color:#ad8b4d4d;box-shadow:inset 0 1px 0 #e3c17d12}
+html body.ngs-dancehall-dashboard .genre-hub-hero{border-color:#ad8b4d80;background:radial-gradient(ellipse at 0 0,#8f6f2830,transparent 72%),linear-gradient(125deg,#1b1912,#0d0d0c 75%)}
+html body.ngs-dancehall-dashboard .division-project{background:linear-gradient(135deg,#201c15,#111110 68%);border-color:#ad8b4d55;box-shadow:inset 0 1px 0 #e3c17d12}
+html body.ngs-dancehall-dashboard .division-project-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html body.ngs-dancehall-dashboard .division-project-body img{max-height:90px;width:100%;object-fit:contain;filter:brightness(1.04) contrast(1.02)}
+html body.ngs-dancehall-dashboard .genre-release-card{grid-template-columns:92px minmax(0,1fr);background:linear-gradient(110deg,#1b1915,#101010 65%);border-color:#ad8b4d38}
+html body.ngs-dancehall-dashboard .genre-release-art{background:#080808}
+html body.ngs-dancehall-dashboard .genre-release-art img{object-fit:contain!important;filter:brightness(1.05)}
+html body.ngs-dancehall-dashboard .genre-artist-grid .genre-artist-card{background:linear-gradient(110deg,#201c16,#101010 66%);border-color:#ad8b4d38}
+html body.ngs-dancehall-dashboard .genre-artist-grid .genre-artist-card img{filter:brightness(1.12) contrast(1.02)}
+html body.ngs-dancehall-dashboard .genre-hub-section .section-heading h2{color:#f7f3e9;font-weight:800;letter-spacing:-.02em}
+html body.ngs-dancehall-dashboard .genre-hub-section .section-heading .eyebrow{color:var(--dancehall-champagne);font-weight:800}
+html body.ngs-dancehall-dashboard .genre-artist-copy span,html body.ngs-dancehall-dashboard .division-project-label{color:var(--dancehall-champagne)}
+html body.ngs-dancehall-dashboard .genre-release-date{color:#bcb4a5}
+html body.ngs-dancehall-dashboard .genre-related-card{background:#151411;border-color:#ad8b4d38}
+html body.ngs-dancehall-dashboard .division-quick a{background:linear-gradient(120deg,#272218,#151412);border-color:#ad8b4d55}
+html body.ngs-dancehall-dashboard :is(.genre-release-card,.genre-artist-card,.genre-related-card,.division-quick a):hover{border-color:var(--dancehall-champagne);box-shadow:inset 0 0 0 1px #e3c17d20;transform:none}
+}
+@media(min-width:1001px) and (max-height:850px){
+html body.ngs-dancehall-dashboard .genre-release-card{grid-template-columns:none}
+}
+</style>
 </head><body class="ngs-dancehall-dashboard">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="NextGen Sessions home"><img src="/assets/nextgen-header-wordmark-2026.webp" width="1600" height="663" alt="NextGen Sessions"></a><nav class="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/albums/">Albums</a><a aria-current="page" href="/genres/">Genres</a><a href="/mixes/">Mixes</a><a href="/search/">Search</a><a href="/#about">About</a><a href="/submit.html">Submit</a><a class="nav-cta" href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a></nav></div></header>

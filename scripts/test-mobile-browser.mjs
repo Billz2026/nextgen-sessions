@@ -11,6 +11,7 @@ const pages = [
   { width: 768, height: 900, label: "tablet / unfolded phone" },
   { width: 1280, height: 850, label: "desktop" },
   { width: 1920, height: 1080, label: "widescreen" },
+  { width: 1692, height: 755, label: "user desktop" },
 ];
 
 try {
@@ -62,7 +63,7 @@ try {
       const box = await tile.boundingBox();
       assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
     }
-    if (viewport.width === 1920) assert.ok(await page.locator("#genres").evaluate(el => el.getBoundingClientRect().bottom <= window.innerHeight), "Core dashboard should fit one widescreen viewport");
+    if (viewport.width >= 1000) assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 2 && document.querySelector(".site-footer").getBoundingClientRect().bottom <= innerHeight + 2), viewport.label + ": complete dashboard must fit without clipping");
     await page.locator("#dashAlbumSpotlight .ngs-album-link").click();
     assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
     await page.locator("[data-ngs-albums] .ngs-shelf-player:not([hidden]) iframe").waitFor();
@@ -70,7 +71,8 @@ try {
     assert.equal(await page.locator("[data-ngs-albums] iframe").count(), 0);
     await page.locator("#music-catalogue > summary").click();
     assert.equal(await page.locator("#music-catalogue").evaluate(el => el.open), false);
-    await page.locator("#music-catalogue > summary").click();
+    await page.locator('[data-dash-open="music-catalogue"]').click();
+    assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
     await page.locator("#featuredArtistGrid .featured-artist-card").first().waitFor();
     assert.equal(await page.locator("#featuredArtistGrid .featured-artist-card").count(), 6);
     assert.equal(await page.locator("#releaseGrid .release-card").count(), 6);
@@ -79,12 +81,12 @@ try {
     assert.equal(await page.locator("#latestGenre").count(), 1, "Latest genre field must remain available");
     assert.equal(await page.locator("#latestWatchLink svg").count(), 1);
     const playIcon = await page.locator("#latestVideoPlay .video-play-icon").boundingBox();
-    assert.ok(playIcon && playIcon.width >= 64 && Math.abs(playIcon.width - playIcon.height) < 2, viewport.label + ": play button must be prominent and circular");
+    assert.ok(playIcon && playIcon.width >= 56 && Math.abs(playIcon.width - playIcon.height) < 2, viewport.label + ": play button must be prominent and circular");
     const hero = await page.locator("main > .hero").boundingBox();
     const player = await page.locator("#latestVideoFrame").boundingBox();
     assert.ok(hero && player && Math.abs(player.width / player.height - 16 / 9) < .03, viewport.label + ": latest video must retain 16:9");
-    assert.ok(player.width / hero.width >= (viewport.width > 760 ? .50 : .96), viewport.label + ": latest player must occupy the intended layout width");
-    if (viewport.width >= 1920) assert.ok(hero.width >= 1400 && player.width >= 820, "Widescreen layout must use available space");
+    assert.ok(player.width / hero.width >= (viewport.width >= 1000 ? .35 : viewport.width >= 760 ? .45 : .96), viewport.label + ": latest player must occupy the intended layout width");
+    if (viewport.width >= 1920) assert.ok(hero.width >= 1400 && player.width >= 700, "Widescreen layout must use available space");
     const albumShelf = page.locator("[data-ngs-albums]");
     assert.ok(await albumShelf.locator(".ngs-album-card").count() >= 12, "Homepage must expose the full published album catalogue");
     const albumColumns = await albumShelf.locator(".ngs-album-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);

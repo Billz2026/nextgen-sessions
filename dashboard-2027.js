@@ -44,8 +44,7 @@
     const play = card?.querySelector(".ngs-album-play");
     if (!play || play.hidden) return;
     e.preventDefault();
-    catalogue.open = true;
-    play.click();
+    document.dispatchEvent(new CustomEvent("ngs:play-docked", {detail:{id:featuredId,card:spot.querySelector("[data-album-id]") || card,trigger,title:card.querySelector("h3")?.textContent || "Full album",artist:card.querySelector(".ngs-album-copy p")?.textContent,kind:"Official full album"}}));
   });
   // A collapsed catalogue must never continue playing a hidden video.
   catalogue.addEventListener("toggle", () => {

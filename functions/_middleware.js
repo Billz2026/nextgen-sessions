@@ -4,7 +4,7 @@ const LEGACY_HOSTS = new Set([
   "www.nextgensessions.com"
 ]);
 
-const MOBILE_NAV_VERSION = "20261202-phase3";
+const MOBILE_NAV_VERSION = "20261202-about1";
 const VISUAL_SYSTEM_VERSION = "20261202-phase3";
 const ANDRE_PORTRAIT_VERSION = "20260806-andre3";
 const HEADER_LOGO_SRC = "/assets/nextgen-header-wordmark-2026.webp";
@@ -59,7 +59,7 @@ class SharedFooterRewriter {
     const links = [
       ["Home", "/"], ["Artists", "/artists/"], ["Releases", "/releases/"],
       ["Albums", "/albums/"], ["Genres", "/genres/"], ["Mixes", "/mixes/"],
-      ["Search", "/search/"], ["My Library", "/library/"], ["About", "/#about"],
+      ["Search", "/search/"], ["My Library", "/library/"], ["About", "/about/"],
       ["Submit", "/submit"], ["Privacy", "/privacy/"],
       ["YouTube", "https://www.youtube.com/@NextGenSessions"],
       ["TikTok", "https://www.tiktok.com/@nextgensessions"],
@@ -98,6 +98,10 @@ class VisualSystemBodyMarker {
   }
 }
 
+class AboutLinkRewriter {
+  element(element) { element.setAttribute("href", "/about/"); element.removeAttribute("data-dash-open"); }
+}
+
 class SharedBodyInjector {
   element(element) {
     element.append(
@@ -131,6 +135,7 @@ export async function onRequest(context) {
   const rewriter = new HTMLRewriter()
     .on("a.brand img", new HeaderLogoRewriter())
     .on("head", new MobileNavHeadInjector())
+    .on('a[href="/#about"], a[href="/#about-nextgen"]', new AboutLinkRewriter())
     .on("footer.site-footer .footer-links", new SharedFooterRewriter())
     .on("body", new SharedBodyInjector());
 

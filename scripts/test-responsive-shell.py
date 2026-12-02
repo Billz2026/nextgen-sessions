@@ -66,8 +66,8 @@ roster_source = (ROOT / "artists.js").read_text(encoding="utf-8")
 roster_match = re.search(r"window\.NGS_ARTISTS\s*=\s*(\[[\s\S]*?\]);", roster_source)
 assert roster_match, "Cannot read official artist roster"
 roster_count = len(json.loads(roster_match.group(1)))
-assert "Discover the full roster." in artists, "Evergreen artist landing copy missing"
-assert re.search(r'id="rosterCount"[^>]*>All artists</div>', artists), "Unfiltered roster label must remain evergreen"
+assert "Discover Our Artists" in artists, "Evergreen artist landing heading missing"
+assert 'id="rosterPageStatus"' in artists, "Accessible roster pagination status missing"
 assert len(re.findall(r'class="artist-roster-card(?:\s|")', artists)) == roster_count, "Static roster must retain every artist"
 assert 'id="artistGenre"' in artists and 'id="artistSearch"' in artists, "Artist discovery controls missing"
 assert "Published profile pages open directly" not in artists, "Old artist-profile wording remains"

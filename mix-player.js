@@ -374,6 +374,59 @@
       }
     }
 
+    // Keep the listening workspace in view; secondary information stays accessible.
+    if(page && selector && optionsRoot.matches("[data-mix-options]")){
+      const info=selector.querySelector(".mix-selector-info");
+      const extras=Array.from(page.querySelectorAll(":scope > .mix-related"));
+      const tabs=document.createElement("nav");tabs.className="mix-dashboard-tabs";tabs.setAttribute("aria-label","Collection sections");
+      const views=[];
+      function addTab(label,node){
+        if(!node)return;
+        const panel=document.createElement("div");panel.className="mix-dashboard-panel";panel.id="mix-dashboard-panel-"+views.length;
+        node.before(panel);panel.append(node);
+        const button=document.createElement("button");button.type="button";button.textContent=label;button.setAttribute("aria-controls",panel.id);
+        button.addEventListener("click",()=>selectView(panel));tabs.append(button);views.push({panel,button});
+      }
+      function selectView(target){views.forEach(({panel,button})=>{panel.hidden=panel!==target;button.setAttribute("aria-pressed",String(panel===target));});}
+      addTab("Listen",optionsRoot);
+      addTab("About",info);
+      extras.forEach((node,i)=>{
+        selector.append(node);
+        addTab(node.hasAttribute("data-static-mix-catalogue")?"Full catalogue":i?"More music":"Discover",node);
+      });
+      selector.querySelector(".mix-selector-heading")?.after(tabs);
+      selectView(views[0].panel);
+      const back=page.querySelector(":scope > .mix-back");
+      if(back)hero?.querySelector(".mix-detail-copy")?.prepend(back);
+      const pager=document.createElement("nav");pager.className="mix-dashboard-pager";pager.setAttribute("aria-label","Recording pages");
+      const prev=document.createElement("button"),next=document.createElement("button"),status=document.createElement("span");
+      prev.type=next.type="button";prev.textContent="‹ Previous";next.textContent="Next ›";status.setAttribute("aria-live","polite");pager.append(prev,status,next);
+      views[0].panel.append(pager);
+      let index=0,size=4;
+      function render(){
+        const rows=Array.from(optionsRoot.querySelectorAll("[data-mix-option]"));
+        const total=Math.max(1,Math.ceil(rows.length/size));index=Math.max(0,Math.min(index,total-1));
+        rows.forEach((row,i)=>{row.hidden=i<index*size||i>=(index+1)*size;});
+        prev.disabled=index===0;next.disabled=index===total-1;pager.hidden=total<=1;
+        const label=rows.length?(index*size+1)+"–"+Math.min((index+1)*size,rows.length)+" of "+rows.length:"";
+        if(status.textContent!==label)status.textContent=label;
+      }
+      function fit(){
+        const old=size;
+        const fitted=matchMedia("(min-width:680px) and (min-height:480px)").matches;
+        const height=views[0].panel.clientHeight;
+        if(fitted&&height>0)size=Math.max(1,Math.floor((height-38)/76));else if(!fitted)size=5;
+        if(old!==size)index=Math.floor(index*old/size);
+        render();
+      }
+      prev.onclick=()=>{index--;render();};next.onclick=()=>{index++;render();};
+      tabs.addEventListener("click",()=>requestAnimationFrame(fit));
+      new MutationObserver(()=>{const rows=Array.from(optionsRoot.querySelectorAll("[data-mix-option]"));const active=rows.findIndex(row=>row.classList.contains("is-active"));if(active>=0)index=Math.floor(active/size);fit();}).observe(optionsRoot,{childList:true});
+      if(typeof ResizeObserver==="function")new ResizeObserver(()=>fit()).observe(views[0].panel);
+      window.addEventListener("resize",fit,{passive:true});
+      document.body.classList.add("ngs-mix-dashboard-ready");
+      fit();
+    }
     hydrateCollection();
   });
 })();

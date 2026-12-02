@@ -71,8 +71,11 @@
   const rosterPageStatus=document.getElementById("rosterPageStatus");
   function rosterPageSize(){
     if(!rosterPagination)return Infinity;
-    const columns=innerWidth>=1400?9:innerWidth>1200?6:innerWidth>800?4:innerWidth>500?3:2;
-    return columns*(innerWidth>=1400&&innerHeight>=700?4:innerWidth>800&&innerHeight<540?1:2);
+    const w=innerWidth,h=innerHeight;const fitted=w>=680&&h>=480;
+    const columns=fitted?(w>=1400?9:w>=1000?6:4):(w>500?3:2);
+    const rows=fitted?(h>=700&&w>=1400?4:h>=600?2:1):2;
+    rosterGrid.style.setProperty("--catalogue-cols",columns);
+    return columns*rows;
   }
   function renderRoster(query, keepPage=false) {
     if (!rosterGrid) return;
@@ -92,7 +95,7 @@
       rosterPagination.hidden=pageCount<=1;
       rosterPrev.disabled=rosterPage===0;
       rosterNext.disabled=rosterPage>=pageCount-1;
-      rosterPageStatus.textContent="Browse artists";
+      rosterPageStatus.textContent=filtered.length ? (start+1)+"–"+Math.min(start+visible.length,filtered.length)+" of "+filtered.length : "No artists";
     }
     rosterGrid.innerHTML = filtered.length ? visible.map(rosterCard).join("") : '<p class="roster-empty">No matching artists. Try a different search or clear your filters.</p>';
     installImageFallbacks(rosterGrid);

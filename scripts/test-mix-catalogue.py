@@ -199,3 +199,8 @@ assert module.preserve_generation_time_if_unchanged(rebuilt, unchanged)["generat
 changed = {**catalogue, "total": catalogue["total"] + 1, "generatedAt": "2026-08-10T02:00:00Z"}
 assert module.preserve_generation_time_if_unchanged(changed, unchanged)["generatedAt"] == "2026-08-10T02:00:00Z"
 print("Mix catalogue automation tests passed.")
+
+assert module.parse_tracklist("Tracklist:\n00:00 Intro\n03:15 – Artist — Song\n1:00:05 Final", 4000) == [{"start":0,"title":"Intro"},{"start":195,"title":"Artist — Song"},{"start":3605,"title":"Final"}]
+assert module.parse_tracklist("00:00 Intro\n00:00 Duplicate", 1000) == []
+assert module.parse_tracklist("00:00 Intro\n99:99 Invalid", 1000) == []
+assert module.parse_tracklist("No chapters here", 1000) == []

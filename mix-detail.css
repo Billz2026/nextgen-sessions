@@ -318,3 +318,13 @@ body.ngs-mix-dashboard-ready .site-footer .footer-inner{min-height:0;height:auto
  body.ngs-mix-dashboard-ready .mix-player-shell .mix-player-frame{width:100%;height:auto;aspect-ratio:16/9}
  body.ngs-mix-dashboard-ready .mix-selector .mix-option-grid{flex:auto}
 }
+
+/* Timestamp tracklist, within the existing selector height budget. */
+body.ngs-mix-dashboard-ready .mix-tracklist{min-height:0;overflow:auto;flex:1;scrollbar-width:thin}
+body.ngs-mix-dashboard-ready .mix-tracklist h4{font-size:13px;line-height:1.2;margin:4px 0 8px;color:#e5c478}
+body.ngs-mix-dashboard-ready .mix-tracklist p{font-size:13px;line-height:1.5;color:#c7bca8;margin:8px 0}
+body.ngs-mix-dashboard-ready .mix-track-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:40px;text-align:left;padding:5px 7px;background:#171513;border:0;border-bottom:1px solid #ffffff14;border-radius:5px;color:#eee;font:inherit;font-size:12px;cursor:pointer}
+body.ngs-mix-dashboard-ready .mix-track-row span:nth-child(2){overflow-wrap:anywhere}
+body.ngs-mix-dashboard-ready .mix-track-row span:last-child{color:#e5c478;font-variant-numeric:tabular-nums}
+body.ngs-mix-dashboard-ready .mix-track-row:hover,body.ngs-mix-dashboard-ready .mix-track-row[aria-pressed=true]{background:#e5c47820}
+body.ngs-mix-dashboard-ready .mix-track-row:focus-visible{outline:2px solid #e5c478;outline-offset:-2px}

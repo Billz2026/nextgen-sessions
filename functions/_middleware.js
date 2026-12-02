@@ -4,8 +4,8 @@ const LEGACY_HOSTS = new Set([
   "www.nextgensessions.com"
 ]);
 
-const MOBILE_NAV_VERSION = "20261202-uniform1";
-const VISUAL_SYSTEM_VERSION = "20261202-phase2";
+const MOBILE_NAV_VERSION = "20261202-phase3";
+const VISUAL_SYSTEM_VERSION = "20261202-phase3";
 const ANDRE_PORTRAIT_VERSION = "20260806-andre3";
 const HEADER_LOGO_SRC = "/assets/nextgen-header-wordmark-2026.webp";
 

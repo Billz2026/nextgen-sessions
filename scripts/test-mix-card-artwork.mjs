@@ -101,12 +101,12 @@ assert.match(
 );
 
 assert.ok(
-  source.includes('card.href = "https://www.youtube.com/playlist?list=PLFKXfJUlSHf4"'),
-  "Desi Mixes must link to the full playlist, preserving older mixes"
+  source.includes('card.href = "/mixes/desi-mixes/"'),
+  "Desi Mixes must link to the internal full collection, preserving older mixes"
 );
 assert.ok(
-  source.includes('card.href = "https://www.youtube.com/playlist?list=PLbBX67a5Ae3o"'),
-  "Special Mixes must link to the full playlist"
+  source.includes('card.href = "/mixes/special-mixes/"'),
+  "Special Mixes must link to the internal full collection"
 );
 assert.ok(
   source.includes('if (!grid || !items.length || grid.querySelector("[data-auto-desi-card]")) return;'),
@@ -116,4 +116,8 @@ assert.ok(
   source.includes('if (!grid || !items.length || grid.querySelector("[data-auto-special-mix-card]")) return;'),
   "Special Mixes card must remain hidden until its first public video"
 );
-console.log("Mix artwork, complete playlist links, and hidden-before-release cards validated.");
+for (const [path, group] of [["desi-mixes","bhangra"],["special-mixes","other"]]) {
+  const html = await readFile(new URL("../mixes/"+path+"/index.html", import.meta.url), "utf8");
+  assert.ok(html.includes('data-source="/mixes.json"') && html.includes('data-source-type="mixes"') && html.includes('data-group="'+group+'"'), path+" must load the complete collection from the catalogue");
+}
+console.log("Mix artwork, internal full collection links, and hidden-before-release cards validated.");

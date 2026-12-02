@@ -17,6 +17,8 @@
     { label: 'Albums', href: '/albums/', key: 'albums' },
     { label: 'Genres', href: '/genres/', key: 'genres' },
     { label: 'Mixes', href: '/mixes/', key: 'mixes' },
+    { label: 'Search', href: '/search/', key: 'search' },
+    { label: 'My Library', href: '/library/', key: 'library' },
     { label: 'About', href: '/#about', key: 'about' },
     { label: 'Submit', href: '/submit', key: 'submit' },
     {
@@ -35,11 +37,13 @@
     if (item.key === 'genres') return currentPath === '/genres' || currentPath.startsWith('/genres/');
     if (item.key === 'albums') return currentPath === '/albums' || currentPath.startsWith('/albums/');
     if (item.key === 'mixes') return currentPath === '/mixes' || currentPath.startsWith('/mixes/');
+    if (item.key === 'search' || item.key === 'library') return currentPath === '/' + item.key || currentPath.startsWith('/' + item.key + '/');
     if (item.key === 'submit') return currentPath === '/submit' || currentPath === '/submit.html';
     return false;
   }
 
   nav.replaceChildren(...links.map(item => {
+    
     const anchor = document.createElement('a');
     anchor.textContent = item.label;
     anchor.href = item.href;
@@ -49,6 +53,7 @@
       anchor.target = '_blank';
       anchor.rel = 'noopener';
     }
+    if (item.key === 'about' && currentPath === '/') { anchor.href = '#about'; anchor.dataset.dashOpen = 'about'; }
     if (isCurrent(item)) anchor.setAttribute('aria-current', 'page');
     return anchor;
   }));
@@ -71,11 +76,11 @@
   backdrop.setAttribute('aria-label', 'Close navigation menu');
   document.body.append(backdrop);
 
-  const mobileQuery = window.matchMedia('(max-width: 980px)');
+  const mobileQuery = window.matchMedia('(max-width: 1199px)');
   let previousFocus = null;
 
   function focusableItems() {
-    return [toggle, ...nav.querySelectorAll('a[href]')].filter(element => !element.hasAttribute('disabled'));
+    return [toggle, ...nav.querySelectorAll('a[href], button:not([disabled])')].filter(element => !element.hasAttribute('disabled'));
   }
 
   function setOpen(open, returnFocus = true) {
@@ -103,7 +108,7 @@
   backdrop.addEventListener('click', () => setOpen(false));
 
   nav.addEventListener('click', event => {
-    if (event.target.closest('a')) setOpen(false, false);
+    if (event.target.closest('a, button')) setOpen(false, false);
   });
 
   document.addEventListener('keydown', event => {

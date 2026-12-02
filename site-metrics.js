@@ -33,7 +33,7 @@
   ]);
 
   function ensureMobileNavigation() {
-    const version = "20261125-albums1";
+    const version = "20261202-uniform1";
     if (!document.querySelector('link[href^="/mobile-nav.css"]')) {
       const stylesheet = document.createElement("link");
       stylesheet.rel = "stylesheet";
@@ -69,13 +69,15 @@
 
   function isCurrentInternal(href) {
     const path = currentPath();
+    if (href === "/") return path === "/";
+    if (href === "/library/") return path === "/library" || path.startsWith("/library/");
     if (href === "/artists/") return path === "/artists" || path.startsWith("/artists/");
     if (href === "/releases/") return path === "/releases" || path.startsWith("/releases/");
     if (href === "/genres/") return path === "/genres" || path.startsWith("/genres/");
     if (href === "/albums/") return path === "/albums" || path.startsWith("/albums/");
     if (href === "/mixes/") return path === "/mixes" || path.startsWith("/mixes/");
     if (href === "/search/") return path === "/search" || path.startsWith("/search/");
-    if (href === "/submit.html") return path === "/submit" || path === "/submit.html";
+    if (href === "/submit.html" || href === "/submit") return path === "/submit" || path === "/submit.html";
     if (href === "/privacy/") return path === "/privacy" || path.startsWith("/privacy/");
     return false;
   }
@@ -83,25 +85,17 @@
   function standardizeFooter() {
     const footerLinks = document.querySelector(".footer-links");
     if (!footerLinks) return;
-    // Preserve homepage-specific catalogue controls in the approved dashboard.
-    if (document.body.classList.contains("ngs-dashboard-2027")) {
-      if (!footerLinks.querySelector('a[href="/privacy/"]')) {
-        const privacy = document.createElement("a");
-        privacy.href = "/privacy/";
-        privacy.textContent = "Privacy";
-        footerLinks.append(privacy);
-      }
-      return;
-    }
-
     const links = [
+      { label: "Home", href: "/" },
       { label: "Artists", href: "/artists/" },
       { label: "Releases", href: "/releases/" },
-      { label: "Genres", href: "/genres/" },
       { label: "Albums", href: "/albums/" },
+      { label: "Genres", href: "/genres/" },
       { label: "Mixes", href: "/mixes/" },
       { label: "Search", href: "/search/" },
-      { label: "Submit", href: "/submit.html" },
+      { label: "My Library", href: "/library/" },
+      { label: "About", href: "/#about" },
+      { label: "Submit", href: "/submit" },
       { label: "Privacy", href: "/privacy/" },
       { label: "YouTube", href: "https://www.youtube.com/@NextGenSessions", external: true },
       { label: "TikTok", href: SOCIAL.tiktok, external: true },
@@ -113,6 +107,7 @@
       const anchor = document.createElement("a");
       anchor.textContent = item.label;
       anchor.href = item.href;
+      if (item.href === "/#about" && currentPath() === "/") { anchor.href = "#about"; anchor.dataset.dashOpen = "about"; }
       if (item.external) {
         anchor.target = "_blank";
         anchor.rel = "noopener";

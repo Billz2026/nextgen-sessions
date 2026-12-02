@@ -4,7 +4,7 @@ const LEGACY_HOSTS = new Set([
   "www.nextgensessions.com"
 ]);
 
-const MOBILE_NAV_VERSION = "20260809-nav3";
+const MOBILE_NAV_VERSION = "20261202-uniform1";
 const ANDRE_PORTRAIT_VERSION = "20260806-andre3";
 const HEADER_LOGO_SRC = "/assets/nextgen-header-wordmark-2026.webp";
 
@@ -53,6 +53,24 @@ class HeaderLogoRewriter {
   }
 }
 
+class SharedFooterRewriter {
+  element(element) {
+    const links = [
+      ["Home", "/"], ["Artists", "/artists/"], ["Releases", "/releases/"],
+      ["Albums", "/albums/"], ["Genres", "/genres/"], ["Mixes", "/mixes/"],
+      ["Search", "/search/"], ["My Library", "/library/"], ["About", "/#about"],
+      ["Submit", "/submit"], ["Privacy", "/privacy/"],
+      ["YouTube", "https://www.youtube.com/@NextGenSessions"],
+      ["TikTok", "https://www.tiktok.com/@nextgensessions"],
+      ["Instagram", "https://www.instagram.com/next.gensessions/"],
+      ["Contact", "mailto:contact@nextgensessions.com"]
+    ];
+    element.setInnerContent(links.map(([label, href]) =>
+      '<a href="' + href + '"' + (href.startsWith("https:") ? ' target="_blank" rel="noopener"' : '') + '>' + label + '</a>'
+    ).join(""), { html: true });
+  }
+}
+
 class MobileNavHeadInjector {
   element(element) {
     element.append(
@@ -95,6 +113,7 @@ export async function onRequest(context) {
   const enhancedResponse = new HTMLRewriter()
     .on("a.brand img", new HeaderLogoRewriter())
     .on("head", new MobileNavHeadInjector())
+    .on("footer.site-footer .footer-links", new SharedFooterRewriter())
     .on("body", new SharedBodyInjector())
     .transform(response);
 

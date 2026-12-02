@@ -75,7 +75,7 @@
   const reset = document.getElementById("resetArchive");
   const more = document.getElementById("archiveMore");
   const progress = document.getElementById("archiveProgress");
-  const pageSize = () => innerWidth >= 1400 ? (innerHeight >= 650 ? 12 : 6) : innerWidth >= 1000 ? (innerHeight >= 650 ? 10 : 5) : innerWidth >= 760 ? 8 : 4;
+  const pageSize = () => { const w=innerWidth,h=innerHeight;const fitted=w>=680&&h>=480; const dock=document.body.classList.contains("ngs-player-open")&&w>=1200;const cols=fitted?(dock?4:w>=1400?6:w>=1000?5:3):2;document.getElementById("releaseArchiveGrid")?.style.setProperty("--catalogue-cols",cols);return cols*(fitted?(h>=700?2:1):2); };
   let page = 0;
   const prev = document.getElementById("prevReleases");
   let catalogue = [];

@@ -24,6 +24,41 @@ async function mount(){
  tracks.forEach((track,i)=>{const row=el("button","ngs-view-row");row.type="button";row.dataset.trackStart=String(track.start);const label=el("span","ngs-view-track-title",track.title);label.append(el("small","",album.artist));row.append(el("span","",String(i+1).padStart(2,"0")),label,el("span","ngs-view-duration",tracks[i+1]?fmt(tracks[i+1].start-track.start):"—"),el("span","ngs-row-play","▶"));row.onclick=()=>launch(row,track.start);list.append(row)});
  if(!tracks.length)list.append(el("p","","Tracklist is not available yet. The full album can still be played."));
  const related=el("section","ngs-view-related");related.append(el("h2","","Discover more albums"));const grid=el("div","ngs-view-related-grid");const other=a.albums.filter(x=>x.id!==id&&valid.test(x.id)&&Date.parse(x.published)<=Date.now()).sort((x,y)=>Number(y.artist===album.artist)-Number(x.artist===album.artist)).slice(0,4);other.forEach(x=>{const link=el("a","ngs-view-related-card");link.href="/albums/view/?id="+x.id;const img=el("img");img.src="/assets/albums/"+x.id+".webp";img.alt="";img.loading="lazy";img.onerror=()=>{img.onerror=null;img.src="https://i.ytimg.com/vi/"+x.id+"/hqdefault.jpg"};link.append(img,el("strong","",x.albumTitle),el("small","",x.artist));grid.append(link)});related.append(grid);
- root.replaceChildren(hero,list,related);document.addEventListener("ngs:active-track",e=>{if(e.detail?.id!==id)return;for(const row of list.querySelectorAll("[data-track-start]"))row.setAttribute("aria-current",String(Number(row.dataset.trackStart)===e.detail.start));if(Number.isFinite(e.detail.duration)){const last=list.querySelector("button:last-child .ngs-view-duration");if(last&&tracks.length&&e.detail.duration>tracks.at(-1).start){last.textContent=fmt(e.detail.duration-tracks.at(-1).start);copy.querySelector(".ngs-view-meta").textContent=[genre,new Date(album.published).getUTCFullYear(),tracks.length+" tracks",fmt(e.detail.duration)+" total"].filter(Boolean).join(" · ")}}});
+ // Keep a stable track container so pagination never removes playback handlers.
+ const rows=el("div","ngs-view-tracks");
+ const buttons=Array.from(list.querySelectorAll("button[data-track-start]"));
+ if(buttons.length)rows.append(...buttons);else rows.append(...Array.from(list.querySelectorAll("p")));
+ list.append(rows);
+ const pager=el("nav","ngs-view-pager");pager.setAttribute("aria-label","Album track pages");
+ const previous=el("button","","‹ Previous"),pageLabel=el("span"),nextPage=el("button","","Next ›");
+ previous.type=nextPage.type="button";pageLabel.setAttribute("aria-live","polite");pager.append(previous,pageLabel,nextPage);list.append(pager);
+ let page=0,pageSize=6,activeStart=null,scheduled=0;
+ function renderPage(){
+   const total=Math.max(1,Math.ceil(buttons.length/pageSize));
+   page=Math.max(0,Math.min(page,total-1));
+   buttons.forEach((row,i)=>{row.hidden=i<page*pageSize||i>=(page+1)*pageSize;});
+   previous.disabled=page===0;nextPage.disabled=page===total-1;
+   pageLabel.textContent=buttons.length? (page*pageSize+1)+"–"+Math.min((page+1)*pageSize,buttons.length)+" of "+buttons.length:"";
+   pager.hidden=total<=1;
+ }
+ function resizePages(){
+   const old=pageSize;
+   const compact=matchMedia("(min-width:680px) and (min-height:480px)").matches;
+   if(compact){
+     // Reserve heading, column labels, pagination and list padding.
+     const available=list.clientHeight-list.querySelector("h2").offsetHeight-header.offsetHeight-64;
+     pageSize=Math.max(1,Math.floor(available/34));
+   }else pageSize=6;
+   if(old!==pageSize)page=Math.floor(page*old/pageSize);
+   renderPage();
+ }
+ function schedulePages(){if(!scheduled)scheduled=requestAnimationFrame(()=>{scheduled=0;resizePages();});}
+ previous.onclick=()=>{page--;renderPage();};nextPage.onclick=()=>{page++;renderPage();};
+ const back=document.querySelector("main.ngs-album-view > .ngs-back");if(back)copy.prepend(back);
+ root.replaceChildren(hero,list,related);document.body.classList.add("ngs-album-dashboard-ready");
+ resizePages();
+ if(typeof ResizeObserver==="function")new ResizeObserver(schedulePages).observe(list);
+ window.addEventListener("resize",schedulePages,{passive:true});
+ document.addEventListener("ngs:active-track",e=>{if(e.detail?.id!==id)return;if(e.detail.start!==activeStart){activeStart=e.detail.start;const index=buttons.findIndex(row=>activeStart!==null&&Number(row.dataset.trackStart)===activeStart);if(index>=0){page=Math.floor(index/pageSize);renderPage();}}for(const row of list.querySelectorAll("[data-track-start]"))row.setAttribute("aria-current",String(Number(row.dataset.trackStart)===e.detail.start));if(Number.isFinite(e.detail.duration)){const last=rows.querySelector("button:last-child .ngs-view-duration");if(last&&tracks.length&&e.detail.duration>tracks.at(-1).start){last.textContent=fmt(e.detail.duration-tracks.at(-1).start);copy.querySelector(".ngs-view-meta").textContent=[genre,new Date(album.published).getUTCFullYear(),tracks.length+" tracks",fmt(e.detail.duration)+" total"].filter(Boolean).join(" · ")}}});
 }
 mount().catch(()=>{root.replaceChildren(el("h1","","Album unavailable"),el("p","","Return to the album collection and try again."))});

@@ -36,3 +36,66 @@ body.ngs-album-page .nav{margin-inline:auto}
 .ngs-view-label{font-size:.75rem}
 @media(max-width:800px){body.ngs-album-page .header-inner>a.dash-search{display:none!important}body.ngs-album-page .header-inner{width:calc(100% - 24px)}}
 @media(min-width:801px) and (max-width:1100px){body.ngs-album-page .nav{gap:10px}body.ngs-album-page .header-inner>a.dash-search span{display:none}}
+
+/* Universal Album Dashboard 2027 — only active after the album mounts. */
+body.ngs-album-dashboard-ready{background:radial-gradient(ellipse at 3% 20%,#78521d38,transparent 45%),#090909;color:#f4f0e6;min-height:100dvh;display:flex;flex-direction:column}
+body.ngs-album-dashboard-ready main.ngs-album-view{width:calc(100% - 40px);max-width:1600px;padding:8px 0;margin:0 auto;flex:1;min-height:0}
+body.ngs-album-dashboard-ready #album-view{gap:8px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+body.ngs-album-dashboard-ready #album-view>.ngs-view-hero{display:grid;grid-column:1/-1;grid-template-columns:clamp(90px,15vw,170px) minmax(0,1fr);gap:16px;padding:12px;min-height:0;border-color:#b18b4d55;border-radius:12px;align-items:center}
+body.ngs-album-dashboard-ready .ngs-view-cover{object-fit:contain;background:#080808;box-shadow:none}
+body.ngs-album-dashboard-ready .ngs-view-copy{min-width:0}
+body.ngs-album-dashboard-ready .ngs-view-copy h1{font-size:clamp(1.5rem,3vw,3rem);line-height:1.05;margin:3px 0;overflow-wrap:anywhere}
+body.ngs-album-dashboard-ready .ngs-view-copy .ngs-back{margin:0 0 4px;font-size:11px}
+body.ngs-album-dashboard-ready .ngs-view-copy p{margin:3px 0}
+body.ngs-album-dashboard-ready .ngs-view-actions{gap:6px;margin-top:7px}
+body.ngs-album-dashboard-ready .ngs-view-actions button.button{min-height:36px;padding:7px 12px;font-size:12px;border-radius:8px}
+body.ngs-album-dashboard-ready .ngs-view-list,body.ngs-album-dashboard-ready .ngs-view-related{min-height:0;min-width:0;max-height:none;padding:10px;border-color:#b18b4d55;border-radius:12px}
+body.ngs-album-dashboard-ready .ngs-view-list{display:flex;flex-direction:column;gap:3px}
+body.ngs-album-dashboard-ready .ngs-view-list h2,body.ngs-album-dashboard-ready .ngs-view-related h2{font-size:clamp(14px,1.5vw,20px);margin:0 0 4px;line-height:1.2}
+body.ngs-album-dashboard-ready .ngs-view-tracks{min-height:0}
+body.ngs-album-dashboard-ready .ngs-view-row{min-height:34px;padding:5px 7px;font-size:13px;line-height:1.2}
+body.ngs-album-dashboard-ready .ngs-view-row.ngs-view-label{min-height:24px;font-size:11px;flex:none}
+body.ngs-album-dashboard-ready .ngs-view-row[hidden],body.ngs-album-dashboard-ready .ngs-view-pager[hidden]{display:none!important}
+body.ngs-album-dashboard-ready .ngs-view-pager{display:flex;justify-content:center;align-items:center;gap:10px;flex:none;margin-top:auto;padding-top:3px;font-size:11px;color:#d7cbb4}
+body.ngs-album-dashboard-ready .ngs-view-pager button{background:#191713;border:1px solid #b18b4d55;color:#e5c478;border-radius:7px;min-height:30px;padding:5px 10px;font:inherit;cursor:pointer}
+body.ngs-album-dashboard-ready .ngs-view-pager button:disabled{opacity:.4;cursor:default}
+body.ngs-album-dashboard-ready .ngs-view-pager button:focus-visible{outline:2px solid #e5c478;outline-offset:2px}
+body.ngs-album-dashboard-ready .ngs-view-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body.ngs-album-dashboard-ready .ngs-view-related-card{min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:3px;padding:5px;border:1px solid #ffffff12;border-radius:8px}
+body.ngs-album-dashboard-ready .ngs-view-related-card img{object-fit:contain;background:#080808;min-height:0}
+body.ngs-album-dashboard-ready .ngs-view-related-card strong{font-size:12px;line-height:1.2}
+body.ngs-album-dashboard-ready .ngs-view-related-card small{font-size:10px;line-height:1.2}
+body.ngs-album-dashboard-ready .site-footer{padding:3px 0;margin:0;min-height:0}
+body.ngs-album-dashboard-ready .site-footer .footer-inner{min-height:0;height:auto;padding:5px 0;gap:5px;font-size:11px;line-height:1.3;flex-wrap:wrap}
+@media(min-width:680px) and (min-height:480px){
+ body.ngs-album-dashboard-ready{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ body.ngs-album-dashboard-ready main.ngs-album-view{height:100%;min-height:0}
+ body.ngs-album-dashboard-ready #album-view{height:100%;min-height:0;grid-template-rows:minmax(0,clamp(130px,31vh,250px)) minmax(0,1fr);align-items:stretch}
+ body.ngs-album-dashboard-ready #album-view>.ngs-view-hero{overflow:auto;grid-template-columns:minmax(0,min(23%,calc(31vh - 24px))) minmax(0,1fr)}
+ body.ngs-album-dashboard-ready .ngs-view-cover{width:100%;max-height:100%;aspect-ratio:1;align-self:center}
+ body.ngs-album-dashboard-ready .ngs-view-list,body.ngs-album-dashboard-ready .ngs-view-related{overflow:auto;scrollbar-width:thin}
+ body.ngs-album-dashboard-ready .ngs-view-tracks{overflow:auto;flex:1;scrollbar-width:thin}
+ body.ngs-album-dashboard-ready .ngs-view-related{display:flex;flex-direction:column}
+ body.ngs-album-dashboard-ready .ngs-view-related-grid{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+ body.ngs-album-dashboard-ready .ngs-view-related-card img{width:100%;height:100%;aspect-ratio:auto}
+ /* Preserve the existing dock, which reserves desktop space while playing. */
+ body.ngs-album-dashboard-ready.ngs-player-open #album-view{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+ body.ngs-album-dashboard-ready.ngs-player-open .ngs-view-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ngs-album-dashboard-ready .ngs-docked-player:not(.ngs-expanded) .video-frame{height:auto!important;min-height:0;aspect-ratio:16/9!important}
+}
+@media(min-width:680px) and (max-width:999px){
+ body.ngs-album-dashboard-ready main.ngs-album-view{width:calc(100% - 24px);padding:6px 0}
+ body.ngs-album-dashboard-ready #album-view{gap:6px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ body.ngs-album-dashboard-ready #album-view>.ngs-view-hero{padding:8px;gap:10px}
+ body.ngs-album-dashboard-ready .ngs-view-copy h1{font-size:clamp(20px,3vw,28px)}
+ body.ngs-album-dashboard-ready .ngs-view-copy .ngs-view-meta{font-size:11px}
+ body.ngs-album-dashboard-ready .ngs-view-list,body.ngs-album-dashboard-ready .ngs-view-related{padding:7px}
+ body.ngs-album-dashboard-ready .ngs-view-actions button.button{min-height:34px;padding:6px 8px;font-size:11px}
+ body.ngs-album-dashboard-ready .site-header.ngs-nav-ready .header-inner{height:56px;min-height:56px;padding:0}
+}
+@media(max-width:679px){
+ body.ngs-album-dashboard-ready main.ngs-album-view{width:calc(100% - 24px)}
+ body.ngs-album-dashboard-ready #album-view,body.ngs-album-dashboard-ready.ngs-player-open #album-view{grid-template-columns:1fr}
+ body.ngs-album-dashboard-ready #album-view>.ngs-view-hero{grid-template-columns:100px minmax(0,1fr);gap:10px}
+ body.ngs-album-dashboard-ready .ngs-view-row{min-height:40px}
+}

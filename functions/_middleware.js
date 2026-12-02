@@ -104,12 +104,12 @@ class AboutLinkRewriter {
 
 class StarlightHeadInjector {
   element(element) {
-    element.append('<link rel="stylesheet" href="/starlight.css?v=1">', { html: true });
+    element.append('<link rel="stylesheet" href="/starlight.css?v=2">', { html: true });
   }
 }
 class StarlightBodyInjector {
   element(element) {
-    element.append('<script src="/starlight.js?v=4" defer></script>', { html: true });
+    element.append('<script src="/starlight.js?v=5" defer></script>', { html: true });
   }
 }
 

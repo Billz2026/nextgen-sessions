@@ -3,7 +3,7 @@
 
   if (!document.querySelector('script[src^="/site-metrics.js"]')) {
     const metrics = document.createElement("script");
-    metrics.src = "/site-metrics.js?v=20261124-homeorder6";
+    metrics.src = "/site-metrics.js?v=20261202-social";
     metrics.async = true;
     document.head.append(metrics);
   }

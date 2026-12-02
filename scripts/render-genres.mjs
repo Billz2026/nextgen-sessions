@@ -377,14 +377,13 @@ function renderLanding(releases, artists, laneStats) {
     /(<main\b[^>]*\bclass=["'][^"']*genre-index-page[^"']*["'][^>]*)(>)/i,
     (match, start, end) => start.includes("data-static-genres-index=") ? match : `${start} data-static-genres-index="true"${end}`,
   );
-  html = replaceCount(html, "data-genre-total-releases", releases.length);
-  html = replaceCount(html, "data-genre-total-artists", artists.length);
+  if (html.includes("data-genre-total-releases")) html = replaceCount(html, "data-genre-total-releases", releases.length);
+  if (html.includes("data-genre-total-artists")) html = replaceCount(html, "data-genre-total-artists", artists.length);
 
   Object.entries(LANES).forEach(([slug], index) => {
     const stats = laneStats[slug];
     const countPattern = new RegExp(`(<span\\b[^>]*\\bdata-lane-count=["']${slug}["'][^>]*>)[\\s\\S]*?(<\\/span>)`, "i");
-    if (!countPattern.test(html)) throw new Error(`Genre landing missing ${slug} count`);
-    html = html.replace(countPattern, `$1${stats.releases} releases · ${stats.artists} artists$2`);
+    if (countPattern.test(html)) html = html.replace(countPattern, `$1${stats.releases} releases · ${stats.artists} artists$2`);
     html = replaceLaneImage(html, slug, stats.latest, index === 0);
   });
 

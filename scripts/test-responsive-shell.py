@@ -18,7 +18,7 @@ for label in ("Home", "Artists", "Releases", "Genres", "Mixes", "About", "Submit
     assert f"label: '{label}'" in mobile_js, f"Mobile navigation missing {label}"
 assert "key === 'genres'" in mobile_js, "Mobile Genres active-state detection is missing"
 assert "label: 'Featured'" not in mobile_js, "Old Featured-only mobile navigation has returned"
-assert "@media(max-width:980px)" in mobile_css, "Mobile navigation breakpoint is missing"
+assert "@media(max-width:1199px)" in mobile_css, "Mobile navigation breakpoint is missing"
 assert ".nav-toggle" in mobile_css, "Mobile menu toggle styling is missing"
 assert "body.ngs-menu-open{overflow:hidden}" in mobile_css, "Mobile menu body lock is missing"
 assert ".nav-backdrop" in mobile_css, "Mobile menu backdrop is missing"
@@ -66,8 +66,8 @@ roster_source = (ROOT / "artists.js").read_text(encoding="utf-8")
 roster_match = re.search(r"window\.NGS_ARTISTS\s*=\s*(\[[\s\S]*?\]);", roster_source)
 assert roster_match, "Cannot read official artist roster"
 roster_count = len(json.loads(roster_match.group(1)))
-assert "Discover the full roster." in artists, "Evergreen artist landing copy missing"
-assert re.search(r'id="rosterCount"[^>]*>All artists</div>', artists), "Unfiltered roster label must remain evergreen"
+assert "Discover Our Artists" in artists, "Evergreen artist landing heading missing"
+assert 'id="rosterPageStatus"' in artists, "Accessible roster pagination status missing"
 assert len(re.findall(r'class="artist-roster-card(?:\s|")', artists)) == roster_count, "Static roster must retain every artist"
 assert 'id="artistGenre"' in artists and 'id="artistSearch"' in artists, "Artist discovery controls missing"
 assert "Published profile pages open directly" not in artists, "Old artist-profile wording remains"

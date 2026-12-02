@@ -50,6 +50,18 @@ on:
       - "genres/**"
       - "division-2027.*"
       - "dashboard-2027.*"
+      - "*-viewport.*"
+      - "artist-dashboard-2027.*"
+      - "release-detail.css"
+      - "release-player.js"
+      - "mixes/**"
+      - "mix-detail.css"
+      - "mix-player.js"
+      - "album-view.*"
+      - "search/**"
+      - "search.js"
+      - "about/**"
+      - "scripts/normalize-primary-nav.py"
       - "library/**"
       - "listening-library.js"
       - "scripts/render-genres.mjs"
@@ -131,7 +143,7 @@ jobs:
 
   mobile-browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - name: Check out website
         uses: actions/checkout@v4

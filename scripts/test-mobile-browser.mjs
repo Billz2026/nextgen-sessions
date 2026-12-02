@@ -65,7 +65,7 @@ try {
         viewport.label + ": release buttons must fit inside the card");
     }
 
-    if (viewport.width < 980) {
+    if (viewport.width < 1200) {
       const menu = page.locator(".nav-toggle");
       assert.ok(await menu.isVisible(), viewport.label + ": hamburger navigation must be visible");
       await menu.click();
@@ -89,13 +89,14 @@ try {
     }
     if (viewport.width >= 1000) { const layout = await page.evaluate(() => ({height:innerHeight,scrollHeight:document.documentElement.scrollHeight,footerBottom:document.querySelector(".site-footer").getBoundingClientRect().bottom,sections:[...document.querySelectorAll(".site-header,main > .hero,main > #genres,.site-footer")].map(el=>({name:el.className || el.id,height:el.getBoundingClientRect().height,top:el.getBoundingClientRect().top}))})); assert.ok(layout.scrollHeight <= layout.height + 2 && layout.footerBottom <= layout.height + 2, viewport.label + ": complete dashboard must fit without clipping " + JSON.stringify(layout)); }
     await capture(page, viewport, "homepage");
+    const spotlightId=await page.locator("#dashAlbumSpotlight [data-album-id]").getAttribute("data-album-id");
     await page.locator("#dashAlbumSpotlight .ngs-album-link").click();
-    assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
-    await page.locator("[data-ngs-albums] .ngs-shelf-player:not([hidden]) iframe").waitFor();
-    await page.locator("[data-ngs-albums] .ngs-shelf-close").click();
-    assert.equal(await page.locator("[data-ngs-albums] iframe").count(), 0);
-    await page.locator("#music-catalogue > summary").click();
-    assert.equal(await page.locator("#music-catalogue").evaluate(el => el.open), false);
+    const dock=page.locator(".ngs-docked-player:not([hidden])");
+    await dock.locator("iframe").waitFor({state:"attached"});
+    assert.ok((await dock.locator("iframe").getAttribute("src")).includes(spotlightId),"Spotlight must play the selected album");
+    assert.equal(await page.locator("#music-catalogue").evaluate(el=>el.open),false,"Dock must not expand catalogue");
+    await dock.locator(".ngs-shelf-close").click();
+    assert.equal(await page.locator(".ngs-docked-player iframe").count(),0);
     await page.locator('[data-dash-open="music-catalogue"]').click();
     assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
     await page.locator("#featuredArtistGrid .featured-artist-card").first().waitFor();
@@ -112,7 +113,7 @@ try {
     assert.ok(hero && player && Math.abs(player.width / player.height - 16 / 9) < .03, viewport.label + ": latest video must retain 16:9");
     assert.ok(player.width / hero.width >= (viewport.width >= 1000 ? .35 : viewport.width >= 760 ? .45 : .96), viewport.label + ": latest player must occupy the intended layout width");
     if (viewport.width >= 1920) assert.ok(hero.width >= 1400 && player.width >= 700, "Widescreen layout must use available space");
-    const albumShelf = page.locator("[data-ngs-albums]");
+    const albumShelf = page.locator("#music-catalogue [data-ngs-albums]");
     assert.ok(await albumShelf.locator(".ngs-album-card").count() >= 12, "Homepage must expose the full published album catalogue");
     const albumColumns = await albumShelf.locator(".ngs-album-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
     assert.equal(albumColumns, viewport.width <= 980 ? 2 : 4);
@@ -130,13 +131,13 @@ try {
     await albumShelf.locator(".ngs-album-play").first().hover();
     assert.equal(await albumShelf.locator("iframe").count(), 0);
     await albumShelf.locator(".ngs-album-play").first().click();
-    assert.equal(await albumShelf.locator("iframe").count(), 1);
-    assert.ok(await albumShelf.locator(".ngs-shelf-player:not([hidden])").isVisible());
-    const cinema = await albumShelf.locator(".ngs-shelf-player:not([hidden])").boundingBox();
+    assert.equal(await page.locator(".ngs-docked-player iframe").count(), 1);
+    assert.ok(await page.locator(".ngs-docked-player:not([hidden])").isVisible());
+    const cinema = await page.locator(".ngs-docked-player:not([hidden])").boundingBox();
     assert.ok(cinema.width <= viewport.width + 2, "Inline player must fit viewport width");
-    assert.equal(await albumShelf.locator("[data-player-title]").textContent(), await albumShelf.locator(".ngs-album-card h3").first().textContent());
-    await albumShelf.locator(".ngs-shelf-close").click();
-    assert.equal(await albumShelf.locator(".ngs-shelf-player:not([hidden])").count(), 0);
+    assert.equal(await page.locator(".ngs-docked-player [data-player-title]").textContent(), await albumShelf.locator(".ngs-album-card h3").first().textContent());
+    await page.locator(".ngs-docked-player .ngs-shelf-close").click();
+    assert.equal(await page.locator(".ngs-docked-player:not([hidden])").count(), 0);
     assert.equal(await albumShelf.locator("iframe").count(), 0);
     const columns = await page.locator("#featuredArtistGrid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
     assert.equal(columns, viewport.width <= 520 ? 1 : viewport.width <= 980 ? 2 : 3);

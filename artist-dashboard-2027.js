@@ -55,7 +55,7 @@
     list.forEach(e=>{
       const k=classify(e);
       if(k)e.dataset.dashboardPanel=k;
-      if(k)e.classList.toggle("dashboard-panel-inactive",k!==state.active);
+      if(k)e.classList.toggle("dashboard-panel-inactive",k!==state.active || (k==="more" && e!==list.find(item=>classify(item)==="more")));
     });
     const grid=root.querySelector("#artist-discography .discography-grid");
     if(grid){
@@ -74,13 +74,17 @@
       pager.querySelector('[data-step="-1"]').disabled=state.page===0;
       pager.querySelector('[data-step="1"]').disabled=state.page>=pages-1;
     }
+    const sideLink=featured.querySelector(".profile-side-panel [data-featured-link]");
+    const copy=featured.querySelector(".profile-video-copy");
+    if(sideLink&&copy&&!copy.contains(sideLink))copy.append(sideLink);
     // The conversion panel sits outside main. Its social destinations are
     // already in the global footer; keep the panel accessible under More.
     const conversion=document.querySelector("body > [data-ngs-conversion]");
     if(conversion){
       let more=root.querySelector(".dashboard-conversion-panel");
       if(!more){more=document.createElement("section");more.className="profile-section dashboard-conversion-panel";root.append(more);}
-      more.append(conversion);
+      const firstMore=sections().find(e=>classify(e)==="more" && e!==more);
+      if(firstMore){firstMore.append(conversion);more.remove();}else more.append(conversion);
     }
     body.classList.add("ngs-artist-dashboard");
   }

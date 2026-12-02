@@ -277,6 +277,25 @@ try {
     assert.ok(await library.locator("[data-play-next]").isDisabled());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": library overflow");
     console.log("PASS: "+viewport.label+" library history, favourites, queue, persistence and player");
+
+    // Check default dashboards independently of the interaction tests.
+    for(const [route,marker] of [
+      ["/","main"],["/about/","main"],["/artists/","#artistRosterGrid"],["/artists/alia-bleu/","#artistProfile"],["/releases/","#releaseArchiveGrid"],["/releases/alia-bleu-piggyback/","main.release-detail-page"],["/albums/",".ngs-album-grid"],["/albums/view/?id=pX8KaEWxzRU","#album-view .ngs-view-hero"],["/genres/",".genre-hub-grid"],["/genres/dancehall/",".genre-viewport-tabs"],["/mixes/",".mix-grid"],["/mixes/dancehall-mashups/",".mix-dashboard-tabs"],["/library/","#listening-library"],["/search/","#siteSearchInput"],["/submit.html",".dm-grid"]
+    ]){
+      await page.goto(site+route,{waitUntil:"domcontentloaded"});
+      await page.locator(marker).first().waitFor({state:"visible"});
+      await page.evaluate(()=>document.fonts.ready);
+      const layout=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,footer:document.querySelector(".site-footer")?.getBoundingClientRect().bottom}));
+      assert.ok(layout.sw<=layout.w+2,route+" horizontal overflow "+JSON.stringify(layout));
+      if(viewport.width>=680&&viewport.height>=480)assert.ok(layout.sh<=layout.h+2&&layout.footer<=layout.h+2,route+" document must fit "+JSON.stringify(layout));
+      console.log("PASS: viewport "+viewport.label+" "+route);
+    }
+    await page.goto(site+"/search/?q=dancehall",{waitUntil:"domcontentloaded"});
+    await page.locator(".search-page-grid .search-result-row").first().waitFor();
+    const firstSearch=await page.locator(".search-result-row [data-search-result]").evaluateAll(nodes=>nodes.map(n=>n.href));
+    const searchNext=page.locator(".functional-pager button").last();
+    if(await searchNext.isVisible()&&!(await searchNext.isDisabled())){await searchNext.click();const secondSearch=await page.locator(".search-result-row [data-search-result]").evaluateAll(nodes=>nodes.map(n=>n.href));assert.notDeepEqual(secondSearch,firstSearch,"Search pagination must change results");}
+
     await page.close();
   }
 } finally {

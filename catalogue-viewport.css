@@ -1,0 +1,50 @@
+/* Catalogue viewport fitting: only the five index pages opt in. */
+@media(min-width:680px) and (min-height:480px){
+html body.ngs-catalogue-viewport{height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box}
+html body.ngs-catalogue-viewport main#main-content{width:calc(100% - 32px);max-width:1920px;height:100%;min-height:0;margin:0 auto;padding:6px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;overflow:auto;scrollbar-width:thin}
+html body.ngs-catalogue-viewport main#main-content>section{min-width:0}
+html body.ngs-catalogue-viewport :is(.artists-page>section,.archive-section,.ngs-album-section,.genre-index-page>.section){flex:1 1 0;display:flex;flex-direction:column;min-height:0;padding:0;margin:0}
+html body.ngs-catalogue-viewport :is(.artist-roster-grid,.archive-grid,.ngs-album-grid,.genre-hub-grid){flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(var(--catalogue-cols,4),minmax(0,1fr));grid-template-rows:none;grid-auto-rows: minmax(0,1fr);gap:7px;align-content:stretch;overflow:auto;scrollbar-width:thin}
+html body.ngs-catalogue-viewport :is(.artist-roster-card,.archive-release-card,.ngs-album-card,.genre-hub-card){height:auto;min-height:0;min-width:0;max-height:none;align-self:stretch;overflow:hidden}
+html body.ngs-catalogue-viewport :is(.archive-release-card,.ngs-album-card,.genre-hub-card){display:flex;flex-direction:column}
+html body.ngs-catalogue-viewport :is(.archive-release-art,.ngs-album-art,.genre-hub-card-media,.mix-card-media){flex:1 1 0;min-height:0;height:auto;aspect-ratio:auto}
+html body.ngs-catalogue-viewport :is(.archive-release-art,.ngs-album-art,.genre-hub-card-media,.mix-card-media) img{width:100%;height:100%;object-fit:contain}
+html body.ngs-catalogue-viewport :is(.archive-release-body,.ngs-album-copy,.genre-hub-card-copy,.mix-card-copy){flex:0 0 auto;min-height:0;padding:6px 8px}
+html body.ngs-catalogue-viewport :is(.roster-pagination,.archive-more,.album-pages){flex:none;margin:0;padding:5px 0 0}
+html body.ngs-catalogue-viewport :is(.roster-pagination,.archive-more,.album-pages)[hidden]{display:none!important}
+html body.ngs-catalogue-viewport .roster-pagination #rosterPageStatus{position:static!important;width:auto;height:auto;clip:auto;clip-path:none;overflow:visible;white-space:normal}
+html body.ngs-catalogue-viewport :is(.section-heading,.ngs-album-heading,.releases-hero,.genre-index-hero,.mixes-hero){flex:none;margin:0 0 5px;padding:0;min-height:0}
+html body.ngs-catalogue-viewport :is(.roster-tools,.archive-controls,.album-directory-tools){flex:none;margin:0 0 6px;padding:5px 7px}
+html body.ngs-catalogue-viewport .archive-heading{display:none}
+html body.ngs-catalogue-viewport .archive-toolbar{grid-template-columns:minmax(120px,1fr) auto auto auto;gap:5px}
+html body.ngs-catalogue-viewport .release-search{grid-column:auto}
+html body.ngs-catalogue-viewport .release-filters{gap:4px;margin-top:4px}
+html body.ngs-catalogue-viewport .release-filter{min-height:27px;padding:4px 8px;font-size:11px}
+html body.ngs-catalogue-viewport .site-footer{min-height:0;margin:0;padding:3px 0}
+html body.ngs-catalogue-viewport .site-footer .footer-inner{min-height:0;height:auto;padding:4px 0;line-height:1.3;gap:5px;flex-wrap:wrap;font-size:11px}
+html body.ngs-catalogue-viewport > :is([data-ngs-conversion],.ngs-conversion){display:none!important}
+html body.ngs-catalogue-viewport.ngs-genres-directory .genre-hub-grid{--catalogue-cols:4}
+html body.ngs-catalogue-viewport .genre-hub-card-copy h2{font-size:clamp(14px,1.4vw,21px);line-height:1.15}
+html body.ngs-catalogue-viewport .genre-hub-card-copy p{font-size:11px;line-height:1.25}
+html body.ngs-catalogue-viewport.ngs-mixes-directory .mix-category{flex:1 1 0;display:flex;flex-direction:column;min-height:0;margin:0;padding:0}
+html body.ngs-catalogue-viewport.ngs-mixes-directory :is(#mashups,#playlists) .mix-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:7px}
+html body.ngs-catalogue-viewport.ngs-mixes-directory .mix-card{height:auto;min-height:0;display:flex;flex-direction:column}
+html body.ngs-catalogue-viewport .mix-category-heading{flex:none;margin:0 0 4px}
+html body.ngs-catalogue-viewport .mix-card-copy h3{font-size:13px}
+html body.ngs-catalogue-viewport .mix-card-copy p{font-size:11px}
+html body.ngs-catalogue-viewport :is(.artist-roster-card,.archive-release-card,.ngs-album-card)[hidden]{display:none!important}
+}
+@media(min-width:680px) and (max-width:999px) and (min-height:480px){
+html body.ngs-catalogue-viewport main#main-content{width:calc(100% - 24px);gap:5px}
+html body.ngs-catalogue-viewport .site-header.ngs-nav-ready .header-inner{height:56px;min-height:56px;padding:0;flex-wrap:nowrap}
+html body.ngs-catalogue-viewport :is(.section-heading h1,.ngs-album-heading h1,.releases-hero h1,.genre-index-hero h1,.mixes-hero h1){font-size:clamp(20px,3vw,28px)}
+html body.ngs-catalogue-viewport .archive-toolbar{grid-template-columns:minmax(100px,1fr) auto auto auto}
+html body.ngs-catalogue-viewport .archive-select-label{display:flex}
+html body.ngs-catalogue-viewport .archive-release-footer{font-size:10px;gap:3px;flex-wrap:wrap}
+html body.ngs-catalogue-viewport .ngs-album-copy{display:flex;flex-direction:column;gap:2px}
+html body.ngs-catalogue-viewport .album-view-link{white-space:normal;min-height:20px}
+html body.ngs-catalogue-viewport .genre-hub-card-copy p,html body.ngs-catalogue-viewport .mix-card-copy p{display:none}
+html body.ngs-catalogue-viewport.ngs-mixes-directory :is(#mashups,#playlists) .mix-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.ngs-catalogue-viewport .mix-card-copy{padding:4px 6px}
+html body.ngs-catalogue-viewport .mix-card .mix-play{width:27px;height:27px;right:4px;bottom:4px}
+}

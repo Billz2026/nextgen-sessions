@@ -85,3 +85,7 @@ body.ngs-artist-dashboard .site-footer .footer-inner{padding-block:3px;gap:4px;f
   body.ngs-artist-dashboard #artistProfile>section[data-dashboard-panel]{grid-row:4}
 }
 body.ngs-artist-dashboard :is(.artist-dashboard-tabs,.artist-dashboard-pagination) button:focus-visible{outline:2px solid #e5c478;outline-offset:2px}
+
+body.ngs-artist-dashboard #featured-release .profile-video-copy{position:relative}
+body.ngs-artist-dashboard #featured-release .profile-video-copy [data-featured-link]:not([hidden]){display:inline-flex;margin-top:4px;min-height:28px}
+body.ngs-artist-dashboard #artistProfile>.profile-hero .profile-image-shell{align-self:stretch}

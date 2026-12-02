@@ -101,6 +101,7 @@
   }
 
   function emptyState(query) {
+    pager.hidden=true;
     if (!query.trim()) {
       resultsNode.innerHTML = `<div class="site-search-empty"><strong>Search the catalogue.</strong> Start with an artist, track title, genre or mix. Search stays on this device and does not use a third-party search provider.
         <div class="search-shortcuts" aria-label="Search suggestions">
@@ -119,10 +120,15 @@
     statusNode.textContent = "No matching catalogue items";
   }
 
+  let resultPage=0,lastQuery="",lastFilter="";
+  const pager=document.createElement("nav");pager.className="functional-pager";pager.hidden=true;pager.setAttribute("aria-label","Search result pages");
+  const prev=document.createElement("button"),next=document.createElement("button"),pageStatus=document.createElement("span");prev.type=next.type="button";prev.textContent="‹ Previous";next.textContent="Next ›";pageStatus.setAttribute("aria-live","polite");pager.append(prev,pageStatus,next);resultsNode.after(pager);
+  prev.onclick=()=>{resultPage--;render()};next.onclick=()=>{resultPage++;render()};
+  window.addEventListener("resize",()=>render(),{passive:true});
   function render() {
     const query = input.value.trim();
     activeResultIndex = -1;
-
+    if(query!==lastQuery||activeFilter!==lastFilter){resultPage=0;lastQuery=query;lastFilter=activeFilter;}
     if (!query) {
       emptyState("");
       return;
@@ -139,25 +145,19 @@
       return;
     }
 
-    const grouped = new Map(TYPE_ORDER.map((type) => [type, []]));
-    for (const match of matches.slice(1)) grouped.get(match.item.type)?.push(match.item);
-
-    const perGroupLimit = Infinity;
-    const sections = [`<section class="search-best"><h3>Closest match</h3>${resultCard(matches[0].item)}</section>`];
-    for (const type of TYPE_ORDER) {
-      const group = grouped.get(type) || [];
-      if (!group.length) continue;
-      const visible = group.slice(0, perGroupLimit);
-      const label = TYPE_LABELS[type]?.[0] || "Results";
-      const countCopy = group.length > visible.length ? `Showing ${visible.length} of ${group.length}` : `${group.length} result${group.length === 1 ? "" : "s"}`;
-      sections.push(`<section class="search-result-group" aria-labelledby="search-group-${type}">
-        <div class="search-result-group-heading"><h3 id="search-group-${type}">${escapeHtml(label)}</h3><span>${escapeHtml(countCopy)}</span></div>
-        <div class="search-result-list">${visible.map(resultCard).join("")}</div>
-      </section>`);
-    }
-
-    resultsNode.innerHTML = sections.join("");paintSaves();
-    statusNode.textContent = `${matches.length} matching item${matches.length === 1 ? "" : "s"}`;
+    const columns=innerWidth>=1100?3:innerWidth>=680?2:1;
+    const height=resultsNode.clientHeight;
+    const fitted=innerWidth>=680&&innerHeight>=480;
+    const size=fitted?columns*Math.max(1,Math.floor((height||240)/76)):8;
+    const pages=Math.ceil(matches.length/size);
+    resultPage=Math.max(0,Math.min(resultPage,pages-1));
+    const start=resultPage*size;
+    const visible=matches.slice(start,start+size);
+    resultsNode.innerHTML='<div class="search-page-grid" style="--search-columns:'+columns+'">'+visible.map((entry,i)=>resultCard(entry.item)).join("")+"</div>";
+    paintSaves();
+    pager.hidden=pages<=1;prev.disabled=resultPage===0;next.disabled=resultPage===pages-1;
+    pageStatus.textContent=(start+1)+"–"+Math.min(start+size,matches.length)+" of "+matches.length;
+    statusNode.textContent=matches.length+" matching item"+(matches.length===1?"":"s");
   }
 
   function setFilter(type) {
@@ -238,7 +238,7 @@
       const art=id=>"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
       const releases=new Map((r.releases||[]).map(x=>[x.url,x]));
       const portraits={"/artists/alia-bleu/":"/assets/artists/alia-bleu-card.webp?v=20260805-alia7","/artists/alonzo-ray/":"/assets/artists/alonzo-ray-card.webp?v=20260805-alonzo6","/artists/arif-sial/":"/assets/artists/arif-sial-portrait-hd.webp","/artists/asif-sultaan/":"/assets/artists/asif-sultaan-portrait-final.webp?v=20260805-asif-final1","/artists/brix-knox/":"/assets/artists/brix-knox-portrait.webp","/artists/darian-gayle/":"/assets/artists/darian-gayle-card.webp?v=20260806-darian6","/artists/dean-lawson/":"/assets/artists/dean-lawson-portrait.webp","/artists/deon-creed/":"/assets/artists/deon-creed-card.webp?v=20260805-deon5","/artists/jahmari-danza/":"/assets/artists/jahmari-danza-card.webp?v=20260806-jahmari1","/artists/javon-ranks/":"/assets/artists/javon-ranks-card.webp?v=20260806-javon1","/artists/jay-starks/":"/assets/artists/jay-starks-portrait-approved.webp?v=20260805-jay4","/artists/karvell-reign/":"/assets/artists/karvell-reign-card.webp?v=20260806-karvell1","/artists/kastro/":"/assets/artists/kastro-card.webp?v=20260806-kastro1","/artists/keisha/":"/assets/artists/keisha-card.webp?v=20260806-keisha1","/artists/kemar-ranka/":"/assets/artists/kemar-ranka-portrait.webp?v=20260805-kemar4","/artists/kemarco/":"/assets/artists/kemarco-card.webp","/artists/killa-k/":"/assets/artists/killa-k-card.webp?v=20260807-killak1","/artists/leila-nour/":"/assets/artists/leila-nour-card.webp?v=20260807-leila1","/artists/mace-k/":"/assets/artists/mace-k-card.webp?v=20260807-mace1","/artists/manny-virk/":"/assets/artists/manny-virk-card.webp?v=20260807-manny1","/artists/mariana-lo/":"/assets/artists/mariana-lo-card.webp?v=20260807-mariana1","/artists/marlo-saint/":"/assets/artists/marlo-saint-card.webp?v=20260805-marlo2","/artists/nyah-rae/":"/assets/artists/nyah-rae-card.webp?v=20260807-nyah1","/artists/omari-v/":"/assets/artists/omari-v-card.webp","/artists/rafe/":"/assets/artists/rafe-card.webp?v=20260807-rafe1","/artists/ragga-blaze/":"/assets/artists/ragga-blaze-card.webp?v=20260807-ragga1","/artists/reeko/":"/assets/artists/reeko-card.webp?v=20260805-reeko6","/artists/reiss/":"/assets/artists/reiss-card.webp?v=20260805-reiss4","/artists/rell-danja/":"/assets/artists/rell-danja-card.webp?v=20260804-rell1","/artists/renz-cole/":"/assets/artists/renz-cole-card.webp?v=20260805-renz6","/artists/rudii-marka/":"/assets/artists/rudii-marka-card.webp?v=20260805-rudii6","/artists/voss-carter/":"/assets/artists/voss-carter-card.webp?v=20260807-final3","/artists/yung-tafari/":"/assets/artists/yung-tafari-card.webp?v=20260807-final3","/artists/zara-veli/":"/assets/artists/zara-veli-card.webp?v=20260807-final3","/artists/zion-daley/":"/assets/artists/zion-daley-portrait.webp?v=20260824-zion1"};items=(payload.items||[]).map(x=>({...x,videoId:releases.get(x.url)?.id,thumbnail:releases.has(x.url)?art(releases.get(x.url).id):portraits[x.url]||x.thumbnail}));
-      items.push(...(a.albums||[]).map(x=>({type:"album",videoId:x.id,title:x.albumTitle,subtitle:x.artist,url:"/mixes/full-albums/?mix="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published})));
+      items.push(...(a.albums||[]).map(x=>({type:"album",videoId:x.id,title:x.albumTitle,subtitle:x.artist,url:"/albums/view/?id="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published})));
       items.push(...(m.mixes||[]).filter(x=>paths[x.collection]).map(x=>({type:"mix",videoId:x.id,title:x.title,subtitle:"Full-length mix",url:"/mixes/"+paths[x.collection]+"/?mix="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published,keywords:[x.name,x.collection]})));
 
       render();

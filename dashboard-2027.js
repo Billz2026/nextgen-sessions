@@ -55,7 +55,8 @@
   });
   function openAnchor() {
     const id = location.hash.slice(1);
-    if (id === "about" || id === "music-catalogue") { const panel = document.getElementById(id); if (panel) { panel.open = true; panel.scrollIntoView(); } }
+    if (id === "about" || id === "about-nextgen") { location.replace("/about/"); return; }
+    if (id === "music-catalogue") { const panel = document.getElementById(id); if (panel) { panel.open = true; panel.scrollIntoView(); } }
     if (["releases","featured-artists","mixes","ngs-albums-title"].includes(id)) {
       catalogue.open = true;
       document.getElementById(id)?.scrollIntoView();

@@ -148,3 +148,8 @@ body.ngs-artist-dashboard .site-footer{min-height:0}
   body.ngs-artist-dashboard #featured-release .profile-video-frame{width:100%}
   body.ngs-artist-dashboard #artist-discography .discography-grid:not(.is-compact){grid-template-columns:repeat(var(--dashboard-columns,3),minmax(0,1fr))}
 }
+
+/* Retain comfortable mobile touch targets without changing desktop card density. */
+@media(max-width:679px){
+body.ngs-artist-dashboard #artist-discography .discography-card-actions :is(a,button){min-height:44px;min-width:76px;padding:8px 6px;box-sizing:border-box}
+}

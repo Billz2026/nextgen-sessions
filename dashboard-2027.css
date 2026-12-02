@@ -443,14 +443,19 @@ body.ngs-dashboard-2027::before{opacity:.48}
 .ngs-dashboard-2027 .dash-quick{position:relative;isolation:isolate}
 .ngs-dashboard-2027 :is(.dash-album,.dash-quick)>.ngs-panel-stars{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;contain:strict}
 .ngs-dashboard-2027 .dash-album>.ngs-panel-stars{mask-image:linear-gradient(90deg,transparent 0%,transparent 29%,#000 49%,#000 100%)}
-.ngs-dashboard-2027 .dash-quick>.ngs-panel-stars{opacity:.8}
+.ngs-dashboard-2027 .dash-quick>.ngs-panel-stars{opacity:.9}
 .ngs-dashboard-2027 .dash-quick>.dash-label,.ngs-dashboard-2027 .dash-quick>.dash-tile-grid,.ngs-dashboard-2027 .dash-quick>.dash-social{position:relative;z-index:1}
-.ngs-star{position:absolute;display:block;width:var(--size);height:var(--size);border-radius:50%;pointer-events:none;background:var(--tone);box-shadow:0 0 3px #f7d28c99;opacity:var(--base);animation:ngs-star-twinkle var(--twinkle) ease-in-out var(--phase) infinite alternate,ngs-star-float var(--drift) ease-in-out var(--offset) infinite alternate}
-.ngs-star--hero{box-shadow:0 0 3px #fff0c8bb,0 0 7px #e6b76166}
-@keyframes ngs-star-twinkle{0%{opacity:.16}40%{opacity:var(--peak)}100%{opacity:var(--base)}}
+.ngs-star{position:absolute;display:block;width:var(--size);height:var(--size);border-radius:50%;pointer-events:none;background:var(--tone);box-shadow:0 0 3px #ffe1a6bb;opacity:var(--base);animation:ngs-star-twinkle var(--twinkle) ease-in-out var(--phase) infinite alternate,ngs-star-float var(--drift) ease-in-out var(--offset) infinite alternate}
+.ngs-star--hero{box-shadow:0 0 3px #fff0c8ee,0 0 6px #e6b76188}
+@keyframes ngs-star-twinkle{0%{opacity:.28}40%{opacity:var(--peak)}100%{opacity:var(--base)}}
 @keyframes ngs-star-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--dy),0)}}
 .ngs-dashboard-2027 .dash-album>.ngs-panel-stars::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 45%,#e5bd7624,transparent 48%);animation:ngs-star-ambient 12s ease-in-out infinite alternate}
 @keyframes ngs-star-ambient{from{opacity:.25;transform:translateX(-18px)}to{opacity:.95;transform:translateX(18px)}}
 @media(max-width:679px){.ngs-starlight{opacity:.65}.ngs-dashboard-2027 .dash-album>.ngs-panel-stars{opacity:.85}}
 @media(prefers-reduced-motion:reduce){.ngs-star,.ngs-dashboard-2027 .dash-album>.ngs-panel-stars::after{animation:none;transform:none}}
 @media print{.ngs-starlight,.ngs-panel-stars{display:none}}
+
+/* Starlight V6: a restrained cinematic sweep, distinct from the individual lights. */
+.ngs-dashboard-2027 .dash-album>.ngs-panel-stars::after{inset:0; background:radial-gradient(ellipse at 55% 48%,#f7d49238,transparent 47%);animation:ngs-cinema-sweep 9s ease-in-out infinite}
+@keyframes ngs-cinema-sweep{0%,100%{opacity:0;transform:translateX(-20%)}18%{opacity:.2}48%{opacity:.92;transform:translateX(17%)}78%{opacity:0;transform:translateX(35%)}79%{opacity:0;transform:translateX(-20%)}}
+@media(prefers-reduced-motion:reduce){.ngs-dashboard-2027 .dash-album>.ngs-panel-stars::after{animation:none;transform:none;opacity:.3}}

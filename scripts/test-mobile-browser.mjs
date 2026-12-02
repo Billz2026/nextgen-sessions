@@ -97,7 +97,7 @@ try {
     assert.equal(await page.locator("#music-catalogue").evaluate(el=>el.open),false,"Dock must not expand catalogue");
     await dock.locator(".ngs-shelf-close").click();
     assert.equal(await page.locator(".ngs-docked-player iframe").count(),0);
-    await page.locator('[data-dash-open="music-catalogue"]').click();
+    await page.locator("#music-catalogue > summary").click();
     assert.ok(await page.locator("#music-catalogue").evaluate(el => el.open));
     await page.locator("#featuredArtistGrid .featured-artist-card").first().waitFor();
     assert.equal(await page.locator("#featuredArtistGrid .featured-artist-card").count(), 6);

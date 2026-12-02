@@ -42,9 +42,8 @@
     return false;
   }
 
-  const originalSearch = nav.querySelector('button.ngs-search-trigger');
   nav.replaceChildren(...links.map(item => {
-    if (item.key === 'search' && originalSearch) { originalSearch.dataset.navKey = 'search'; return originalSearch; }
+    
     const anchor = document.createElement('a');
     anchor.textContent = item.label;
     anchor.href = item.href;
@@ -54,6 +53,7 @@
       anchor.target = '_blank';
       anchor.rel = 'noopener';
     }
+    if (item.key === 'about' && currentPath === '/') { anchor.href = '#about'; anchor.dataset.dashOpen = 'about'; }
     if (isCurrent(item)) anchor.setAttribute('aria-current', 'page');
     return anchor;
   }));

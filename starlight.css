@@ -1,0 +1,15 @@
+/* Shared public-page Starlight; home retains its approved V7 CSS. */
+body.ngs-starlight-public{isolation:isolate}
+.ngs-starlight-global{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;background:radial-gradient(ellipse at 0% 32%,#b78b3512,transparent 27%),radial-gradient(ellipse at 100% 74%,#b78b3518,transparent 30%)}
+.ngs-starlight-public .ngs-starlight-surface{position:relative;isolation:isolate}
+.ngs-starlight-interior{position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:strict;border-radius:inherit;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,transparent 35%,#000 58%,#000 100%)}
+.ngs-starlight-public .ngs-star{position:absolute;display:block;width:var(--size);height:var(--size);border-radius:50%;pointer-events:none;background:var(--tone);box-shadow:0 0 4px #f7d28cc7,0 0 8px #e6b76138;opacity:var(--base);animation:ngs-shared-twinkle var(--twinkle) ease-in-out var(--phase) infinite alternate,ngs-shared-float var(--drift) ease-in-out var(--offset) infinite alternate}
+.ngs-starlight-public .ngs-star--hero{box-shadow:0 0 4px #fff0c8f2,0 0 9px #e6b76166,0 0 14px #e6b76124}
+@keyframes ngs-shared-twinkle{0%{opacity:.22}40%{opacity:var(--peak)}100%{opacity:var(--base)}}
+@keyframes ngs-shared-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--dy),0)}}
+.ngs-starlight-interior::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 48%,#f7d49230,transparent 48%);animation:ngs-shared-sweep 8.5s ease-in-out infinite alternate}
+@keyframes ngs-shared-sweep{from{opacity:.2;transform:translateX(-12%)}to{opacity:.85;transform:translateX(12%)}}
+body.ngs-starlight-paused .ngs-star,body.ngs-starlight-paused .ngs-starlight-interior::after{animation-play-state:paused}
+@media(max-width:679px){.ngs-starlight-global{opacity:.7}.ngs-starlight-interior{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.ngs-starlight-public .ngs-star,.ngs-starlight-interior::after{animation:none;transform:none}}
+@media print{.ngs-starlight-global,.ngs-starlight-interior{display:none}}

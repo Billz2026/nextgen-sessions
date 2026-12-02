@@ -102,6 +102,17 @@ class AboutLinkRewriter {
   element(element) { element.setAttribute("href", "/about/"); element.removeAttribute("data-dash-open"); }
 }
 
+class StarlightHeadInjector {
+  element(element) {
+    element.append('<link rel="stylesheet" href="/starlight.css?v=1">', { html: true });
+  }
+}
+class StarlightBodyInjector {
+  element(element) {
+    element.append('<script src="/starlight.js?v=4" defer></script>', { html: true });
+  }
+}
+
 class SharedBodyInjector {
   element(element) {
     element.append(
@@ -143,6 +154,12 @@ export async function onRequest(context) {
   if (/^\/(artists|releases|albums|genres|mixes|library|search)(\/|$)/.test(url.pathname) || url.pathname === "/submit") {
     rewriter.on("head", new VisualSystemHeadInjector());
     rewriter.on("body", new VisualSystemBodyMarker());
+  }
+  // All public HTML pages share the effect; the approved home has its own
+  // versioned assets. Private operations routes are deliberately excluded.
+  if (url.pathname !== "/" && url.pathname !== "/index.html" && !/^\/ops(?:\/|$)/.test(url.pathname)) {
+    rewriter.on("head", new StarlightHeadInjector());
+    rewriter.on("body", new StarlightBodyInjector());
   }
   const enhancedResponse = rewriter.transform(response);
 

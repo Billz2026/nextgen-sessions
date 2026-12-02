@@ -1,8 +1,14 @@
 (() => {
 "use strict";
-if(!document.body.classList.contains("ngs-dashboard-2027"))return;
-const edge=document.querySelector(".ngs-starlight"),album=document.querySelector(".dash-album>.ngs-panel-stars"),quick=document.querySelector(".dash-quick>.ngs-panel-stars");
-if(!edge||!album||!quick||edge.dataset.ready)return;
+const body=document.body;
+if(!body || !document.querySelector("main") || /^\/ops(?:\/|$)/.test(location.pathname))return;
+const home=body.classList.contains("ngs-dashboard-2027");
+if(body.dataset.ngsStarlightReady)return;
+const narrow=matchMedia("(max-width:679px)").matches;
+function makeField(parent,cls){
+ const el=document.createElement("div");
+ el.className=cls;el.setAttribute("aria-hidden","true");parent.prepend(el);return el;
+}
 let seed=271828;
 const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
 const range=(a,b)=>a+(b-a)*random();
@@ -19,9 +25,28 @@ function fill(field,count,position,driftScale=1){
  }
  field.append(fragment);
 }
-const narrow=matchMedia("(max-width:679px)").matches;
-fill(edge,narrow?28:48,i=>[i%2?range(.2,1.2):range(98.8,99.8),range(12,96)],.65);
-fill(album,narrow?40:88,()=>[range(41,97),range(7,96)],1);
-fill(quick,narrow?20:34,i=>i%3===0?[range(3,97),range(1,8)]:i%3===1?[range(3,97),range(72,80)]:[i%2?range(32,34):range(65,67),range(17,70)],.6);
-edge.dataset.ready="1";
+if(home){
+ const edge=document.querySelector(".ngs-starlight"),album=document.querySelector(".dash-album>.ngs-panel-stars"),quick=document.querySelector(".dash-quick>.ngs-panel-stars");
+ if(!edge||!album||!quick||edge.dataset.ready)return;
+ fill(edge,narrow?28:48,i=>[i%2?range(.2,1.2):range(98.8,99.8),range(12,96)],.65);
+ fill(album,narrow?40:88,()=>[range(41,97),range(7,96)],1);
+ fill(quick,narrow?20:34,i=>i%3===0?[range(3,97),range(1,8)]:i%3===1?[range(3,97),range(72,80)]:[i%2?range(32,34):range(65,67),range(17,70)],.6);
+ edge.dataset.ready="1";
+}else{
+ body.classList.add("ngs-starlight-public");
+ const edge=makeField(body,"ngs-starlight-global");
+ fill(edge,narrow?28:64,i=>i%3===0?[range(1,99),range(9,95)]:[i%2?range(.3,3):range(97,99.7),range(9,96)],.65);
+ // One non-interactive decorative background per major header/panel.
+ // Never attach to playback, artwork, forms or individual cards.
+ const candidates=[...document.querySelectorAll("main :is(.profile-hero,.release-detail-hero,.mix-detail-hero,.genre-hub-hero,.ngs-view-hero,.releases-hero,.ngs-album-heading,.genre-index-hero,.mixes-hero,.library-heading,.site-search-hero,.submit-intro,.about-panel)")].filter(el=>!el.closest("form")&&el.getBoundingClientRect().height>=36).slice(0,2);
+ for(const panel of candidates){
+  panel.classList.add("ngs-starlight-surface");
+  const field=makeField(panel,"ngs-starlight-interior");
+  fill(field,narrow?12:32,()=>[range(52,98),range(8,95)],.8);
+ }
+}
+body.dataset.ngsStarlightReady="1";
+// Stop decorative animations when the document is not visible.
+function visibility(){body.classList.toggle("ngs-starlight-paused",document.hidden);}
+document.addEventListener("visibilitychange",visibility);visibility();
 })();

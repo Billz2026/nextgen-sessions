@@ -5,6 +5,7 @@ const LEGACY_HOSTS = new Set([
 ]);
 
 const MOBILE_NAV_VERSION = "20261202-uniform1";
+const VISUAL_SYSTEM_VERSION = "20261202-phase2";
 const ANDRE_PORTRAIT_VERSION = "20260806-andre3";
 const HEADER_LOGO_SRC = "/assets/nextgen-header-wordmark-2026.webp";
 
@@ -80,6 +81,23 @@ class MobileNavHeadInjector {
   }
 }
 
+class VisualSystemHeadInjector {
+  element(element) {
+    element.append(
+      `<link rel="stylesheet" href="/visual-system.css?v=${VISUAL_SYSTEM_VERSION}">`,
+      { html: true }
+    );
+  }
+}
+
+class VisualSystemBodyMarker {
+  element(element) {
+    const classes = (element.getAttribute("class") || "").split(/\s+/).filter(Boolean);
+    if (!classes.includes("ngs-visual-system")) classes.push("ngs-visual-system");
+    element.setAttribute("class", classes.join(" "));
+  }
+}
+
 class SharedBodyInjector {
   element(element) {
     element.append(
@@ -110,12 +128,18 @@ export async function onRequest(context) {
 
   if (!shouldEnhance) return withSecurityHeaders(response);
 
-  const enhancedResponse = new HTMLRewriter()
+  const rewriter = new HTMLRewriter()
     .on("a.brand img", new HeaderLogoRewriter())
     .on("head", new MobileNavHeadInjector())
     .on("footer.site-footer .footer-links", new SharedFooterRewriter())
-    .on("body", new SharedBodyInjector())
-    .transform(response);
+    .on("body", new SharedBodyInjector());
+
+  // Keep the approved home dashboard and private operations UI unchanged.
+  if (/^\/(artists|releases|albums|genres|mixes|library|search)(\/|$)/.test(url.pathname) || url.pathname === "/submit") {
+    rewriter.on("head", new VisualSystemHeadInjector());
+    rewriter.on("body", new VisualSystemBodyMarker());
+  }
+  const enhancedResponse = rewriter.transform(response);
 
   return withSecurityHeaders(enhancedResponse);
 }

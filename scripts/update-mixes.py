@@ -246,6 +246,30 @@ def add_playlist_candidates(
         seen.add(video_id)
 
 
+
+def parse_tracklist(description: str, duration: int) -> list[dict]:
+    """Accept explicit, line-based YouTube chapters; never guess track boundaries."""
+    pattern = re.compile(r"^\s*(?:[•▪►▶-]\s*)?(?:\d{1,2}[.)]\s+)?[\[(]?(\d{1,3}:\d{2}(?::\d{2})?)[\])]?\s*(?:[-–—|:]\s*)?(.+?)\s*$")
+    rows = []
+    for line in (description or "").splitlines():
+        match = pattern.match(line)
+        if not match:
+            continue
+        clock, title = match.groups()
+        parts = [int(value) for value in clock.split(":")]
+        if parts[-1] >= 60 or (len(parts) == 3 and parts[-2] >= 60):
+            continue
+        start = sum(value * 60 ** i for i, value in enumerate(reversed(parts)))
+        title = title.strip()
+        if not title or not any(c.isalpha() for c in title) or start >= duration:
+            continue
+        rows.append({"start": start, "title": title})
+    # Require at least two strictly ordered entries; reject ambiguous lists.
+    if len(rows) < 2 or any(a["start"] >= b["start"] for a, b in zip(rows, rows[1:])):
+        return []
+    return rows
+
+
 def build_mix_catalogue(existing_catalogue: dict | None = None) -> dict:
     existing_catalogue = existing_catalogue or {}
     candidates: list[dict] = []
@@ -289,6 +313,7 @@ def build_mix_catalogue(existing_catalogue: dict | None = None) -> dict:
 
     videos = video_details([candidate["id"] for candidate in candidates])
     mixes: list[dict] = []
+    previous = {item["id"]: item for item in existing_catalogue.get("mixes", [])}
     for candidate in candidates:
         video = videos.get(candidate["id"])
         if not video:
@@ -311,6 +336,9 @@ def build_mix_catalogue(existing_catalogue: dict | None = None) -> dict:
         ):
             continue
         title, label, sequence = display_fields(collection, raw_title)
+        tracks = parse_tracklist(snippet.get("description", ""), duration)
+        if not tracks:
+            tracks = [row for row in previous.get(candidate["id"], {}).get("tracks", []) if isinstance(row.get("start"), int) and 0 <= row["start"] < duration and row.get("title")]
         mixes.append(
             {
                 "id": candidate["id"],
@@ -323,6 +351,7 @@ def build_mix_catalogue(existing_catalogue: dict | None = None) -> dict:
                 "published": published,
                 "durationSeconds": duration,
                 "rawTitle": raw_title,
+                "tracks": tracks,
                 "thumbnail": f"https://i.ytimg.com/vi/{candidate['id']}/hqdefault.jpg",
             }
         )

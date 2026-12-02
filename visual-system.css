@@ -1,0 +1,125 @@
+/* NextGen Sessions — shared visual system, phase 2.
+   The approved 2027 home dashboard is the reference, not a target.
+   Scope: public catalogue and editorial pages; preserve layout, artwork,
+   player geometry, compact viewport rules and interactive controls. */
+:root {
+  --ngs-canvas: #0b0b0b;
+  --ngs-surface: #151515;
+  --ngs-gold: #e5c478;
+  --ngs-gold-hover: #f0d69a;
+  --ngs-ink: #f4f0e6;
+  --ngs-muted: #c2bbae;
+  --ngs-border: rgba(177,139,77,.34);
+  --ngs-radius: 12px;
+  --ngs-gutter: 20px;
+  --ngs-card-shadow: 0 8px 24px rgba(0,0,0,.22);
+  --ngs-directory-title: clamp(1.6rem,2.5vw,2.6rem);
+  --ngs-detail-title: clamp(2rem,4.2vw,4rem);
+  --ngs-section-title: clamp(1.35rem,2.5vw,2.25rem);
+  --ngs-section-space: clamp(24px,4vw,48px);
+  --ngs-font: Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@media(max-width:759px) {
+  :root { --ngs-gutter: 12px; --ngs-section-space: 24px; }
+}
+/* Shared type and palette. Avoid modifying the home or private ops dashboard. */
+body.ngs-visual-system:not(.ngs-dashboard-2027) {
+  --bg: var(--ngs-canvas); --panel: var(--ngs-surface);
+  --text: var(--ngs-ink); --muted: var(--ngs-muted);
+  --gold: var(--ngs-gold); --gold2: var(--ngs-gold-hover);
+  --line: var(--ngs-border);
+  font-family: var(--ngs-font);
+}
+/* Keep each directory's existing viewport height, grids and pagination. */
+body.ngs-visual-system:is(.ngs-artists-page,.ngs-releases-page,.ngs-albums-directory,.ngs-genres-directory,.ngs-mixes-directory,.ngs-library-directory,.ngs-search) main {
+  width: calc(100% - 2 * var(--ngs-gutter));
+  max-width: 1920px;
+  margin-inline: auto;
+}
+body.ngs-visual-system main :is(.section-heading,.releases-hero,.ngs-album-heading,.genre-index-hero,.mixes-hero,.library-heading,.site-search-hero) h1 {
+  font-size: var(--ngs-directory-title);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-transform: none;
+  text-wrap: balance;
+}
+body.ngs-visual-system main :is(.profile-hero,.release-detail-copy,.mix-detail-copy,.genre-hub-copy,.ngs-view-hero) h1 {
+  font-size: var(--ngs-detail-title);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+body.ngs-visual-system main :is(.profile-section-heading,.section-heading,.mix-category-heading,.archive-heading,.genre-hub-section,.site-search-results-heading) h2 {
+  font-size: var(--ngs-section-title);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+body.ngs-visual-system main .eyebrow {
+  color: var(--ngs-gold);
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+body.ngs-visual-system main :is(.hero-copy,.profile-section-heading p,.section-heading p,.release-detail-copy p) {
+  line-height: 1.6;
+}
+/* Card geometry only: retain artwork, overlays, image ratio and grid sizing. */
+body.ngs-visual-system main :is(.artist-roster-card,.release-card,.archive-release-card,.ngs-album-card,.genre-hub-card,.genre-release-card,.genre-artist-card,.genre-related-card,.mix-card,.playlist-card,.related-card,.release-related-card,.release-chronology-card,.mix-related-card,.ngs-view-related-card,.search-result-card) {
+  border-radius: var(--ngs-radius);
+  border-color: var(--ngs-border);
+}
+body.ngs-visual-system main :is(.archive-release-card,.ngs-album-card,.release-chronology-card,.search-result-card) {
+  background-color: var(--ngs-surface);
+}
+body.ngs-visual-system main :is(.release-meta,.ngs-album-meta,.mix-card-copy,.genre-hub-card-copy) {
+  min-width: 0;
+}
+body.ngs-visual-system main :is(.release-meta,.ngs-album-meta,.mix-card-copy,.genre-hub-card-copy) h3 {
+  font-weight: 750;
+  letter-spacing: -.015em;
+}
+@media(hover:hover) {
+  body.ngs-visual-system main :is(.artist-roster-card,.release-card,.archive-release-card,.ngs-album-card,.genre-hub-card,.genre-release-card,.mix-card,.related-card,.release-related-card,.search-result-card):hover {
+    border-color: var(--ngs-gold);
+  }
+}
+/* Text CTAs only: do not resize play icons, save controls or pagination. */
+body.ngs-visual-system main :is(a.button,button.button):is(.button-primary,.button-secondary) {
+  min-height: 44px;
+  border-radius: 8px;
+  font-family: var(--ngs-font);
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+body.ngs-visual-system main .button.button-primary {
+  color: #17110a;
+  background: var(--ngs-gold);
+  border-color: var(--ngs-gold);
+}
+body.ngs-visual-system main .button.button-secondary {
+  border-color: var(--ngs-border);
+}
+body.ngs-visual-system main .button.button-primary:hover {
+  background: var(--ngs-gold-hover);
+}
+body.ngs-visual-system main :is(a.button,button.button,.artist-roster-card,.release-card,.archive-release-card,.ngs-album-card,.genre-hub-card,.mix-card,.search-result-card):focus-visible {
+  outline: 2px solid var(--ngs-gold);
+  outline-offset: 2px;
+}
+/* Editorial pages only; compact music dashboards retain their own spacing. */
+body.ngs-visual-system main.profile-main .profile-section {
+  padding-block: var(--ngs-section-space);
+}
+body.ngs-visual-system main.release-detail-page :is(.release-video-section,.release-related) {
+  margin-top: var(--ngs-section-space);
+  padding-top: var(--ngs-section-space);
+}
+body.ngs-visual-system main :is(.profile-side-panel,.profile-video-card,.profile-image-shell) {
+  border-radius: var(--ngs-radius);
+  border-color: var(--ngs-border);
+}
+@media(prefers-reduced-motion:reduce) {
+  body.ngs-visual-system main :is(.artist-roster-card,.release-card,.archive-release-card,.ngs-album-card,.genre-hub-card,.mix-card,.button) { transition: none; }
+}

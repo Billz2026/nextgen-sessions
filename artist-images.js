@@ -227,10 +227,16 @@ window.NGS_ARTIST_IMAGES = {
     fallback: "/assets/artists/karvell-reign-card-640.webp?v=20260806-karvell1",
     position: "50% 30%"
   },
+  "andre-kadeem": {
+    src: "/api/andre-portrait?v=20260806-andre1",
+    portrait: "/api/andre-portrait?v=20260806-andre1",
+    fallback: "/api/andre-portrait?v=20260806-andre1",
+    position: "50% 32%"
+  },
   "zion-daley": {
-    src: "/assets/artists/zion-daley-portrait.webp?v=20260824-zion1",
-    portrait: "/assets/artists/zion-daley-portrait.webp?v=20260824-zion1",
-    fallback: "/assets/artists/zion-daley-portrait.webp?v=20260824-zion1",
+    src: "/assets/artists/zion-daley-portrait-final.webp?v=20260825-zionfinal2",
+    portrait: "/assets/artists/zion-daley-portrait-final.webp?v=20260825-zionfinal2",
+    fallback: "/assets/artists/zion-daley-portrait-final.webp?v=20260825-zionfinal2",
     position: "50% 32%"
   }
 };

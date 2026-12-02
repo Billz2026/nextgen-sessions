@@ -402,3 +402,36 @@ radial-gradient(circle at 76.60% 23.99%,rgba(237,193,102,0.45) 0 1.11px,transpar
 .ngs-dashboard-2027 .dash-social-arrow{color:#c9a96b;font-size:12px}
 @media(max-width:999px){.ngs-dashboard-2027 .dash-social-grid a{gap:3px;padding:4px;justify-content:center}.ngs-dashboard-2027 .dash-social-grid svg{width:15px;height:15px}.ngs-dashboard-2027 .dash-social-grid strong{font-size:10px}.ngs-dashboard-2027 .dash-social-grid small{font-size:9px}.ngs-dashboard-2027 .dash-social-arrow{display:none}}
 @media(min-width:680px) and (max-width:999px) and (min-height:480px){body.ngs-dashboard-2027 .dash-social{margin-top:4px;padding-top:4px}body.ngs-dashboard-2027 .dash-social h3{font-size:9px;margin-bottom:3px}body.ngs-dashboard-2027 .dash-social-grid{gap:3px}body.ngs-dashboard-2027 .dash-social-grid a{flex-direction:column;gap:1px;text-align:center}body.ngs-dashboard-2027 .dash-social-grid svg{width:13px;height:13px}body.ngs-dashboard-2027 .dash-social-grid a>span:not(.dash-social-arrow){flex:none}}
+
+/* Final home polish: gold social CTAs and viewport-aware sizing. */
+body.ngs-dashboard-2027 .dash-social-grid a{background:linear-gradient(155deg,#ffe6a7 0%,#e8bd64 54%,#c99b43 100%);border:1px solid #f6d992;color:#21170b;box-shadow:inset 0 1px 0 #fff3c999,0 2px 7px #0004;border-radius:8px}
+body.ngs-dashboard-2027 .dash-social-grid a:hover{background:linear-gradient(155deg,#fff1c3,#f5cf7a 60%,#d8ad55);border-color:#fff0bf;box-shadow:inset 0 1px 0 #fff8df,0 2px 10px #d7ae5140}
+body.ngs-dashboard-2027 .dash-social-grid a:focus-visible{outline:2px solid #fff0bf;outline-offset:2px}
+body.ngs-dashboard-2027 .dash-social-grid :is(svg,strong,small,.dash-social-arrow){color:#21170b}
+body.ngs-dashboard-2027 .dash-social-grid strong{font-weight:850}
+body.ngs-dashboard-2027 .dash-social-grid small{font-weight:650}
+body.ngs-dashboard-2027 .dash-social h3{color:#f1d28a}
+@media(min-width:1000px) and (min-height:580px){
+  body.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])){height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+  body.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open]))>main#main-content{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;height:100%;box-sizing:border-box;padding:6px 0;gap:7px;justify-content:stretch}
+  body.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) main>.hero{min-height:0;grid-template-columns:minmax(0,min(48%,calc((100dvh - 310px)*16/9))) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px}
+  body.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) main>.hero .media-shell{min-height:0;align-self:stretch}
+  body.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) main>.hero .video-frame{flex:1 1 0;height:0;min-height:0;aspect-ratio:auto;background:#080808}
+  body.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) main>.hero .latest-release-copy{flex:0 0 auto;padding:7px 12px}
+  body.ngs-dashboard-2027 .dash-side{min-height:0;grid-template-rows:auto minmax(0,1fr);gap:7px}
+  body.ngs-dashboard-2027 .dash-album,body.ngs-dashboard-2027 .dash-quick{padding:9px}
+  body.ngs-dashboard-2027 .dash-label{margin-bottom:6px}
+  body.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-card{grid-template-columns:clamp(80px,13dvh,130px) minmax(0,1fr);gap:10px}
+  body.ngs-dashboard-2027 .dash-tile-grid{gap:6px;grid-template-rows:repeat(2,minmax(44px,1fr))}
+  body.ngs-dashboard-2027 .dash-tile{min-height:44px;padding:6px 10px}
+  body.ngs-dashboard-2027 .dash-social{margin-top:5px;padding-top:5px}
+  body.ngs-dashboard-2027 main>#genres .dash-division{min-height:56px;padding:6px 9px}
+  body.ngs-dashboard-2027 .site-footer{padding:4px 0}
+  body.ngs-dashboard-2027 .site-footer .footer-inner{min-height:0;padding-block:3px}
+}
+@media(min-width:1000px) and (max-height:760px) and (min-height:580px){
+ body.ngs-dashboard-2027 .site-header.ngs-nav-ready .header-inner{height:60px;min-height:60px}
+ body.ngs-dashboard-2027 .dash-tile small{display:none}
+ body.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-card{grid-template-columns:88px minmax(0,1fr)}
+ body.ngs-dashboard-2027 main>#genres .dash-division{min-height:54px}
+}

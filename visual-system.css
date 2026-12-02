@@ -123,3 +123,42 @@ body.ngs-visual-system main :is(.profile-side-panel,.profile-video-card,.profile
 @media(prefers-reduced-motion:reduce) {
   body.ngs-visual-system main :is(.artist-roster-card,.release-card,.archive-release-card,.ngs-album-card,.genre-hub-card,.mix-card,.button) { transition: none; }
 }
+
+/* Phase 3 — responsive guardrails; preserve existing catalogue column counts. */
+body.ngs-visual-system main,
+body.ngs-visual-system main :is(.profile-hero,.release-detail-hero,.mix-detail-hero,.genre-hub-hero,.ngs-view-hero,.artist-roster-grid,.archive-grid,.ngs-album-grid,.genre-hub-grid,.mix-grid,.library-grid,.search-result-list) > * {min-width:0}
+body.ngs-visual-system main :is(h1,h2,h3,.archive-release-artist,.ngs-album-copy,.mix-card-copy,.library-item,.search-result-card) {overflow-wrap:anywhere}
+body.ngs-visual-system main :is(.button-row,.genre-hero-actions,.ngs-view-actions,.library-actions) {flex-wrap:wrap;min-width:0}
+body.ngs-visual-system main :is(input,select,textarea) {min-width:0;max-width:100%}
+@media(max-width:999px){
+  body.ngs-visual-system main:is(.profile-main,.release-detail-page,.mix-detail-page,.genre-hub-page,.ngs-album-view,.submit-page){width:calc(100% - 28px);max-width:100%}
+  body.ngs-visual-system.ngs-library-directory {height:auto;min-height:100dvh}
+  body.ngs-visual-system.ngs-library-directory .library-workspace {height:auto;max-height:none}
+}
+@media(max-width:759px){
+  body.ngs-visual-system main:is(.profile-main,.release-detail-page,.mix-detail-page,.genre-hub-page,.ngs-album-view,.submit-page){width:calc(100% - 24px)}
+  body.ngs-visual-system main :is(.profile-hero,.release-detail-hero,.genre-hub-hero,.ngs-view-hero){grid-template-columns:minmax(0,1fr);gap:16px}
+  body.ngs-visual-system main :is(.profile-section,.release-video-section,.release-related){overflow-wrap:anywhere}
+  body.ngs-visual-system.ngs-artists-page .artist-roster-card{min-height:155px}
+  body.ngs-visual-system.ngs-releases-page .archive-release-card{min-width:0;height:auto}
+  body.ngs-visual-system.ngs-albums-directory .ngs-album-card{min-width:0;height:auto}
+  body.ngs-visual-system.ngs-albums-directory .ngs-album-copy{min-width:0}
+  body.ngs-visual-system.ngs-mixes-directory .mix-card{height:auto;min-width:0}
+  body.ngs-visual-system.ngs-library-directory .library-quick{flex-wrap:wrap}
+  body.ngs-visual-system.ngs-library-directory .library-quick button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+  body.ngs-visual-system.ngs-library-directory .library-item{grid-template-columns:56px minmax(0,1fr)}
+  body.ngs-visual-system.ngs-library-directory .library-item .library-actions{grid-column:2;grid-row:2;justify-content:flex-start}
+}
+@media(max-width:390px){
+  body.ngs-visual-system.ngs-releases-page .archive-toolbar{grid-template-columns:minmax(0,1fr)}
+  body.ngs-visual-system.ngs-releases-page .archive-toolbar>*{grid-column:1}
+  body.ngs-visual-system.ngs-search .site-search-input-shell{flex-wrap:wrap}
+  body.ngs-visual-system.ngs-search .site-search-input-shell input{flex:1 1 65%}
+  body.ngs-visual-system.ngs-search .site-search-submit{width:100%}
+  body.ngs-visual-system.ngs-mix-detail .mix-option{grid-template-columns:70px minmax(0,1fr)}
+  body.ngs-visual-system.ngs-mix-detail .mix-option img{width:70px;max-width:100%}
+}
+/* Short landscape/zoomed viewports must remain scrollable. */
+@media(min-width:1000px) and (max-height:649px){
+  body.ngs-visual-system:is(.ngs-library-directory,.ngs-search,.ngs-mix-detail){height:auto;min-height:100dvh}
+}

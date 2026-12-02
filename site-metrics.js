@@ -33,7 +33,7 @@
   ]);
 
   function ensureMobileNavigation() {
-    const version = "20261202-uniform1";
+    const version = "20261202-phase3";
     if (!document.querySelector('link[href^="/mobile-nav.css"]')) {
       const stylesheet = document.createElement("link");
       stylesheet.rel = "stylesheet";

@@ -292,3 +292,41 @@ radial-gradient(circle at 98.42% 63.52%,rgba(237,193,102,0.65) 0 0.56px,transpar
 radial-gradient(circle at 31.80% 30.88%,rgba(237,193,102,0.32) 0 1.58px,transparent 2.68px),
 radial-gradient(circle at 76.60% 23.99%,rgba(237,193,102,0.45) 0 1.11px,transparent 2.21px);background-size:100% 100%;background-position:0 0;mask-image:linear-gradient(90deg,#000 0%,#000b 18%,#0006 50%,#000b 82%,#000 100%);opacity:.95}
 @media(max-width:759px){body.ngs-dashboard-2027::before{opacity:.42}}
+
+/* Foldable inner display / small tablet: desktop composition at native scale.
+   Do not identify by user-agent; narrow cover displays retain phone layout. */
+@media (min-width:680px) and (max-width:999px) and (min-height:540px) {
+  body.ngs-dashboard-2027{padding-bottom:0;min-height:100dvh}
+  body.ngs-dashboard-2027 .dash-mobile{display:none}
+  body.ngs-dashboard-2027 main{width:calc(100% - 28px);max-width:none;justify-content:flex-start;gap:8px;padding:8px 0}
+  body.ngs-dashboard-2027 .dash-heading{padding:4px 0;gap:8px}
+  body.ngs-dashboard-2027 .dash-heading h1{font-size:clamp(1.35rem,3vw,1.85rem)}
+  body.ngs-dashboard-2027 main>.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px;align-items:stretch}
+  body.ngs-dashboard-2027 main>.hero>*{min-width:0}
+  body.ngs-dashboard-2027 main>.hero .media-shell{grid-row:auto;align-self:stretch}
+  body.ngs-dashboard-2027 main>.hero .video-frame{aspect-ratio:16/9;height:auto;flex:none}
+  body.ngs-dashboard-2027 main>.hero .media-label{flex-direction:row;align-items:center;flex-wrap:wrap;padding:6px 9px;gap:4px}
+  body.ngs-dashboard-2027 main>.hero .latest-release-copy{padding:8px 10px;gap:6px;display:flex;flex-direction:column;align-items:stretch}
+  body.ngs-dashboard-2027 main>.hero .latest-release-copy h2{font-size:clamp(1rem,2.2vw,1.25rem);overflow-wrap:anywhere}
+  body.ngs-dashboard-2027 main>.hero .latest-watch{width:100%;min-height:44px;padding:7px 10px;white-space:normal}
+  body.ngs-dashboard-2027 .dash-side{gap:7px;grid-template-rows:auto 1fr}
+  body.ngs-dashboard-2027 .dash-album,body.ngs-dashboard-2027 .dash-quick{padding:8px}
+  body.ngs-dashboard-2027 .dash-label{margin-bottom:6px}
+  body.ngs-dashboard-2027 .dash-label h2{font-size:14px}
+  body.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-card{grid-template-columns:clamp(68px,11vw,92px) minmax(0,1fr);gap:8px}
+  body.ngs-dashboard-2027 #dashAlbumSpotlight h3{font-size:clamp(1rem,2.2vw,1.3rem)}
+  body.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-link{min-height:40px;padding:5px 9px;font-size:11px}
+  body.ngs-dashboard-2027 .dash-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(48px,auto));gap:5px}
+  body.ngs-dashboard-2027 .dash-tile{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;min-height:48px;padding:4px}
+  body.ngs-dashboard-2027 .dash-tile>span{flex:0}
+  body.ngs-dashboard-2027 .dash-tile strong{font-size:11px;overflow-wrap:anywhere}
+  body.ngs-dashboard-2027 .dash-tile small,body.ngs-dashboard-2027 .dash-tile .dash-arrow{display:none}
+  body.ngs-dashboard-2027 .dash-tile>svg{width:20px;height:20px}
+  body.ngs-dashboard-2027 main>#genres{padding:0}
+  body.ngs-dashboard-2027 main>#genres .genre-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  body.ngs-dashboard-2027 main>#genres .dash-division{min-height:56px;padding:7px;gap:3px}
+  body.ngs-dashboard-2027 .dash-division strong{font-size:12px;overflow-wrap:anywhere}
+  body.ngs-dashboard-2027 .site-footer{padding:4px 0}
+  body.ngs-dashboard-2027 .site-footer .footer-inner{padding-block:4px;gap:5px}
+  body.ngs-dashboard-2027 .site-footer .footer-links{gap:5px 9px}
+}

@@ -18,7 +18,7 @@ for label in ("Home", "Artists", "Releases", "Genres", "Mixes", "About", "Submit
     assert f"label: '{label}'" in mobile_js, f"Mobile navigation missing {label}"
 assert "key === 'genres'" in mobile_js, "Mobile Genres active-state detection is missing"
 assert "label: 'Featured'" not in mobile_js, "Old Featured-only mobile navigation has returned"
-assert "@media(max-width:980px)" in mobile_css, "Mobile navigation breakpoint is missing"
+assert "@media(max-width:1199px)" in mobile_css, "Mobile navigation breakpoint is missing"
 assert ".nav-toggle" in mobile_css, "Mobile menu toggle styling is missing"
 assert "body.ngs-menu-open{overflow:hidden}" in mobile_css, "Mobile menu body lock is missing"
 assert ".nav-backdrop" in mobile_css, "Mobile menu backdrop is missing"

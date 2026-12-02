@@ -117,7 +117,7 @@
 
     const releaseGrid = document.querySelector("[data-genre-release-grid]");
     if (releaseGrid && catalogueLoaded) {
-      releaseGrid.innerHTML = laneItems.length ? laneItems.slice(0, 8).map(item => releaseCard(item, smallDivision && laneItems.length === 1)).join("") : '<p class="genre-loading">No releases are currently published in this lane.</p>';
+      releaseGrid.innerHTML = laneItems.length ? laneItems.map(item => releaseCard(item, smallDivision && laneItems.length === 1)).join("") : '<p class="genre-loading">No releases are currently published in this lane.</p>';
     }
 
     const artistGrid = document.querySelector("[data-genre-artist-grid]");
@@ -142,9 +142,7 @@
       catalogueLoaded = releases.length > 0;
       if (!catalogueLoaded) throw new Error("Catalogue returned no releases");
     } catch (_error) {
-      document.querySelectorAll("[data-genre-release-grid]").forEach(grid => {
-        grid.innerHTML = '<p class="genre-loading">The release catalogue is temporarily unavailable. Browse the full release archive instead.</p>';
-      });
+      // Retain server-rendered fallback releases if the catalogue is unavailable.
     }
 
     updateIndex(releases, catalogueLoaded);

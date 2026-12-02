@@ -44,20 +44,20 @@
     return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
   }
 
-  function releaseCard(item) {
+  function releaseCard(item, featured = false) {
     const artist = esc(item.artist);
     const title = esc(item.title);
     const group = esc(item.group);
     const id = encodeURIComponent(String(item.id || ""));
     const url = esc(item.url || "/releases/");
-    return `<a class="genre-release-card" href="${url}" data-video-id="${esc(item.id)}"><div class="genre-release-art"><img loading="lazy" decoding="async" src="/api/release-image?id=${id}&amp;size=card" alt="${title} by ${artist}"></div><div class="genre-release-body"><span class="tag">${group}</span><h3>${title}</h3><p>${artist}</p><span class="genre-release-date">${esc(formatDate(item.published))}</span></div></a>`;
+    return `<a class="genre-release-card" href="${url}" data-video-id="${esc(item.id)}"><div class="genre-release-art"><img loading="lazy" decoding="async" src="/api/release-image?id=${id}&amp;size=card" alt="${title} by ${artist}"></div><div class="genre-release-body"><span class="tag">${group}</span><h3>${title}</h3><p>${artist}</p><span class="genre-release-date">${esc(formatDate(item.published))}</span>${featured ? '<span class="genre-feature-action">Listen Now →</span>' : ""}</div></a>`;
   }
 
-  function artistCard(artist) {
+  function artistCard(artist, featured = false) {
     const image = images[artist.slug];
     const hasImage = Boolean(image?.src);
     const imageMarkup = hasImage ? `<img loading="lazy" decoding="async" src="${esc(image.src)}"${image.srcset ? ` srcset="${esc(image.srcset)}" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) 50vw, 25vw"` : ""} alt="${esc(artist.name)} portrait" style="--artist-position:${esc(image.position || "50% 38%")}">` : "";
-    return `<a class="genre-artist-card${hasImage ? "" : " no-image"}" href="/artists/${esc(artist.slug)}/">${imageMarkup}<div class="genre-artist-copy"><span>${esc(artist.genre)}</span><h3>${esc(artist.name)}</h3><p>${esc(artist.summary)}</p></div></a>`;
+    return `<a class="genre-artist-card${hasImage ? "" : " no-image"}" href="/artists/${esc(artist.slug)}/">${imageMarkup}<div class="genre-artist-copy"><span>${esc(artist.genre)}</span><h3>${esc(artist.name)}</h3><p>${esc(artist.summary)}</p>${featured ? '<span class="genre-feature-action">Explore Artist →</span>' : ""}</div></a>`;
   }
 
   function updateIndex(releases, catalogueLoaded) {
@@ -95,6 +95,12 @@
     const artistCount = document.querySelector("[data-hub-artist-count]");
     if (releaseCount && catalogueLoaded) releaseCount.textContent = String(laneItems.length);
     if (artistCount) artistCount.textContent = String(lanePeople.length);
+    const smallDivision = slug === "pop" || slug === "us-drill";
+    const updateCountLabel = (node, noun) => {
+      if (node?.nextElementSibling) node.nextElementSibling.textContent = noun + (Number(node.textContent) === 1 ? "" : "s");
+    };
+    updateCountLabel(releaseCount, "Release");
+    updateCountLabel(artistCount, "Artist");
 
     if (catalogueLoaded && laneItems[0]) {
       const heroImage = document.querySelector("[data-genre-hero-image]");
@@ -111,12 +117,12 @@
 
     const releaseGrid = document.querySelector("[data-genre-release-grid]");
     if (releaseGrid && catalogueLoaded) {
-      releaseGrid.innerHTML = laneItems.length ? laneItems.slice(0, 8).map(releaseCard).join("") : '<p class="genre-loading">No releases are currently published in this lane.</p>';
+      releaseGrid.innerHTML = laneItems.length ? laneItems.slice(0, 8).map(item => releaseCard(item, smallDivision && laneItems.length === 1)).join("") : '<p class="genre-loading">No releases are currently published in this lane.</p>';
     }
 
     const artistGrid = document.querySelector("[data-genre-artist-grid]");
     if (artistGrid) {
-      artistGrid.innerHTML = lanePeople.length ? lanePeople.map(artistCard).join("") : '<p class="genre-loading">Artist profiles for this lane are being prepared.</p>';
+      artistGrid.innerHTML = lanePeople.length ? lanePeople.map(artist => artistCard(artist, smallDivision && lanePeople.length === 1)).join("") : '<p class="genre-loading">Artist profiles for this lane are being prepared.</p>';
     }
 
     const relatedGrid = document.querySelector("[data-related-genres]");

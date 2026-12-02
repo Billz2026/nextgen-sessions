@@ -269,7 +269,9 @@
       youtubeLink.setAttribute("aria-label", `Open ${state.title} on YouTube`);
     }
 
-    function loadCurrent() {
+    let trackData = new Map();
+    let renderTracks = () => {};
+    function loadCurrent(start = 0, trackTitle = "") {
       if (!isValid(state.kind, state.id)) return;
       hasInteracted = true;
       if(state.kind==="video") import("/listening-library.js").then(m=>m.recordListening({id:state.id,title:state.title})).catch(()=>{});
@@ -281,7 +283,7 @@
         }
       });
       player.replaceChildren(
-        buildFrame(state.title, getEmbedUrl(state.kind, state.id, true)),
+        buildFrame(trackTitle ? state.title + " — " + trackTitle : state.title, getEmbedUrl(state.kind, state.id, true) + (state.kind === "video" && start > 0 ? "&start=" + Math.floor(start) : "")),
       );
     }
 
@@ -295,6 +297,7 @@
       if (!isValid(next.kind, next.id) || !next.title || !next.poster) return;
 
       Object.assign(state, next);
+      renderTracks();
       optionsRoot.querySelectorAll("[data-mix-option]").forEach((item) => {
         const active = item === option;
         item.classList.toggle("is-active", active);
@@ -332,8 +335,13 @@
       try {
         const response = await fetch(source, { cache: "no-cache" });
         if (!response.ok) return;
+        const payload = await response.json();
+        if(sourceType === "mixes") for(const item of payload.mixes || []) trackData.set(item.id, item.tracks || []);
+        if(sourceType === "albums") {
+          try { const response = await fetch("/album-tracks.json"); if(response.ok) for(const [id,rows] of Object.entries(await response.json())) trackData.set(id, rows); } catch {}
+        }
         const items = collectionItems(
-          await response.json(),
+          payload,
           sourceType,
           group,
         ).filter(
@@ -369,6 +377,7 @@
           buildPoster(player, state.title, state.poster);
           syncToolbar("Ready to play");
         }
+        renderTracks();
       } catch (_error) {
         // Keep the server-rendered choices usable if catalogue loading fails.
       }
@@ -389,6 +398,40 @@
       }
       function selectView(target){views.forEach(({panel,button})=>{panel.hidden=panel!==target;button.setAttribute("aria-pressed",String(panel===target));});}
       addTab("Listen",optionsRoot);
+      if(["mixes","albums"].includes(experience.dataset.sourceType)){
+        const tracklist=document.createElement("div");tracklist.className="mix-tracklist";
+        selector.append(tracklist);
+        addTab("Tracklist",tracklist);
+        const trackPanel=views[views.length-1].panel;
+        let trackPage=0,trackSize=6,lastId="",selectedStart=null;
+        const fmt=seconds=>{const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0");};
+        const trackPager=document.createElement("nav");trackPager.className="mix-dashboard-pager";trackPager.setAttribute("aria-label","Tracklist pages");
+        const previous=document.createElement("button"),nextTrack=document.createElement("button"),trackStatus=document.createElement("span");
+        previous.type=nextTrack.type="button";previous.textContent="‹ Previous";nextTrack.textContent="Next ›";trackStatus.setAttribute("aria-live","polite");trackPager.append(previous,trackStatus,nextTrack);trackPanel.append(trackPager);
+        renderTracks=()=>{
+          if(lastId!==state.id){lastId=state.id;trackPage=0;selectedStart=null;}
+          const rows=(trackData.get(state.id)||[]).filter(row=>Number.isInteger(row.start)&&row.start>=0&&typeof row.title==="string"&&row.title.trim());
+          const h=trackPanel.clientHeight;
+          if(h>0)trackSize=Math.max(1,Math.floor((h-75)/42));
+          const pages=Math.max(1,Math.ceil(rows.length/trackSize));trackPage=Math.min(Math.max(0,trackPage),pages-1);
+          tracklist.replaceChildren();
+          const heading=document.createElement("h4");heading.textContent=state.title;tracklist.append(heading);
+          if(!rows.length){const p=document.createElement("p");p.textContent="No verified tracklist is available for this recording yet. You can still play the full recording.";tracklist.append(p);}
+          rows.slice(trackPage*trackSize,(trackPage+1)*trackSize).forEach((row,i)=>{
+            const button=document.createElement("button");button.type="button";button.className="mix-track-row";
+            const number=document.createElement("span"),name=document.createElement("span"),clock=document.createElement("span");
+            number.textContent=String(trackPage*trackSize+i+1).padStart(2,"0");name.textContent=row.title;clock.textContent=fmt(row.start);
+            button.append(number,name,clock);button.setAttribute("aria-label","Play "+row.title+" at "+fmt(row.start));button.setAttribute("aria-pressed",String(selectedStart===row.start));
+            button.onclick=()=>{selectedStart=row.start;loadCurrent(row.start,row.title);tracklist.querySelectorAll(".mix-track-row").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));};
+            tracklist.append(button);
+          });
+          trackPager.hidden=pages<=1;previous.disabled=trackPage===0;nextTrack.disabled=trackPage===pages-1;trackStatus.textContent=rows.length?(trackPage*trackSize+1)+"–"+Math.min((trackPage+1)*trackSize,rows.length)+" of "+rows.length:"";
+        };
+        previous.onclick=()=>{trackPage--;renderTracks();};nextTrack.onclick=()=>{trackPage++;renderTracks();};
+        tabs.addEventListener("click",()=>requestAnimationFrame(renderTracks));
+        window.addEventListener("resize",()=>renderTracks(),{passive:true});
+        renderTracks();
+      }
       addTab("About",info);
       extras.forEach((node,i)=>{
         selector.append(node);

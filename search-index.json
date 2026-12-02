@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T12:06:29.423Z",
-  "total": 177,
+  "generatedAt": "2026-12-02T09:21:57.740Z",
+  "total": 178,
   "counts": {
     "artists": 36,
     "releases": 122,
     "genres": 8,
-    "mixes": 11,
+    "mixes": 12,
     "upcomingReleases": 0
   },
   "items": [
@@ -2394,6 +2394,28 @@
         "NextGen Sessions Full Albums",
         "Play complete NextGen Sessions artist projects directly on the website.",
         "full albums"
+      ]
+    },
+    {
+      "type": "mix",
+      "title": "NextGen Special Mixes",
+      "subtitle": "Mix / collection",
+      "description": "Listen to original extended sessions and special riddims from NextGen Sessions.",
+      "url": "/mixes/special-mixes/",
+      "keywords": [
+        "NextGen Special Mixes",
+        "Listen to original extended sessions and special riddims from NextGen Sessions.",
+        "special mixes",
+        "MCDS Riddim Mix",
+        "MCDS Riddim Mix",
+        "MCDS Riddim Mix | Special Mix | NextGen Sessions",
+        "Full-length mix",
+        "NextGen Mix",
+        "Off The Hinges - Knock Knock Who's There Mix",
+        "Off The Hinges - Knock Knock Who's There Mix",
+        "Off The Hinges - Knock Knock Who's There Mix | Special Mix | NextGen Sessions",
+        "Full-length mix",
+        "NextGen Mix"
       ]
     },
     {

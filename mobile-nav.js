@@ -19,7 +19,7 @@
     { label: 'Mixes', href: '/mixes/', key: 'mixes' },
     { label: 'Search', href: '/search/', key: 'search' },
     { label: 'My Library', href: '/library/', key: 'library' },
-    { label: 'About', href: '/#about', key: 'about' },
+    { label: 'About', href: '/about/', key: 'about' },
     { label: 'Submit', href: '/submit', key: 'submit' },
     {
       label: 'YouTube',
@@ -38,6 +38,7 @@
     if (item.key === 'albums') return currentPath === '/albums' || currentPath.startsWith('/albums/');
     if (item.key === 'mixes') return currentPath === '/mixes' || currentPath.startsWith('/mixes/');
     if (item.key === 'search' || item.key === 'library') return currentPath === '/' + item.key || currentPath.startsWith('/' + item.key + '/');
+    if (item.key === 'about') return currentPath === '/about';
     if (item.key === 'submit') return currentPath === '/submit' || currentPath === '/submit.html';
     return false;
   }
@@ -53,7 +54,6 @@
       anchor.target = '_blank';
       anchor.rel = 'noopener';
     }
-    if (item.key === 'about' && currentPath === '/') { anchor.href = '#about'; anchor.dataset.dashOpen = 'about'; }
     if (isCurrent(item)) anchor.setAttribute('aria-current', 'page');
     return anchor;
   }));

@@ -210,6 +210,7 @@
   }
 
   function installConversionFunnel() {
+    if (document.body.classList.contains("ngs-dashboard-2027") || ["/", "/index.html"].includes(currentPath())) return;
     if (location.pathname.replace(/\/$/, "") === "/albums/view") return;
     if (document.querySelector("[data-ngs-conversion]")) return;
     const path = currentPath();

@@ -386,3 +386,19 @@ radial-gradient(circle at 76.60% 23.99%,rgba(237,193,102,0.45) 0 1.11px,transpar
   body.ngs-dashboard-2027:has(.dash-more[open]) main>.hero .video-frame,
   body.ngs-dashboard-2027.ngs-searching main>.hero .video-frame{aspect-ratio:16/9;height:auto;flex:none}
 }
+
+/* Compact social conversion inside the existing quick-access height budget. */
+.ngs-dashboard-2027 .dash-quick{min-height:0}
+.ngs-dashboard-2027 .dash-tile-grid{min-height:0;grid-template-rows:repeat(2,minmax(44px,1fr))}
+.ngs-dashboard-2027 .dash-social{flex:none;min-width:0;margin-top:7px;padding-top:6px;border-top:1px solid #bda05c38}
+.ngs-dashboard-2027 .dash-social h3{font-size:10px;line-height:1.2;letter-spacing:.09em;color:#e5c478;margin:0 0 5px;font-weight:800}
+.ngs-dashboard-2027 .dash-social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ngs-dashboard-2027 .dash-social-grid a{min-width:0;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:7px;padding:5px 9px;color:#f4f0e6;text-decoration:none;border:1px solid #ad925b55;border-radius:8px;background:linear-gradient(125deg,#282116,#141414 75%);transition:border-color .15s,background .15s}
+.ngs-dashboard-2027 .dash-social-grid a:hover{border-color:#e5c478;background:#302719}
+.ngs-dashboard-2027 .dash-social-grid svg{width:20px;height:20px;color:#e5c478;flex:none}
+.ngs-dashboard-2027 .dash-social-grid a>span:not(.dash-social-arrow){display:flex;flex-direction:column;min-width:0;flex:1}
+.ngs-dashboard-2027 .dash-social-grid strong{font-size:12px;line-height:1.15;font-weight:750}
+.ngs-dashboard-2027 .dash-social-grid small{color:#d8c59d;font-size:10px;line-height:1.15;margin-top:2px}
+.ngs-dashboard-2027 .dash-social-arrow{color:#c9a96b;font-size:12px}
+@media(max-width:999px){.ngs-dashboard-2027 .dash-social-grid a{gap:3px;padding:4px;justify-content:center}.ngs-dashboard-2027 .dash-social-grid svg{width:15px;height:15px}.ngs-dashboard-2027 .dash-social-grid strong{font-size:10px}.ngs-dashboard-2027 .dash-social-grid small{font-size:9px}.ngs-dashboard-2027 .dash-social-arrow{display:none}}
+@media(min-width:680px) and (max-width:999px) and (min-height:480px){body.ngs-dashboard-2027 .dash-social{margin-top:4px;padding-top:4px}body.ngs-dashboard-2027 .dash-social h3{font-size:9px;margin-bottom:3px}body.ngs-dashboard-2027 .dash-social-grid{gap:3px}body.ngs-dashboard-2027 .dash-social-grid a{flex-direction:column;gap:1px;text-align:center}body.ngs-dashboard-2027 .dash-social-grid svg{width:13px;height:13px}body.ngs-dashboard-2027 .dash-social-grid a>span:not(.dash-social-arrow){flex:none}}

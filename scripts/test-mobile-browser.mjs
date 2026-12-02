@@ -88,6 +88,14 @@ try {
       assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
     }
     if (viewport.width >= 1000) { const layout = await page.evaluate(() => ({height:innerHeight,scrollHeight:document.documentElement.scrollHeight,footerBottom:document.querySelector(".site-footer").getBoundingClientRect().bottom,sections:[...document.querySelectorAll(".site-header,main > .hero,main > #genres,.site-footer")].map(el=>({name:el.className || el.id,height:el.getBoundingClientRect().height,top:el.getBoundingClientRect().top}))})); assert.ok(layout.scrollHeight <= layout.height + 2 && layout.footerBottom <= layout.height + 2, viewport.label + ": complete dashboard must fit without clipping " + JSON.stringify(layout)); }
+    await page.waitForFunction(()=>!!window.NGS_METRICS);
+    assert.equal(await page.locator("[data-ngs-conversion]").count(),0,"Homepage must not inject oversized conversion panel");
+    assert.equal(await page.locator("#dash-social-title").textContent(),"CONNECT WITH NEXTGEN SESSIONS");
+    const social=page.locator(".dash-quick .dash-social-grid a");
+    assert.equal(await social.count(),3);
+    for(const link of await social.all()){const bounds=await link.boundingBox();assert.ok(bounds&&bounds.height>=44&&bounds.width>=44,"Social touch target");assert.equal(await link.getAttribute("target"),"_blank");}
+    assert.deepEqual(await social.evaluateAll(links=>links.map(a=>a.href)),["https://www.youtube.com/@NextGenSessions?sub_confirmation=1","https://www.tiktok.com/@nextgensessions","https://www.instagram.com/next.gensessions/"]);
+    if(viewport.width>=680){const fit=await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,social:document.querySelector(".dash-social").getBoundingClientRect().bottom,panel:document.querySelector(".dash-quick").getBoundingClientRect().bottom,footer:document.querySelector(".site-footer").getBoundingClientRect().bottom}));assert.ok(fit.scroll<=fit.height+2&&fit.footer<=fit.height+2&&fit.social<=fit.panel+1,viewport.label+": dashboard/social fit "+JSON.stringify(fit));}
     await capture(page, viewport, "homepage");
     const spotlightId=await page.locator("#dashAlbumSpotlight [data-album-id]").getAttribute("data-album-id");
     await page.locator("#dashAlbumSpotlight .ngs-album-link").click();

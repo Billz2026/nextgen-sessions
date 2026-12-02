@@ -139,14 +139,6 @@ export async function onRequest(context) {
     rewriter.on("head", new VisualSystemHeadInjector());
     rewriter.on("body", new VisualSystemBodyMarker());
   }
-  if (/^\/artists\/[a-z0-9-]+\/?$/.test(url.pathname)) {
-    rewriter.on("head", { element(element) {
-      element.append('<link rel="stylesheet" href="/artist-dashboard-2027.css?v=1">', { html: true });
-    }});
-    rewriter.on("body", { element(element) {
-      element.append('<script src="/artist-dashboard-2027.js?v=1" defer></script>', { html: true });
-    }});
-  }
   const enhancedResponse = rewriter.transform(response);
 
   return withSecurityHeaders(enhancedResponse);

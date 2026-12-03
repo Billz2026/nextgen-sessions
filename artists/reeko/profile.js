@@ -5,10 +5,10 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
     "genre": "Jamaican Dancehall",
     "location": "Jamaica",
     "eyebrow": "NextGen Sessions featured artist",
-    "headline": "Melodic Jamaican dancehall built around gullyside authority, nightlife energy, loyalty and sharp street observation.",
+    "headline": "Heavyweight Jamaican dancehall. Gullyside conviction, infectious hooks and uncompromising street energy.",
     "bio": [
-      "Reeko represents the melodic gully dancehall lane within NextGen Sessions, balancing direct Jamaican delivery and street authority with hooks designed to carry beyond the first listen.",
-      "The Mi Call Di Shots album established his core identity through leadership, survival and loyalty. Nuff Man A Watch, After Di Shots and Smile Wid Knife then extended the catalogue into suspicion, consequence and watchful street perspective without losing the dark visual world and controlled confidence that define him."
+      "Reeko brings commanding deejay delivery and melodic hooks to heavyweight dancehall production. His sound moves between dark gullyside pressure and the energy of the dance, with loyalty, ambition and street observation at its core.",
+      "Mi Call Di Shots established his signature sound. Tracks such as Gully Boss, Nuff Man A Watch and Smile Wid Knife show its darker edge, while We Run Dat brings the focus back to dancehall energy and confident delivery. Ride Wid Mi, alongside Keisha, adds another side to his catalogue."
     ],
     "imageKey": "reeko",
     "imagePosition": "50% 28%",
@@ -83,7 +83,7 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
     },
     "featuredExperience": {
       "enabled": true,
-      "albumLabel": "Mi Call Di Shots album",
+      "albumLabel": "Albums",
       "aboutLabel": "About Reeko",
       "compactViewThreshold": 10
     },

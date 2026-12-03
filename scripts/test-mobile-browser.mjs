@@ -92,6 +92,20 @@ try {
     const featuredCard=reekoRoot.locator("#artist-discography .discography-card:visible").first();
     const cardArt=await featuredCard.locator(".discography-art").boundingBox();
     assert.ok(cardArt&&cardArt.width>0&&cardArt.height>=40,viewport.label+": Reeko release artwork");
+    if(viewport.width>=1000&&viewport.height>=650){
+      const layout=await reekoRoot.locator("#artist-discography").evaluate(panel=>{
+        const bounds=panel.getBoundingClientRect();
+        const cards=[...panel.querySelectorAll(".discography-card:not(.dashboard-release-offpage)")];
+        return {pageHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight,
+          panelBottom:bounds.bottom, cards:cards.map(card=>{
+            const c=card.getBoundingClientRect(), art=card.querySelector(".discography-art").getBoundingClientRect();
+            const buttons=[...card.querySelectorAll(".discography-card-actions button,.discography-card-actions a")].map(b=>b.getBoundingClientRect().bottom);
+            return {bottom:c.bottom,artHeight:art.height,actionsBottom:Math.max(...buttons)};
+          })};
+      });
+      assert.ok(layout.pageHeight<=layout.viewportHeight+2,viewport.label+": Reeko desktop must fit");
+      assert.ok(layout.cards.length>0&&layout.cards.every(c=>c.artHeight>=64&&c.actionsBottom<=c.bottom+1&&c.bottom<=layout.panelBottom+1),viewport.label+": no clipped artwork or actions "+JSON.stringify(layout));
+    }
     await capture(page,viewport,"reeko");
     await reekoTabs.getByRole("button",{name:"Latest",exact:true}).click();
     const latestPlay=reekoRoot.locator(".latest-release-section [data-play-release]").first();

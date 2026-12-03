@@ -155,3 +155,8 @@ body.ngs-artist-dashboard #artist-discography .discography-card-actions :is(a,bu
 }
 
 @media(max-width:380px){body.ngs-artist-dashboard #artist-discography .discography-grid:not(.is-compact){grid-template-columns:minmax(0,1fr)}}
+
+/* Tablet and unfolded phones still require comfortable touch targets. */
+@media (min-width:680px) and (max-width:999px){
+  body.ngs-artist-dashboard #artist-discography .discography-card-actions :is(a,button){min-height:44px;min-width:76px;padding:8px 6px;box-sizing:border-box}
+}

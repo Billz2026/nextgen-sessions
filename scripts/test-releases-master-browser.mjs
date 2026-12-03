@@ -31,7 +31,8 @@ try{
  await page.locator('[data-filter="Dancehall"]').click();assert.ok(await cards.count()>0);assert.ok(await cards.evaluateAll(items=>items.every(c=>c.querySelector('.archive-release-genre').textContent==='Dancehall')));
  await page.locator('#resetArchive').click();await page.locator('#releaseSort').selectOption('oldest');assert.notEqual(await cards.first().getAttribute('data-video-id'),firstId);
  await page.locator('#resetArchive').click();
- await cards.first().locator('[data-archive-play]').click();assert.match(await cards.first().locator('iframe').getAttribute('src'),new RegExp(firstId));await cards.first().locator('[data-archive-close]').click();assert.ok(await cards.first().locator('[data-archive-play]').isVisible());
+ const fav=cards.first().locator('.ngs-save-music');await fav.waitFor();const before=await fav.getAttribute('aria-pressed');await fav.click();assert.notEqual(await fav.getAttribute('aria-pressed'),before);await fav.click();assert.equal(await fav.getAttribute('aria-pressed'),before);
+ await cards.first().locator('[data-archive-play]').click();assert.match(await cards.first().locator('iframe').getAttribute('src'),new RegExp(firstId));const close=cards.first().locator('[data-archive-close]');const cr=await close.boundingBox(),fr=await fav.boundingBox();assert.ok(cr&&fr&&(cr.x+cr.width<=fr.x||fr.x+fr.width<=cr.x||cr.y+cr.height<=fr.y||fr.y+fr.height<=cr.y),'close and favourite must not overlap');await close.click();assert.ok(await cards.first().locator('[data-archive-play]').isVisible());
  assert.ok((await cards.first().locator('.archive-release-watch').getAttribute('href')).startsWith('/releases/'));
  console.log('PASS',viewport.width,viewport.height,'cards',n);await page.close();
  }

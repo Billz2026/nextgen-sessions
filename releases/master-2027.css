@@ -27,7 +27,7 @@ body.ngs-releases-page{margin:0;min-height:100dvh;display:flex;flex-direction:co
 .ngs-releases-page .release-filter{min-height:27px;padding:4px 10px;border:1px solid #aa8b514f;border-radius:6px;color:#d9c8a9;background:#191714;font:inherit;font-size:11px;cursor:pointer}
 .ngs-releases-page .release-filter.is-active{background:#e5c478;color:#17120a;border-color:#e5c478;font-weight:700}
 .ngs-releases-page .archive-grid{display:grid;grid-template-columns:repeat(var(--catalogue-cols,6),minmax(0,1fr));gap:8px;min-height:0;min-width:0}
-.ngs-releases-page .archive-release-card{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;border:1px solid #aa8b514f;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#242019,#151515 55%,#111110);box-shadow:0 3px 10px #0003}
+.ngs-releases-page .archive-release-card{scroll-margin-top:120px;display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;border:1px solid #aa8b514f;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#242019,#151515 55%,#111110);box-shadow:0 3px 10px #0003}
 .ngs-releases-page .archive-release-card:hover,.ngs-releases-page .archive-release-card:focus-within{border-color:#b99a69}
 .ngs-releases-page .archive-release-art{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;min-height:0;background:radial-gradient(ellipse at center,#383021,#100f0e 85%)}
 .ngs-releases-page .archive-release-art::before{content:attr(data-monogram);position:absolute;inset:0;display:grid;place-items:center;z-index:-1;font-size:40px;font-weight:800;color:#b99a6950}
@@ -36,7 +36,7 @@ body.ngs-releases-page{margin:0;min-height:100dvh;display:flex;flex-direction:co
 .ngs-releases-page .archive-release-play{position:absolute;right:8px;bottom:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;border:1px solid #f4dda9;border-radius:50%;background:linear-gradient(145deg,#f3dba7,#d1aa60);color:#17120a;box-shadow:0 3px 12px #0009;cursor:pointer}
 .ngs-releases-page .archive-release-play::before{content:"";margin-left:3px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor}
 .ngs-releases-page .archive-release-player{position:absolute;inset:0;z-index:4;width:100%;height:100%;border:0;background:#000}
-.ngs-releases-page .archive-release-close{position:absolute;top:6px;right:6px;z-index:5;border:1px solid #e5c478;border-radius:6px;padding:6px;background:#17120a;color:#e5c478;cursor:pointer}
+.ngs-releases-page .archive-release-close{position:absolute;top:6px;left:6px;right:auto;z-index:5;min-height:32px;border:1px solid #e5c478;border-radius:6px;padding:6px;background:#17120a;color:#e5c478;cursor:pointer}
 .ngs-releases-page .archive-release-body{display:flex;flex-direction:column;gap:3px;padding:6px 8px;min-height:0;flex:none;border-top:1px solid #d5b77a38;background:linear-gradient(115deg,#231f19,#171716 62%,#151514)}
 .ngs-releases-page .archive-release-genre{font-size:10px;line-height:1.1;color:#c9b797}
 .ngs-releases-page .archive-release-title{color:#f5f0e7;text-decoration:none;min-width:0}
@@ -72,3 +72,9 @@ body.ngs-releases-page{margin:0;min-height:100dvh;display:flex;flex-direction:co
 }
 @media(max-width:759px){.ngs-releases-page .header-inner,.ngs-releases-page .footer-inner{width:calc(100% - 24px)}.ngs-releases-page .header-inner{flex-wrap:wrap}.ngs-releases-page .nav{flex-wrap:wrap;justify-content:center;gap:10px}.ngs-releases-page .dash-search{display:none}.ngs-releases-page .releases-hero>div{display:grid;gap:4px}}
 @media(max-width:1250px){.ngs-releases-page .dash-search span{display:none}}
+
+/* Player controls occupy opposite corners. The favourite remains accessible. */
+.ngs-releases-page .archive-release-card>.ngs-save-music{top:8px;right:8px;left:auto;z-index:6;border-color:#b99a69;color:#efd6a0;background:linear-gradient(145deg,#211b14ed,#0d0d0de8)}
+.ngs-releases-page .archive-release-card>.ngs-save-music[aria-pressed=true]{background:#e5c478;color:#18120a}
+.ngs-releases-page .archive-release-close{scroll-margin-top:120px}
+@media(max-width:999px){.ngs-releases-page .archive-release-close{min-height:44px;padding-inline:9px}.ngs-releases-page .archive-release-card>.ngs-save-music{width:44px;height:44px}}

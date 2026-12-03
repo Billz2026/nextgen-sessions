@@ -8,7 +8,7 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
     "headline": "Straight reggae shaped by grounded Jamaican street perspective, conscious writing and heavyweight roots energy.",
     "bio": [
       "Zion Daley represents a straight reggae lane within NextGen Sessions, centred on grounded Jamaican perspective, social observation and a roots-weight sound.",
-      "His debut release, Where We Live, introduces that identity through street-level realism and conscious writing. Release timing is managed automatically by the central NextGen Sessions schedule."
+      "Where We Live introduced his conscious reggae identity, followed by Viral By Monday and the Iron Zion single. His full-length album Iron Zion, released on 20 November 2026, brings his roots reggae catalogue together in a complete project."
     ],
     "imageKey": "zion-daley",
     "image": "/assets/artists/zion-daley-portrait-final.webp?v=20260825-zionfinal2",

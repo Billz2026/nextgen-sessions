@@ -334,72 +334,76 @@
   .release-facts dd { text-align: left; }
 }
 
-/* Release Dashboard 2027 */
-body.ngs-release-dashboard{--gold:#e5c478;--gold2:#f0d69a;--line:#b18b4d55;--panel:#151515;background:radial-gradient(ellipse at 3% 20%,#78521d38,transparent 40%),#090909;color:#f4f0e6;display:flex;flex-direction:column;min-height:100dvh}
-body.ngs-release-dashboard main.release-detail-page{width:calc(100% - 40px);max-width:1600px;margin:0 auto;padding:8px 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px;flex:1;min-width:0;align-items:stretch}
-body.ngs-release-dashboard main.release-detail-page>.release-detail-hero{grid-column:2;grid-row:1;display:flex;align-items:center;padding:clamp(12px,2vw,28px);border:1px solid var(--line);border-radius:12px;background:linear-gradient(125deg,#211b12,#151515 60%);min-height:0;min-width:0;overflow:auto}
-body.ngs-release-dashboard .release-detail-hero .release-detail-art{display:none}
-body.ngs-release-dashboard .release-detail-copy{min-width:0;width:100%}
-body.ngs-release-dashboard .release-detail-copy .profile-back{display:block;font-size:11px;color:var(--muted);text-decoration:none;margin:0 0 12px}
-body.ngs-release-dashboard .release-detail-copy .eyebrow{font-size:11px;margin:0 0 6px}
-body.ngs-release-dashboard .release-detail-copy .profile-genre{padding:4px 8px;margin:0 0 4px;font-size:10px}
-body.ngs-release-dashboard .release-detail-copy h1{font-size:clamp(1.6rem,4vw,3.6rem);line-height:1.05;margin:6px 0 10px;letter-spacing:-.04em;text-transform:none;overflow-wrap:anywhere}
-body.ngs-release-dashboard .release-detail-artist,body.ngs-release-dashboard .release-detail-date{font-size:clamp(.8rem,1.2vw,1rem);line-height:1.35;margin:3px 0}
-body.ngs-release-dashboard .release-detail-copy .button-row{margin:14px 0 0;gap:6px;flex-wrap:wrap}
-body.ngs-release-dashboard main.release-detail-page .button{min-height:40px;padding:8px 12px;font-size:11px;border-radius:8px;white-space:normal}
-body.ngs-release-dashboard main.release-detail-page>.release-video-section{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0;margin:0;padding:8px;border:1px solid var(--line);border-radius:12px;background:#111}
-body.ngs-release-dashboard .release-video-section>.section-heading{margin:0 0 6px;flex:none}
-body.ngs-release-dashboard .release-video-section>.section-heading .eyebrow{margin:0;font-size:11px}
-body.ngs-release-dashboard .release-video-section>.section-heading h2{display:none}
-body.ngs-release-dashboard .release-video-frame{position:relative;aspect-ratio:16/9;width:100%;border-radius:8px;overflow:hidden;background:#080808;flex:none;align-self:center}
-body.ngs-release-dashboard .release-video-frame iframe{position:absolute;inset:0;width:100%;height:100%}
-body.ngs-release-dashboard .release-video-frame .video-poster img{object-fit:contain}
-body.ngs-release-dashboard .release-video-frame .video-poster:hover img{transform:none}
-body.ngs-release-dashboard .release-video-frame .video-play-icon{width:52px;height:52px}
-body.ngs-release-dashboard .release-video-frame .video-play-copy{display:none}
-body.ngs-release-dashboard .release-dashboard-tabs{grid-column:1/-1;grid-row:2;display:flex;gap:5px;flex-wrap:wrap}
-body.ngs-release-dashboard .release-dashboard-tabs button{background:#191713;color:#e5c478;border:1px solid var(--line);border-radius:7px;padding:6px 12px;min-height:36px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
-body.ngs-release-dashboard .release-dashboard-tabs button[aria-pressed=true]{background:#e5c478;color:#111}
-body.ngs-release-dashboard .release-dashboard-tabs button:focus-visible{outline:2px solid #e5c478;outline-offset:2px}
-body.ngs-release-dashboard .release-dashboard-panel{grid-column:1/-1;grid-row:3;min-width:0;min-height:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#151515;overflow:auto;scrollbar-width:thin}
-body.ngs-release-dashboard .release-dashboard-panel[hidden]{display:none!important}
-body.ngs-release-dashboard main.release-detail-page :is(.release-editorial,.release-related,.release-related-subsection,.release-chronology){margin:0;padding:0;border:0;gap:8px}
-body.ngs-release-dashboard .release-dashboard-panel .section-heading{max-width:none;margin:0 0 8px}
-body.ngs-release-dashboard .release-dashboard-panel .section-heading h2,body.ngs-release-dashboard .release-editorial-copy h2{font-size:clamp(1.05rem,2vw,1.65rem);line-height:1.15;margin:3px 0 6px;text-transform:none}
-body.ngs-release-dashboard .release-dashboard-panel .section-heading p{font-size:12px;line-height:1.3}
-body.ngs-release-dashboard .release-related-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-body.ngs-release-dashboard .release-related-card,body.ngs-release-dashboard .release-chronology-card{min-height:88px;padding:12px;border-radius:9px;justify-content:center;overflow-wrap:anywhere;background:linear-gradient(125deg,#211b12,#151515)}
-body.ngs-release-dashboard .release-related-card strong,body.ngs-release-dashboard .release-chronology-card strong{font-size:clamp(.8rem,1.3vw,1.05rem);line-height:1.2}
-body.ngs-release-dashboard .release-related-card span,body.ngs-release-dashboard .release-related-card small{margin:3px 0;font-size:11px;line-height:1.2}
-body.ngs-release-dashboard .release-editorial{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
-body.ngs-release-dashboard .release-editorial-copy>p:not(.eyebrow):not(.release-launch-line){font-size:13px;line-height:1.45;margin:0 0 8px}
-body.ngs-release-dashboard .release-launch-line{margin:8px 0;padding:8px 12px;font-size:14px;border-radius:0 8px 8px 0}
-body.ngs-release-dashboard .release-facts{padding:10px;border-radius:9px;min-width:0}
-body.ngs-release-dashboard .release-facts dl>div{padding:5px 0;gap:6px}
-body.ngs-release-dashboard .release-facts dt,body.ngs-release-dashboard .release-facts dd{font-size:11px}
-body.ngs-release-dashboard .site-footer{min-height:0;margin:0;padding:3px 0}
-body.ngs-release-dashboard .site-footer .footer-inner{min-height:0;height:auto;padding:5px 0;gap:5px;flex-wrap:wrap;font-size:11px;line-height:1.3}
-@media(min-width:680px) and (min-height:480px){
-  body.ngs-release-dashboard{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-  body.ngs-release-dashboard main.release-detail-page{height:100%;min-height:0;grid-template-columns:minmax(0,min(55%,calc((100dvh - 150px)*1.05))) minmax(0,1fr);grid-template-rows:minmax(0,1.6fr) auto minmax(0,1fr)}
-  body.ngs-release-dashboard main.release-detail-page>.release-video-section{container-type:size}
-  body.ngs-release-dashboard .release-video-frame{width:min(100%,calc((100cqh - 23px)*16/9));height:auto;aspect-ratio:16/9}
+
+/* Premium release master: single responsive layout, original semantic content retained. */
+body.ngs-release-dashboard{--gold:#e5c478;--gold2:#f0d69a;--line:#aa8b514f;--panel:#151515;background:radial-gradient(ellipse at 5% 10%,#59442542,transparent 45%),#090909;color:#f5f0e7;display:flex;flex-direction:column;min-height:100dvh}
+.ngs-release-dashboard .header-inner,.ngs-release-dashboard .footer-inner{width:calc(100% - 40px);max-width:1920px;margin:auto}
+.ngs-release-dashboard main.release-detail-page{width:calc(100% - 40px);max-width:1920px;margin:0 auto;padding:8px 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:8px;flex:1;min-width:0}
+.ngs-release-dashboard main.release-detail-page [hidden]{display:none!important}
+.ngs-release-dashboard main.release-detail-page :is(.release-detail-hero,.release-video-section,.release-dashboard-panel){border:1px solid #aa8b514f;border-radius:12px;background:linear-gradient(145deg,#211c16,#141414 55%);min-width:0;min-height:0;margin:0}
+.ngs-release-dashboard main.release-detail-page>.release-detail-hero{grid-column:1/-1;grid-row:1;position:relative;isolation:isolate;display:grid;grid-template-columns:clamp(150px,15vw,220px) minmax(0,1fr);align-items:center;gap:15px;padding:10px 14px}
+.ngs-release-dashboard .release-detail-hero::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#181613 5%,#181613 48%,#18161370 80%),var(--release-art,none) right center/auto 220% no-repeat;opacity:.65}
+.ngs-release-dashboard .release-detail-art{border-radius:8px;box-shadow:none;border:1px solid #aa8b514f;aspect-ratio:16/9}
+.ngs-release-dashboard .release-detail-copy{display:grid;justify-items:start;gap:3px;min-width:0}
+.ngs-release-dashboard .release-detail-copy .profile-back{font-size:11px;color:#c9bda9;text-decoration:none;margin:0}
+.ngs-release-dashboard .release-detail-copy .eyebrow{font-size:10px;letter-spacing:.13em;color:#e5c478;margin:0}
+.ngs-release-dashboard .release-detail-copy .profile-genre{display:none}
+.ngs-release-dashboard .release-detail-copy h1{font-size:clamp(24px,2.4vw,36px);line-height:1.06;font-weight:800;letter-spacing:-.04em;text-transform:none;overflow-wrap:anywhere;margin:0}
+.ngs-release-dashboard .release-detail-artist,.ngs-release-dashboard .release-detail-date{margin:0;color:#c9c0b0;font-size:12px;line-height:1.2}
+.ngs-release-dashboard .release-detail-artist{font-size:17px}
+.ngs-release-dashboard .release-detail-artist a{color:#e5c478}
+.ngs-release-dashboard .release-detail-copy .button-row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 0}
+.ngs-release-dashboard main.release-detail-page .button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 11px;border:1px solid #aa8b5159;border-radius:7px;font:700 12px/1.2 system-ui;letter-spacing:0;text-transform:none;text-decoration:none;background:linear-gradient(145deg,#30271b,#201c17);color:#eed5a3;cursor:pointer}
+.ngs-release-dashboard main.release-detail-page .button-primary,.ngs-release-dashboard main.release-detail-page .button[aria-pressed=true]{background:linear-gradient(145deg,#f3dba7,#d1aa60);color:#17120b;border-color:#f0d69a}
+.ngs-release-dashboard .release-status{font-size:11px;margin:0;color:#e5c478;overflow-wrap:anywhere}.ngs-release-dashboard .release-status:empty{display:none}
+.ngs-release-dashboard main.release-detail-page>.release-video-section{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border-top:1px solid #aa8b514f}
+.ngs-release-dashboard .release-video-section>.section-heading{width:100%;margin:0;flex:none}
+.ngs-release-dashboard .release-video-section>.section-heading .eyebrow{font-size:10px;color:#e5c478;margin:0}
+.ngs-release-dashboard .release-video-section>.section-heading h2{font-size:18px;line-height:1.15;margin:2px 0 0;text-transform:none}
+.ngs-release-dashboard .release-video-frame{width:100%;height:auto;aspect-ratio:16/9;flex:none;border-radius:8px;background:#080808;position:relative;overflow:hidden}
+.ngs-release-dashboard .release-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ngs-release-dashboard .release-video-frame .video-poster img{object-fit:contain;filter:none;transform:none}
+.ngs-release-dashboard .release-video-frame .video-play-icon{width:60px;height:60px;background:linear-gradient(145deg,#f3dba7,#d1aa60)}
+.ngs-release-dashboard .release-video-frame .video-poster-overlay{background:linear-gradient(180deg,#0001,#0003 55%,#0007)}
+.ngs-release-dashboard .release-dashboard-tabs{grid-column:2;grid-row:2;display:flex;gap:4px;flex-wrap:wrap;align-content:start}
+.ngs-release-dashboard .release-dashboard-tabs button{min-height:32px;padding:5px 9px;border:1px solid #aa8b514f;border-radius:6px;background:#211c15;color:#e5c478;font:650 11px/1.2 system-ui;cursor:pointer}
+.ngs-release-dashboard .release-dashboard-tabs button[aria-pressed=true]{background:#e5c478;color:#17120a}
+.ngs-release-dashboard .release-dashboard-panel{grid-column:2;grid-row:3;padding:10px;overflow:auto;scrollbar-width:thin;scrollbar-color:#77613d #151515}
+.ngs-release-dashboard main.release-detail-page :is(.release-editorial,.release-related,.release-related-subsection,.release-chronology){margin:0;padding:0;border:0;gap:8px}
+.ngs-release-dashboard .release-dashboard-panel .section-heading{margin:0 0 8px;max-width:none}
+.ngs-release-dashboard .release-dashboard-panel .section-heading h2,.ngs-release-dashboard .release-editorial-copy h2{font-size:19px;line-height:1.15;margin:3px 0 6px;text-transform:none}
+.ngs-release-dashboard .release-dashboard-panel .section-heading p{font-size:11px;line-height:1.3;margin:0 0 4px;color:#c9c0b0}
+.ngs-release-dashboard .release-related-grid,.ngs-release-dashboard .release-chronology{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.ngs-release-dashboard .release-related-card,.ngs-release-dashboard .release-chronology-card{min-height:65px;padding:8px 10px;border:1px solid #aa8b514f;border-radius:8px;background:linear-gradient(115deg,#282219,#171716);justify-content:center;transform:none;gap:2px;overflow-wrap:anywhere}
+.ngs-release-dashboard .release-related-card:hover,.ngs-release-dashboard .release-chronology-card:hover{border-color:#e5c478;transform:none}
+.ngs-release-dashboard .release-related-card strong,.ngs-release-dashboard .release-chronology-card strong{font-size:14px;line-height:1.15;color:#f5f0e7}
+.ngs-release-dashboard .release-related-card span,.ngs-release-dashboard .release-related-card small,.ngs-release-dashboard .release-chronology-card span{margin:0;color:#e2c58d;font-size:11px;line-height:1.2;letter-spacing:0;text-transform:none}
+.ngs-release-dashboard .release-related-card.has-art{display:grid;grid-template-columns:94px minmax(0,1fr);grid-template-rows:auto auto auto;gap:2px 12px;align-items:center}
+.ngs-release-dashboard .release-related-card.has-art img{grid-column:1;grid-row:1/4;width:94px;aspect-ratio:16/9;object-fit:contain;border-radius:5px;background:#100e0c}
+.ngs-release-dashboard .release-related-card.has-art :is(span,strong,small){grid-column:2}
+.ngs-release-dashboard .release-editorial{display:grid;grid-template-columns:minmax(0,1fr)}
+.ngs-release-dashboard .release-editorial-copy>p:not(.eyebrow){font-size:12px;line-height:1.45;margin:0 0 8px}
+.ngs-release-dashboard .release-facts{padding:9px;border-radius:8px;min-width:0}
+.ngs-release-dashboard .release-facts dl>div{padding:4px 0;gap:6px}
+.ngs-release-dashboard .release-facts dt,.ngs-release-dashboard .release-facts dd{font-size:11px}
+.ngs-release-dashboard .release-dashboard-panel a:focus-visible,.ngs-release-dashboard main :is(button,a):focus-visible{outline:2px solid #e5c478;outline-offset:2px}
+.ngs-release-dashboard .site-footer{margin:0;padding:3px 0;min-height:0}.ngs-release-dashboard .footer-inner{padding:4px 0;min-height:0;height:auto;font-size:11px;line-height:1.3;flex-wrap:wrap}
+@media(min-width:1000px) and (min-height:650px){
+ body.ngs-release-dashboard{height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ .ngs-release-dashboard main.release-detail-page{height:100%;min-height:0}
+ .ngs-release-dashboard main.release-detail-page>.release-video-section{container-type:size}
+ .ngs-release-dashboard .release-video-frame{width:min(100%,calc((100cqh - 48px)*16/9))}
 }
-@media(min-width:680px) and (max-width:999px){
-  body.ngs-release-dashboard main.release-detail-page{width:calc(100% - 24px);gap:6px;padding:6px 0;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-  body.ngs-release-dashboard .site-header.ngs-nav-ready .header-inner{height:56px;min-height:56px;padding:0}
-  body.ngs-release-dashboard main.release-detail-page>.release-detail-hero{padding:10px}
-  body.ngs-release-dashboard .release-detail-copy h1{font-size:clamp(1.4rem,3.3vw,2rem)}
-  body.ngs-release-dashboard .release-dashboard-tabs button{font-size:11px;padding:5px 8px;min-height:34px}
-  body.ngs-release-dashboard .release-dashboard-panel{padding:8px}
-  body.ngs-release-dashboard .release-related-card{padding:8px;min-height:76px}
-  body.ngs-release-dashboard .site-footer .footer-inner{font-size:10px}
+@media(max-width:999px){
+ .ngs-release-dashboard main.release-detail-page{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
+ .ngs-release-dashboard main.release-detail-page>.release-detail-hero{grid-column:1;grid-row:1}
+ .ngs-release-dashboard main.release-detail-page>.release-video-section{grid-column:1;grid-row:2}
+ .ngs-release-dashboard .release-dashboard-tabs{grid-column:1;grid-row:3}
+ .ngs-release-dashboard .release-dashboard-panel{grid-column:1;grid-row:4;overflow:visible}
+ .ngs-release-dashboard main.release-detail-page .button,.ngs-release-dashboard .release-dashboard-tabs button{min-height:44px}
 }
-@media(max-width:679px){
-  body.ngs-release-dashboard main.release-detail-page{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
-  body.ngs-release-dashboard main.release-detail-page>.release-detail-hero{grid-column:1;grid-row:2}
-  body.ngs-release-dashboard main.release-detail-page>.release-video-section{grid-column:1;grid-row:1}
-  body.ngs-release-dashboard .release-dashboard-tabs{grid-row:3}
-  body.ngs-release-dashboard .release-dashboard-panel{grid-row:4}
-  body.ngs-release-dashboard .release-editorial,body.ngs-release-dashboard .release-related-grid{grid-template-columns:1fr}
+@media(max-width:560px){
+ .ngs-release-dashboard main.release-detail-page>.release-detail-hero{grid-template-columns:minmax(0,1fr)}
+ .ngs-release-dashboard .release-detail-art{display:none}
+ .ngs-release-dashboard .release-detail-copy h1{font-size:clamp(23px,7vw,34px)}
 }

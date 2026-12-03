@@ -203,7 +203,7 @@ def release_page(release: dict, related: list[dict], slugs: dict[str, str]) -> s
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css?v=20260809-header1">
   <link rel="stylesheet" href="/releases.css?v=20260807-r2">
-  <link rel="stylesheet" href="/release-detail.css?v=20260807-r2">
+  <link rel="stylesheet" href="/release-detail.css?v=2027-master">
   <script type="application/ld+json">{schema_json}</script>
 </head>
 <body>
@@ -219,7 +219,7 @@ def release_page(release: dict, related: list[dict], slugs: dict[str, str]) -> s
   <section class="release-related" aria-labelledby="related-title"><div class="section-heading"><p class="eyebrow">Keep listening</p><h2 id="related-title">More from {artist}</h2></div><div class="release-related-grid">{related_markup}</div></section>
 </main>
 <footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions. Original music and independent artists.</div><div class="footer-links"><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/mixes/">Mixes</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer>
-<script src="/release-player.js?v=20260807-perf1" defer></script>
+<script src="/release-player.js?v=2027-master" defer></script>
 </body>
 </html>
 '''

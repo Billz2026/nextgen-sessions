@@ -10,7 +10,7 @@ const DISCOVERY_START = "<!-- RELEASE-DISCOVERY:START -->";
 const DISCOVERY_END = "<!-- RELEASE-DISCOVERY:END -->";
 const BREADCRUMB_START = "<!-- RELEASE-BREADCRUMBS:START -->";
 const BREADCRUMB_END = "<!-- RELEASE-BREADCRUMBS:END -->";
-const CSS_VERSION = "20260825-editorial1";
+const CSS_VERSION = "2027-master";
 
 const LANES = {
   "UK Rap & Grime": { slug: "uk-rap-grime", name: "UK Rap & Grime", groups: ["UK Rap & Grime"] },

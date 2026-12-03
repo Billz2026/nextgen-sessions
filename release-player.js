@@ -23,6 +23,7 @@
       frame.allowFullscreen = true;
       frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&autoplay=1`;
       player.replaceChildren(frame);
+      import("/listening-library.js").then(m=>m.recordListening({id:videoId,title:frame.title})).catch(()=>{});
     }, { once: true });
   });
 })();
@@ -79,17 +80,31 @@
   // full-size thumbnail while retaining the source image for fallback/SEO.
   root.dataset.dashboardReady="true";
   body.classList.add("ngs-release-dashboard");
+  const cover=hero.querySelector(".release-detail-art img");
+  if(cover){const glow=()=>hero.style.setProperty("--release-art","url("+JSON.stringify(cover.currentSrc||cover.src)+")");cover.addEventListener("load",glow);glow();}
+  const player=video.querySelector("[data-release-player]");
+  const actions=hero.querySelector(".button-row");
+  const status=document.createElement("p");status.className="release-status";status.setAttribute("role","status");actions?.after(status);
+  if(actions&&player){
+    const id=player.dataset.videoId;
+    const save=document.createElement("button");save.type="button";save.className="button button-secondary";save.textContent="♡ Save";save.disabled=true;actions.append(save);
+    import("/listening-library.js").then(m=>{const paint=()=>{const saved=m.isFavourite(id);save.textContent=saved?"♥ Saved":"♡ Save";save.setAttribute("aria-pressed",String(saved));};paint();save.disabled=false;save.onclick=()=>{const state=m.toggleFavourite({id,title:player.dataset.videoTitle});paint();status.textContent=state===null?"Library unavailable":state?"Saved to My Library":"Removed from My Library";};}).catch(()=>{save.title="Library unavailable";});
+    const share=document.createElement("button");share.type="button";share.className="button button-secondary";share.textContent="↗ Share";actions.append(share);
+    share.onclick=async()=>{const url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);status.textContent="Release link copied";}}catch(e){if(e.name!=="AbortError")status.textContent=url;}};
+  }
+  fetch("/releases.json").then(r=>r.json()).then(data=>{const map=new Map((data.releases||[]).map(r=>[r.url,r]));for(const card of root.querySelectorAll(".release-related-card")){const item=map.get(card.getAttribute("href"));if(!item||!/^[A-Za-z0-9_-]{11}$/.test(item.id))continue;const img=document.createElement("img");img.alt="";img.loading="lazy";img.src="/api/release-image?id="+encodeURIComponent(item.id)+"&size=card";img.onerror=()=>{img.remove();card.classList.remove("has-art");};card.prepend(img);card.classList.add("has-art");}}).catch(()=>{});
   const playLink=hero.querySelector('.button-row a[href*="youtube.com/watch"]');
   if(playLink){
     const play=document.createElement("button");
     play.type="button";play.className="button button-primary release-dashboard-play";
-    play.textContent="Play here";
+    play.textContent="▶ Play release";
     play.addEventListener("click",()=>{
       const poster=video.querySelector("[data-release-play]");
       if(poster)poster.click();
       else video.querySelector("iframe")?.focus();
     });
     playLink.classList.remove("button-primary");playLink.classList.add("button-secondary");
+    playLink.textContent="YouTube ↗";
     playLink.before(play);
   }
   function moveConversion(){

@@ -9,20 +9,21 @@ async function mount(){
  if(!valid.test(id||""))throw Error("Album not found");
  const [a,t]=await Promise.all([fetch("/albums.json",{cache:"no-cache",signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch("/album-tracks.json",{cache:"no-cache",signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>({}))]);
  const album=a.albums.find(x=>x.id===id&&Date.parse(x.published)<=Date.now());if(!album)throw Error("Album not found");
- const tracks=Array.isArray(t[id])?t[id]:[];
+ const tracks=Array.isArray(t[id])?t[id].filter(x=>Number.isFinite(x.start)&&x.start>=0&&typeof x.title==="string"&&x.title.trim()).sort((a,b)=>a.start-b.start):[];
  document.title=album.albumTitle+" — "+album.artist+" | NextGen Sessions";
  const hero=el("section","ngs-view-hero"),art=el("img","ngs-view-cover");art.src="/assets/albums/"+id+".webp";art.alt=album.albumTitle+" cover";art.onerror=()=>{art.onerror=null;art.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"};
- hero.style.setProperty("--album-art",`url("/assets/albums/${id}.webp")`);
+ hero.style.setProperty("--album-art",`url("/assets/albums/${id}.webp")`);art.addEventListener("load",()=>hero.style.setProperty("--album-art","url("+JSON.stringify(art.currentSrc||art.src)+")"));
  const genre=String(album.rawTitle||"").split("|")[1]?.trim().replace(/\s+\d{4}$/,"")||"";
  const copy=el("div","ngs-view-copy");copy.append(el("p","eyebrow","Official album"),el("h1","",album.albumTitle),el("p","ngs-view-artist",album.artist),el("p","ngs-view-meta",[genre,new Date(album.published).getUTCFullYear(),tracks.length?tracks.length+" tracks":null,"NextGen Sessions"].filter(Boolean).join(" · ")));
+ const artistLine=copy.querySelector(".ngs-view-artist");const artistLink=el("a","",album.artist);artistLink.href="/artists/"+album.artist.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"/";artistLine.replaceChildren(artistLink);
  const actions=el("div","ngs-view-actions"),play=el("button","button button-primary","▶ Play album"),save=el("button","button button-secondary"),status=el("p","ngs-view-status");const share=el("button","button button-secondary","↗ Share");share.type="button";share.title="Share album";share.setAttribute("aria-label","Share album");share.onclick=async()=>{const url=location.origin+"/albums/view/?id="+id;try{if(navigator.share){await navigator.share({title:album.albumTitle,url});}else{await navigator.clipboard.writeText(url);status.textContent="Album link copied.";}}catch(e){if(e.name!=="AbortError")status.textContent=url;}};play.type=save.type="button";play.textContent="▶ Play album";play.title="Play album";play.setAttribute("aria-label","Play album");status.setAttribute("role","status");
  function refresh(){const saved=isFavourite(id);save.textContent=saved?"♥ Saved":"♡ Save album";save.title=saved?"Remove from My Library":"Save to My Library";save.setAttribute("aria-label",save.title);save.setAttribute("aria-pressed",String(saved))}
  save.disabled=true;libraryReady.then(ok=>{refresh();save.disabled=!ok;if(!ok)save.title="Library temporarily unavailable";});save.onclick=()=>{const result=toggleFavourite({id,title:album.artist+" — "+album.albumTitle});refresh();status.textContent=result===null?"Device storage unavailable.":result?"Album saved to My Library.":"Album removed from My Library."};
  function launch(trigger,start=0){document.dispatchEvent(new CustomEvent("ngs:play-docked",{detail:{id,card:hero,trigger,title:album.albumTitle,artist:album.artist,kind:"Official full album",start}}))}
- play.onclick=()=>launch(play);actions.append(play,save,share);copy.append(actions,status);hero.append(art,copy);
- const list=el("section","ngs-view-list");list.append(el("h2","","Tracklist · "+tracks.length+" tracks"));const header=el("div","ngs-view-row ngs-view-label");header.append(el("span","","#"),el("span","","Title"),el("span","","Duration"),el("span","",""));list.append(header);
+ play.onclick=()=>launch(play);const youtube=el("a","button button-secondary","YouTube ↗");youtube.href="https://www.youtube.com/watch?v="+id;youtube.target="_blank";youtube.rel="noopener";actions.append(play,save,share,youtube);copy.append(actions,status);hero.append(art,copy);
+ const list=el("section","ngs-view-list");list.append(el("h2","",tracks.length?"Tracklist · "+tracks.length+" tracks":"Tracklist"));const header=el("div","ngs-view-row ngs-view-label");header.append(el("span","","#"),el("span","","Title"),el("span","","Duration"),el("span","",""));if(tracks.length)list.append(header);
  tracks.forEach((track,i)=>{const row=el("button","ngs-view-row");row.type="button";row.dataset.trackStart=String(track.start);const label=el("span","ngs-view-track-title",track.title);label.append(el("small","",album.artist));row.append(el("span","",String(i+1).padStart(2,"0")),label,el("span","ngs-view-duration",tracks[i+1]?fmt(tracks[i+1].start-track.start):"—"),el("span","ngs-row-play","▶"));row.onclick=()=>launch(row,track.start);list.append(row)});
- if(!tracks.length)list.append(el("p","","Tracklist is not available yet. The full album can still be played."));
+ if(!tracks.length)list.append(el("p","ngs-view-empty","Tracklist is not available yet. The full album can still be played."));
  const related=el("section","ngs-view-related");related.append(el("h2","","Discover more albums"));const grid=el("div","ngs-view-related-grid");const other=a.albums.filter(x=>x.id!==id&&valid.test(x.id)&&Date.parse(x.published)<=Date.now()).sort((x,y)=>Number(y.artist===album.artist)-Number(x.artist===album.artist)).slice(0,4);other.forEach(x=>{const link=el("a","ngs-view-related-card");link.href="/albums/view/?id="+x.id;const img=el("img");img.src="/assets/albums/"+x.id+".webp";img.alt="";img.loading="lazy";img.onerror=()=>{img.onerror=null;img.src="https://i.ytimg.com/vi/"+x.id+"/hqdefault.jpg"};link.append(img,el("strong","",x.albumTitle),el("small","",x.artist));grid.append(link)});related.append(grid);
  // Keep a stable track container so pagination never removes playback handlers.
  const rows=el("div","ngs-view-tracks");
@@ -47,7 +48,8 @@ async function mount(){
    if(compact){
      // Reserve heading, column labels, pagination and list padding.
      const available=list.clientHeight-list.querySelector("h2").offsetHeight-header.offsetHeight-64;
-     pageSize=Math.max(1,Math.floor(available/34));
+     const rowHeight=buttons.length?Math.max(34,...buttons.map(row=>row.offsetHeight)):34;
+     pageSize=Math.max(1,Math.floor(available/rowHeight));
    }else pageSize=6;
    if(old!==pageSize)page=Math.floor(page*old/pageSize);
    renderPage();

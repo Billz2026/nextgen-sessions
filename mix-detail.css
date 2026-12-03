@@ -121,3 +121,5 @@ body.ngs-mix-dashboard-ready .mix-player-experience>.mix-selector{grid-row:1;gri
 body.ngs-mix-dashboard-ready .mix-dashboard-panel:not([hidden]){display:flex;flex:1 1 0;min-height:1px}
 body.ngs-mix-dashboard-ready .mix-player-experience{grid-auto-rows:minmax(0,1fr)}
 }
+
+@media(min-width:1000px) and (min-height:650px){html body.ngs-mix-dashboard-ready main.mix-detail-page{box-sizing:border-box;grid-template-rows:auto minmax(0,1fr);align-content:stretch;overflow:auto}html body.ngs-mix-dashboard-ready .mix-player-section{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:4px}html body.ngs-mix-dashboard-ready .mix-player-experience{height:100%;min-height:0;align-content:stretch}html body.ngs-mix-dashboard-ready .mix-selector{height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr)}html body.ngs-mix-dashboard-ready .mix-dashboard-panel:not([hidden]){min-height:0;overflow:auto}html body.ngs-mix-dashboard-ready .mix-listen-note{margin:0;line-height:1.2;position:static}html body.ngs-mix-dashboard-ready .mix-dashboard-tabs{position:relative;z-index:1}}

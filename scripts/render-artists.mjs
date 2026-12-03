@@ -335,6 +335,12 @@ for (const rosterArtist of roster) {
   if (!/<script\b[^>]*src=["\']\/site-metrics\.js(?:\?[^"\']*)?["\']/i.test(nextHtml)) {
     nextHtml = nextHtml.replace(/<\/body>/i, '  <script src="/site-metrics.js?v=20261019-profile-shell1" defer></script>\n</body>');
   }
+  // Every artist is album-ready, including artists without a published album.
+  if (!/<script\b[^>]*src=["']\/artist-albums\.js(?:\?[^"']*)?["']/i.test(nextHtml)) {
+    const loader = '<script src="/artist-albums.js?v=20261203-albums1" defer></script>\n';
+    const dashboard = /<script\b[^>]*src=["']\/artist-dashboard-2027\.js[^"']*["'][^>]*><\/script>/i;
+    nextHtml = dashboard.test(nextHtml) ? nextHtml.replace(dashboard, match => loader + match) : nextHtml.replace(/<\/body>/i, loader + "</body>");
+  }
   fs.writeFileSync(pagePath, nextHtml);
   rendered += 1;
 }

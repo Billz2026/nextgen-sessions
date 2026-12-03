@@ -1,0 +1,26 @@
+name: Releases master browser QA
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  releases-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm install --no-save playwright@1.56.0
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/release-qa.log 2>&1 &
+          trap 'kill $!' EXIT
+          node scripts/test-releases-master-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-master-previews
+          path: release-master-previews/
+          if-no-files-found: warn

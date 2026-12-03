@@ -240,7 +240,7 @@
         compactViewThreshold: 10
       },
       related: [
-        { name: "Alonzo Ray", genre: "Hip-Hop / Soul" },
+        { name: "Alonzo Ray", genre: "West Coast Hip-Hop" },
         { name: "Voss Carter", genre: "West Coast Hip-Hop" },
         { name: "Karvell Reign", genre: "West Coast Hip-Hop" }
       ]

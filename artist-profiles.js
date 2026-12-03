@@ -204,10 +204,10 @@ window.NGS_ARTIST_PROFILES = {
   "alonzo-ray": {
     "name": "Alonzo Ray",
     "path": "/artists/alonzo-ray/",
-    "genre": "West Coast Hip-Hop / Soul",
+    "genre": "West Coast Hip-Hop",
     "location": "Pasadena, California",
     "eyebrow": "NextGen Sessions artist",
-    "headline": "Mature West Coast hip-hop and soul built around reflection, long-term vision and late-night Pasadena atmosphere.",
+    "headline": "Mature West Coast hip-hop built around reflection, long-term vision and late-night Pasadena atmosphere.",
     "bio": [
       "Alonzo Ray represents the reflective West Coast lane within NextGen Sessions, pairing laid-back confidence with grounded writing about discipline, spiritual alignment and the work behind lasting progress.",
       "His records draw on Pasadena nights, warm live instrumentation and subtle G-funk colour without relying on nostalgia. The voice stays calm and natural, placing perspective, legacy and personal growth ahead of empty bravado."

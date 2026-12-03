@@ -148,7 +148,7 @@
     const columns=page.classList.contains("has-search-player")? (innerWidth>=1450?2:1):innerWidth>=1100?3:innerWidth>=680?2:1;
     const height=resultsNode.clientHeight;
     const fitted=innerWidth>=1000&&innerHeight>=650;
-    const size=fitted?columns*Math.max(1,Math.floor((height||240)/85)):8;
+    const size=fitted?columns*Math.max(1,Math.floor((height||240)/90)):8;
     const pages=Math.ceil(matches.length/size);
     resultPage=Math.max(0,Math.min(resultPage,pages-1));
     const start=resultPage*size;

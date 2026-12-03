@@ -19,7 +19,7 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+3),'desktop overflow');
  assert.ok(await page.locator('#releaseArchiveGrid').evaluate(g=>g.scrollHeight<=g.clientHeight+2),'grid overflow');
  assert.ok(await cards.evaluateAll(items=>{const h=items.map(c=>c.querySelector('.archive-release-art').getBoundingClientRect().height);return Math.max(...h)-Math.min(...h)<=2}),'consistent artwork heights');
- assert.ok(await page.locator('#releaseCount').evaluate(e=>Math.abs(e.getBoundingClientRect().y+e.offsetHeight/2-(document.querySelector('#releaseSearch').getBoundingClientRect().y+document.querySelector('#releaseSearch').offsetHeight/2))<8),'count aligned with search');
+ assert.ok(await page.locator('#releaseCount').evaluate(e=>Math.abs(e.getBoundingClientRect().y+e.offsetHeight/2-(document.querySelector('.release-filter').getBoundingClientRect().y+document.querySelector('.release-filter').offsetHeight/2))<8),'count aligned with genre filters');
  assert.ok(await cards.evaluateAll(items=>items.every(c=>{const r=c.getBoundingClientRect(),a=c.querySelector('.archive-release-watch').getBoundingClientRect();return a.bottom<=r.bottom+1&&a.right<=r.right+1})),'clipped controls');
  }
  await page.screenshot({path:'release-master-previews/'+viewport.width+'.png',fullPage:true});

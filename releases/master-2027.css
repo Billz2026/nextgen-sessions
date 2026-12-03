@@ -85,9 +85,9 @@ body.ngs-releases-page{margin:0;min-height:100dvh;display:flex;flex-direction:co
 
 /* Final artwork-first proportions and compact toolbar. */
 @media(min-width:1000px){
- .ngs-releases-page .archive-toolbar{grid-template-columns:minmax(0,1fr) max-content max-content max-content max-content;gap:7px}
+ .ngs-releases-page .archive-toolbar{grid-template-columns:minmax(0,1fr) max-content max-content max-content;gap:7px}
  .ngs-releases-page .archive-toolbar>.release-search{grid-column:auto;width:100%;min-width:0}
- .ngs-releases-page .archive-toolbar>#releaseCount{grid-column:auto;justify-self:end;padding:0 6px}
+ .ngs-releases-page .release-filters>#releaseCount{margin-left:auto;align-self:center;padding:0 6px}
  .ngs-releases-page .archive-select-label{white-space:nowrap}
  .ngs-releases-page .releases-hero>div{gap:12px}
  .ngs-releases-page .releases-hero h1{order:-1}
@@ -104,3 +104,6 @@ body.ngs-releases-page{margin:0;min-height:100dvh;display:flex;flex-direction:co
  .ngs-releases-page .archive-release-footer>span{grid-column:1;grid-row:3;align-self:end;font-size:10px}
  .ngs-releases-page .archive-release-watch{grid-column:2;grid-row:3;align-self:center}
 }
+
+.ngs-releases-page .release-filters{align-items:center}
+.ngs-releases-page .release-filters>#releaseCount{margin-left:auto;align-self:center;white-space:nowrap}

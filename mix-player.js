@@ -257,7 +257,7 @@
     youtubeLink.rel = "noopener";
     youtubeLink.textContent = "Open on YouTube";
 
-    toolbar.append(copy, youtubeLink);
+    const share=document.createElement("button");share.type="button";share.className="mix-share";share.textContent="Share";share.onclick=async()=>{const url=new URL(location.pathname,location.origin);if(state.kind==="video")url.searchParams.set("mix",state.id);try{if(navigator.share)await navigator.share({title:state.title,url:url.href});else{await navigator.clipboard.writeText(url.href);share.textContent="Copied";}}catch(e){if(e.name!=="AbortError")share.textContent="Share unavailable";}};toolbar.append(copy,youtubeLink,share);
     player.before(shell);
     shell.append(toolbar, player);
 
@@ -319,7 +319,8 @@
     });
 
     syncToolbar("Ready to play");
-
+    const playLink=hero?.querySelector('a[href="#listen"]');
+    if(playLink){playLink.textContent="▶ Play collection";playLink.addEventListener("click",event=>{event.preventDefault();loadCurrent();});}
     async function hydrateCollection() {
       const source = String(experience?.dataset.source || "").trim();
       const sourceType = String(experience?.dataset.sourceType || "").trim();
@@ -456,7 +457,7 @@
       }
       function fit(){
         const old=size;
-        const fitted=matchMedia("(min-width:680px) and (min-height:480px)").matches;
+        const fitted=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
         const height=views[0].panel.clientHeight;
         if(fitted&&height>0)size=Math.max(1,Math.floor((height-38)/76));else if(!fitted)size=5;
         if(old!==size)index=Math.floor(index*old/size);

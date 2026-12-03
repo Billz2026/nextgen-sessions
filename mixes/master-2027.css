@@ -1,0 +1,30 @@
+
+/* Mixes master 2027 */
+body.ngs-mixes-directory{--gold:#e5c478;--gold2:#f0d69a;background:radial-gradient(ellipse at 5% 10%,#59442542,transparent 45%),#090909;color:#f5f0e7;min-height:100dvh;display:flex;flex-direction:column}
+.ngs-mixes-directory .header-inner,.ngs-mixes-directory .footer-inner{width:calc(100% - 40px);max-width:1920px;margin:auto}
+body.ngs-mixes-directory main#main-content{width:calc(100% - 40px);max-width:1920px;margin:auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+.ngs-mixes-directory .mixes-hero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0;padding:0}
+.ngs-mixes-directory .mixes-hero h1{font-size:clamp(25px,2.4vw,36px);line-height:1.1;letter-spacing:-.04em;margin:0;text-transform:none}
+.ngs-mixes-directory .mixes-hero .eyebrow{font-size:11px;color:#e5c478;margin:0}
+.ngs-mixes-directory .hero-copy{font-size:13px;color:#c9bda9;margin:0}
+.ngs-mixes-directory .mix-category{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ngs-mixes-directory .mix-category-heading{margin:0;display:flex;align-items:center;gap:8px}
+.ngs-mixes-directory .mix-category-heading h2{font-size:18px;line-height:1.15;margin:0;text-transform:none;letter-spacing:-.02em}
+.ngs-mixes-directory .mix-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;min-height:0}
+.ngs-mixes-directory .mix-card{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid #aa8b514f;border-radius:11px;background:linear-gradient(145deg,#211c16,#141414 65%);text-decoration:none;color:#f5f0e7;box-shadow:none}
+.ngs-mixes-directory .mix-card:hover,.ngs-mixes-directory .mix-card:focus-visible{border-color:#e5c478;transform:none}
+.ngs-mixes-directory .mix-card-media{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#100e0c}
+.ngs-mixes-directory .mix-card-media::before{content:"";position:absolute;inset:-12px;background:var(--mix-cover,none) center/cover no-repeat;filter:blur(16px) brightness(.42);z-index:-1;pointer-events:none}
+.ngs-mixes-directory .mix-card-media img{display:block;width:100%;height:100%;object-fit:contain;position:relative;background:transparent}
+.ngs-mixes-directory .mix-card .mix-play{position:absolute;display:grid;place-items:center;right:9px;bottom:9px;left:auto;top:auto;transform:none;width:34px;height:34px;border-radius:50%;background:#e5c478;color:#17120b;opacity:1;border:0;z-index:2}
+.ngs-mixes-directory .mix-play::before{content:"›";font-size:27px;font-weight:700;line-height:1;border:0;margin:0}
+.ngs-mixes-directory .mix-card-copy{display:grid;gap:3px;padding:8px 10px;min-width:0;flex:1;align-content:start}
+.ngs-mixes-directory .mix-card-copy h3{margin:0;font-size:clamp(13px,1vw,17px);line-height:1.2;overflow-wrap:anywhere}
+.ngs-mixes-directory .mix-card-copy p{margin:0;font-size:11px;line-height:1.25;color:#c9bda9}
+.ngs-mixes-directory .mix-card-copy .tag{font-size:10px;font-weight:700;line-height:1.15;color:#e5c478;padding:0;background:none;border:0;letter-spacing:0;text-transform:none}
+.ngs-mixes-directory .mix-open-label{font-size:11px;font-weight:750;color:#e5c478;align-self:end}
+.ngs-mixes-directory .site-footer{margin:0;min-height:0;padding:3px 0}.ngs-mixes-directory .footer-inner{min-height:0;height:auto;padding:4px 0;gap:5px;font-size:11px;line-height:1.3;flex-wrap:wrap}
+.ngs-mixes-directory > [data-ngs-conversion]{display:none!important}
+@media(min-width:1000px) and (min-height:650px){body.ngs-mixes-directory{height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}body.ngs-mixes-directory main#main-content{height:100%;min-height:0;display:grid;grid-template-rows:auto repeat(2,minmax(0,1fr));align-content:stretch}.ngs-mixes-directory .mix-grid{flex:1;grid-auto-rows:minmax(0,1fr)}.ngs-mixes-directory .mix-card-media{flex:1 1 0;min-height:40px;aspect-ratio:auto}.ngs-mixes-directory .mix-card-copy{flex:0 0 auto;min-height:76px}.ngs-mixes-directory .mix-card-copy p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}}
+@media(max-width:999px){.ngs-mixes-directory .mix-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){body.ngs-mixes-directory main#main-content,.ngs-mixes-directory .header-inner,.ngs-mixes-directory .footer-inner{width:calc(100% - 24px)}.ngs-mixes-directory .mix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ngs-mixes-directory .mix-card-copy{padding:7px}.ngs-mixes-directory .mix-card-copy h3{font-size:13px}}

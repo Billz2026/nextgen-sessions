@@ -155,3 +155,230 @@ body.ngs-artist-dashboard #artist-discography .discography-card-actions :is(a,bu
 }
 
 @media(max-width:380px){body.ngs-artist-dashboard #artist-discography .discography-grid:not(.is-compact){grid-template-columns:minmax(0,1fr)}}
+
+/* Shared premium roster standard derived from approved Reeko V7. */
+/* Reeko pilot: scoped, preserves the existing desktop dashboard and player. */
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]){--artist-premium-gold:#e5c478;--artist-premium-edge:#9e825b55;gap:12px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{position:relative;background:radial-gradient(ellipse at 10% 12%,#57442b60,transparent 58%),linear-gradient(125deg,#201b15,#10100f 70%);border-color:var(--artist-premium-edge);padding:16px;gap:18px;border-radius:16px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-image-shell{border:1px solid #d5b67b38;border-radius:12px;background:#0d0d0c}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-title{font-size:clamp(2rem,4.2vw,4.1rem);letter-spacing:-.055em;font-weight:850;line-height:1.04;color:#f7f2e9}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-headline{font-size:clamp(.85rem,1.15vw,1.08rem);line-height:1.5;color:#e0d9ce;max-width:48ch}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-location{color:#c5b79e}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-genre{background:#d6b57415;border-color:#d6b57455;color:var(--artist-premium-gold)}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-back{font-size:12px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .button{font-size:12px;min-height:40px;border-radius:9px;padding:8px 12px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-tabs{gap:8px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-tabs button{font-size:13px;min-height:42px;padding:8px 17px;border-radius:9px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>section[data-dashboard-panel]{border-radius:16px;border-color:var(--artist-premium-edge);background:#121211;padding:12px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-card{border-radius:16px;border-color:var(--artist-premium-edge)}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-copy{padding:10px 12px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-grid:not(.is-compact){gap:10px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card{border-radius:10px;border-color:var(--artist-premium-edge);background:#191816}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body h3{font-size:clamp(13px,1.15vw,17px);line-height:1.2}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions :is(a,button){font-size:11px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-bio p{font-size:15px;line-height:1.7;color:#e2ddd3}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(button,a):focus-visible{outline:2px solid var(--artist-premium-gold);outline-offset:3px}
+@media(min-width:680px) and (max-width:999px){body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{padding:10px;gap:10px}body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-title{font-size:clamp(1.6rem,3.8vw,2.4rem)}}
+@media(max-width:679px){body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{min-height:200px;padding:12px;gap:12px}body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-title{font-size:clamp(1.9rem,8vw,3rem)}body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-tabs button{flex:1 1 auto;padding:8px 10px;min-height:44px}body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .button{min-height:44px}body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>section[data-dashboard-panel]{padding:10px}}
+@media(max-width:380px){body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{grid-template-columns:minmax(0,1fr);gap:10px}body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-image-shell{grid-column:1;grid-row:1;height:auto;aspect-ratio:4/3}body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero>div:first-child{grid-column:1;grid-row:2}}
+
+/* Composition v2: allocate space to artwork and controls, not empty card area.
+   Keep the real 16:9 YouTube artwork intact; never stretch or crop the video. */
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body{padding:7px 9px;min-width:0}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body .discography-genre{display:none}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body h3{margin:0 0 4px;line-height:1.2}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body p{font-size:11px;line-height:1.2}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions{margin-top:7px;padding-top:0;border-top:0;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions button{background:#e5c478;color:#14110b;border-color:#e5c478}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions a{background:#20201e;color:#eee9de}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions :is(a,button){padding:6px 5px;line-height:1.2;white-space:normal;min-width:0}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card{transform:none}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-pagination{flex:none;margin-top:8px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-image-shell::after{background:linear-gradient(180deg,transparent 72%,#0004)}
+@media(min-width:1000px) and (min-height:650px){
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]){grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:minmax(205px,.85fr) auto minmax(0,1.15fr);gap:8px;max-width:1600px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{grid-template-columns:minmax(0,36%) minmax(0,1fr);padding:10px 14px;gap:18px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-image-shell{height:100%;width:100%;max-width:260px;justify-self:center;min-height:0}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-image{object-fit:cover;object-position:50% 28%}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-title{font-size:clamp(2rem,4vw,4rem);margin:2px 0 5px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .eyebrow{margin:0 0 4px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-headline{max-width:48ch;font-size:clamp(.85rem,1.12vw,1.05rem);line-height:1.35}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-hero .button-row{margin-top:8px!important}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-tabs button{min-height:36px;padding:6px 15px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-copy{padding:6px 10px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-frame{width:min(100%,calc((100cqh - 54px)*16/9))}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography:not(.dashboard-panel-inactive){padding:9px 10px;overflow:auto;display:flex;flex-direction:column}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .profile-section-heading{flex:none;margin-bottom:8px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-grid:not(.is-compact){flex:1 1 0;min-height:0;grid-template-columns:repeat(var(--dashboard-columns,5),minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:stretch;gap:10px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card{height:100%;min-height:0}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-art{flex:1 1 0;aspect-ratio:auto;height:auto;min-height:64px;container-type:normal}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-art img{object-fit:contain;inset:0;width:100%;height:100%;transform:none}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions :is(a,button){min-height:32px}
+}
+/* Narrow or very short viewports scroll naturally instead of clipping.
+   The standard 100% desktop view remains a single screen. */
+@media(max-width:999px), (max-height:649px){
+  body.ngs-artist-dashboard:has(#artistProfile[data-artist]:not([data-artist="reeko"])){height:auto;min-height:100dvh;display:flex;flex-direction:column}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]){height:auto;min-height:0;grid-template-rows:auto auto auto auto;align-content:start}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{overflow:visible}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-card{container-type:normal}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-frame{height:auto;aspect-ratio:16/9;flex:none;width:100%;container-type:normal}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-frame iframe{inset:0;transform:none;width:100%;height:100%;aspect-ratio:16/9}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-grid{flex:none;align-items:start}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-art{flex:none;aspect-ratio:16/9;height:auto;container-type:normal}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-art img{inset:0;transform:none;width:100%;height:100%;object-fit:contain}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions :is(a,button){min-height:44px}
+}
+@media(min-width:680px) and (max-width:999px){
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]){grid-template-rows:auto auto auto}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-image-shell{min-height:180px}
+}
+@media(max-width:679px){
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-image-shell{min-height:160px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-image{object-fit:contain;object-position:center}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions{grid-template-columns:1fr}
+}
+
+/* V3 — compact hero with a height budget shared with the catalogue.
+   The production visual-system stylesheet is injected later, so keep these
+   selectors artist-scoped and explicitly reset inherited text margins. */
+@media(min-width:1000px) and (min-height:650px){
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]){grid-template-columns:minmax(0,min(34%,calc((100dvh - 410px)*1.78))) minmax(0,1fr);grid-template-rows:minmax(232px,1fr) auto minmax(0,1fr)}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{grid-template-columns:minmax(0,min(32%,220px)) minmax(0,1fr);padding:10px 16px;gap:20px;align-items:center;overflow:visible}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero>div:first-child{min-height:0;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-image-shell{align-self:stretch;height:auto;max-height:100%;min-height:0}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero :is(.profile-back,.eyebrow,.profile-genre,.profile-title,.profile-headline,.profile-location){margin:0;line-height:1.2}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-back{font-size:10px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .eyebrow{display:none}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-title{font-size:clamp(2rem,3.2vw,3.5rem);line-height:1.04}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-headline{max-width:62ch;font-size:clamp(.85rem,1vw,1.05rem);line-height:1.35}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-location{font-size:12px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero :is(.button-row,.discography-actions){margin:4px 0 0!important;gap:6px;flex-wrap:wrap}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .button{min-height:34px;padding:6px 10px;font-size:11px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-frame{width:100%;flex:1 1 0;min-height:0}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-copy{padding:5px 9px;gap:2px 6px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-copy h3{font-size:clamp(1rem,1.5vw,1.35rem)}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-copy [data-featured-link]{font-size:10px;min-height:32px;padding:5px 8px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .profile-section-heading{margin-bottom:5px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .profile-section-heading .eyebrow{display:none}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body{padding:5px 8px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body h3{font-size:clamp(12px,1.05vw,16px);margin-bottom:2px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions{margin-top:5px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-pagination{margin-top:5px}
+}
+@media(min-width:1000px) and (min-height:650px) and (max-height:800px){
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]){grid-template-rows:minmax(215px,1fr) auto minmax(0,1fr)}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-title{font-size:clamp(1.9rem,3vw,3rem)}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{padding-block:8px;gap:14px}
+}
+
+/* V4 — final visual polish. Keep all media uncropped and controls intact. */
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{
+  background:radial-gradient(ellipse at 93% 48%,#59442538,transparent 58%),radial-gradient(ellipse at 10% 12%,#57442b60,transparent 58%),linear-gradient(125deg,#201b15,#10100f 70%);
+}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-play-mark{display:none}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-art{
+  background:radial-gradient(ellipse at center,#383021 0%,#1d1914 55%,#111110 100%);
+}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-art img{background:transparent}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-art.is-quick-play:focus-visible{outline-offset:-3px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-frame{background:linear-gradient(90deg,#151311,#080808 24%,#080808 76%,#151311)}
+@media(min-width:1000px) and (min-height:650px){
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]){grid-template-columns:minmax(0,min(34%,calc((100dvh - 410px)*1.78))) minmax(0,1fr);gap:6px;padding-block:6px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-copy{padding:5px 8px;gap:1px 5px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #featured-release .profile-video-copy [data-featured-link]{font-size:10px;padding-inline:6px;max-width:100%;margin:0}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-tabs button{min-height:34px;padding-block:5px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography:not(.dashboard-panel-inactive){padding:7px 10px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .profile-section-heading{margin-bottom:4px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-body{padding:5px 8px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) #artist-discography .discography-card-actions{margin-top:4px}
+  body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .artist-dashboard-pagination{margin-top:4px}
+}
+
+/* V6: compact secondary panels. Keep approved hero and release grid unchanged. */
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>section[data-dashboard-panel]:not([data-dashboard-panel="releases"]){scrollbar-color:#77613d #151515;scrollbar-width:thin}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-card,.latest-release-card,.profile-bio,.profile-related,.profile-cta){border-radius:10px;box-shadow:none}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-copy,.latest-release-copy) h3{font-size:clamp(20px,2vw,30px);line-height:1.12;letter-spacing:-.025em;text-transform:none;margin:4px 0 6px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-copy,.latest-release-copy)>p{font-size:13px;line-height:1.35;margin:0 0 6px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-cover,.latest-release-art) img{object-fit:contain;background:#10100f}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-cover,.latest-release-art)::after{background:none}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-badge{left:8px;bottom:8px;padding:4px 7px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-bio p{font-size:13px;line-height:1.45;margin:0 0 8px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-bio p:last-child{margin-bottom:0}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-related h3{font-size:16px;margin:0 0 8px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .related-list{gap:5px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .related-card{padding:7px 10px;min-height:34px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .related-card strong{font-size:13px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-cta{padding:12px 16px;gap:12px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-cta h2{font-size:clamp(20px,2vw,30px);line-height:1.1;margin:4px 0;text-transform:none}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-cta p{font-size:13px;line-height:1.35;margin:0}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-ngs-conversion]{margin:8px 0 0;padding:0;width:100%;max-width:none}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .ngs-conversion-shell{padding:10px 14px;gap:8px;border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .ngs-conversion-title{font-size:20px;line-height:1.15;margin:3px 0}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .ngs-conversion-copy{font-size:12px;line-height:1.3;margin:0}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .ngs-conversion-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .ngs-conversion-actions a{padding:6px 9px;min-height:36px;border-radius:7px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .ngs-conversion-proof{grid-column:1/-1;margin:0;font-size:10px}
+@media(min-width:1000px) and (min-height:650px){
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>section[data-dashboard-panel]:not([data-dashboard-panel="releases"]){padding:8px 10px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>section[data-dashboard-panel]:not([data-dashboard-panel="releases"])>.profile-section-heading .eyebrow{display:none}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-heading,.profile-section-heading-split){margin-bottom:6px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-grid{gap:8px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-card{grid-template-columns:minmax(150px,21%) minmax(0,1fr)}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-cover{min-height:0;align-self:stretch}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-copy{padding:8px 12px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-content:center;gap:4px 14px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-copy>:not(.album-track-list){grid-column:1;margin:0}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-meta{font-size:10px;gap:5px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-copy .album-full-actions{margin-top:5px;gap:5px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-track-list{grid-column:2;grid-row:1/span 5;align-self:center;gap:0;margin:0}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-track{padding:3px 0;gap:6px;min-height:28px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-track strong{font-size:11px;text-transform:none}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-track span{font-size:10px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-track-actions{gap:4px;flex-wrap:nowrap}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-track-actions :is(a,button){padding:4px 7px;font-size:10px;white-space:nowrap}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .latest-release-card{grid-template-columns:minmax(0,30%) minmax(0,1fr);min-height:0}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .latest-release-art{min-height:0;aspect-ratio:16/9;max-height:180px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .latest-release-copy{padding:10px 18px;gap:3px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .latest-release-copy .discography-actions{margin:6px 0 0;gap:6px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .latest-release-art .discography-play-mark{display:none}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .profile-bio-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:10px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.profile-bio,.profile-related){padding:10px 12px}
+}
+@media(max-width:999px){
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-cover,.latest-release-art){min-height:0;aspect-ratio:16/9}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) :is(.album-copy,.latest-release-copy){padding:14px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .ngs-conversion-shell{grid-template-columns:1fr}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-track-actions :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* V7: compact discovery and social hub; scoped exclusively to the More panel. */
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .profile-cta .eyebrow{margin:0 0 3px;font-size:10px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-head .eyebrow{margin:0 0 4px;font-size:10px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-title{text-transform:none;letter-spacing:-.02em}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-actions{margin:0;align-items:stretch}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-action{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;gap:2px 6px;min-height:44px;padding:6px 10px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-platform{grid-column:1;font-size:10px;letter-spacing:.07em}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-action strong{grid-column:1;font-size:13px;line-height:1.15;text-transform:none;margin:0}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-arrow{grid-column:2;grid-row:1/3;align-self:center;font-size:15px}
+body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-shell::after{font-size:clamp(5rem,10vw,9rem);top:0}
+@media(min-width:1000px) and (min-height:650px){
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>section[data-dashboard-panel="more"]:not(.dashboard-panel-inactive){display:grid;grid-template-rows:auto auto;align-content:center;gap:8px;padding:8px 10px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .profile-cta{padding:9px 14px;min-height:0}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .profile-cta h2{font-size:clamp(20px,1.8vw,27px);margin:2px 0 4px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] [data-ngs-conversion]{margin:0}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-shell{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:9px 14px;gap:6px 16px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-proof{font-size:10px;gap:4px 12px}
+}
+@media(max-width:560px){
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) [data-dashboard-panel="more"] .ngs-conversion-actions{grid-template-columns:1fr}
+}
+
+/* Roster safeguards: preserve individual inline portrait positioning and allow
+   genuinely long content to scroll rather than disappear. */
+@media(min-width:1000px) and (min-height:650px){
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero{overflow:auto;scrollbar-color:#77613d #151515}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"])>.profile-hero .profile-title{font-size:clamp(1.65rem,2.9vw,3.3rem);overflow-wrap:anywhere}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-card{min-height:155px}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .album-copy:not(:has(.album-track-list)){display:flex;justify-content:center}
+ body.ngs-artist-dashboard #artistProfile[data-artist]:not([data-artist="reeko"]) .discography-card-body h3{overflow-wrap:anywhere}
+}

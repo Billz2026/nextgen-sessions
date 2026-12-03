@@ -39,6 +39,60 @@ async function capture(page, viewport, name) {
 }
 
 try {
+  // Capture and validate every Reeko viewport before unrelated site checks.
+  for (const viewport of pages) {
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
+    // Reeko premium pilot: validate the actual artist dashboard, not only the generic shell.
+    await page.goto(site + "/artists/reeko/", { waitUntil: "domcontentloaded" });
+    await page.locator("body.ngs-artist-dashboard").waitFor();
+    await page.locator('#artistProfile [data-play-release="iSebMrECDXs"]').first().waitFor({state:"attached"});
+    const reekoRoot=page.locator('#artistProfile[data-artist="reeko"]');
+    assert.equal(await reekoRoot.locator("h1").textContent(),"Reeko");
+    assert.ok(await reekoRoot.locator(".profile-genre").textContent().then(t=>t.includes("Jamaican Dancehall")));
+    assert.ok(await reekoRoot.locator(".profile-image").evaluate(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}}),"Reeko portrait must load");
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": Reeko horizontal overflow");
+    const reekoTabs=reekoRoot.locator(".artist-dashboard-tabs");
+    await reekoTabs.getByRole("button",{name:"Releases",exact:true}).click();
+    assert.ok(await reekoRoot.locator("#artist-discography").isVisible());
+    const featuredCard=reekoRoot.locator("#artist-discography .discography-card:visible").first();
+    const cardArt=await featuredCard.locator(".discography-art").boundingBox();
+    assert.ok(cardArt&&cardArt.width>0&&cardArt.height>=40,viewport.label+": Reeko release artwork");
+    if(viewport.width>=1000&&viewport.height>=650){
+      const layout=await reekoRoot.locator("#artist-discography").evaluate(panel=>{
+        const bounds=panel.getBoundingClientRect();
+        const cards=[...panel.querySelectorAll(".discography-card:not(.dashboard-release-offpage)")];
+        return {pageHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight,
+          panelBottom:bounds.bottom, cards:cards.map(card=>{
+            const c=card.getBoundingClientRect(), art=card.querySelector(".discography-art").getBoundingClientRect();
+            const buttons=[...card.querySelectorAll(".discography-card-actions button,.discography-card-actions a")].map(b=>b.getBoundingClientRect().bottom);
+            return {bottom:c.bottom,artHeight:art.height,actionsBottom:Math.max(...buttons)};
+          })};
+      });
+      assert.ok(layout.pageHeight<=layout.viewportHeight+2,viewport.label+": Reeko desktop must fit");
+      assert.ok(layout.cards.length>0&&layout.cards.every(c=>c.artHeight>=64&&c.actionsBottom<=c.bottom+1&&c.bottom<=layout.panelBottom+1),viewport.label+": no clipped artwork or actions "+JSON.stringify(layout));
+    }
+    await capture(page,viewport,"reeko");
+    await reekoTabs.getByRole("button",{name:"Latest",exact:true}).click();
+    const latestPlay=reekoRoot.locator(".latest-release-section [data-play-release]").first();
+    await latestPlay.waitFor();
+    const latestId=await latestPlay.getAttribute("data-play-release");
+    assert.ok(latestId,"Latest release must have a verified video identifier");
+    await latestPlay.click();
+    await page.waitForFunction(id=>document.querySelector("#featured-release iframe")?.src.includes("/embed/"+id),latestId);
+    await page.locator(".profile-now-playing [data-stop-player]").click();
+    await reekoTabs.getByRole("button",{name:"Albums",exact:true}).click();
+    assert.ok(await reekoRoot.locator("#artist-albums").isVisible());
+    const fullAlbum=reekoRoot.locator('[data-play-album="VwLzUxVabSQ"]');
+    await fullAlbum.waitFor();
+    await fullAlbum.click();
+    await page.waitForFunction(()=>document.querySelector("#featured-release iframe")?.src.includes("/embed/VwLzUxVabSQ"));
+    await page.locator(".profile-now-playing [data-stop-player]").click();
+    await reekoTabs.getByRole("button",{name:"About artist",exact:true}).click();
+    assert.ok(await reekoRoot.locator(".profile-bio").isVisible());
+    assert.match(await reekoRoot.locator(".profile-bio").textContent(),/Ride Wid Mi/);
+    console.log("PASS: "+viewport.label+" Reeko premium profile, tabs, portrait, latest release and album player routing");
+    await page.close();
+  }
   for (const viewport of pages) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
     await page.goto(site + "/artists/dean-lawson/", { waitUntil: "domcontentloaded", timeout: 30000 });

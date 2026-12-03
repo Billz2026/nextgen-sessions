@@ -20,7 +20,7 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
     "youtubeUrl": "https://www.youtube.com/results?search_query=NextGen+Sessions+Jay+Starks",
     "related": [
       { "name": "Voss Carter", "genre": "West Coast Hip-Hop" },
-      { "name": "Alonzo Ray", "genre": "Hip-Hop / Soul" },
+      { "name": "Alonzo Ray", "genre": "West Coast Hip-Hop" },
       { "name": "Renz Cole", "genre": "UK Rap" }
     ]
   },
@@ -61,7 +61,7 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
     ],
     "youtubeUrl": "https://www.youtube.com/results?search_query=NextGen+Sessions+Deon+Creed",
     "related": [
-      { "name": "Alonzo Ray", "genre": "Hip-Hop / Soul" },
+      { "name": "Alonzo Ray", "genre": "West Coast Hip-Hop" },
       { "name": "Alia Bleu", "genre": "UK R&B" },
       { "name": "Voss Carter", "genre": "West Coast Hip-Hop" }
     ]
@@ -191,7 +191,7 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
     },
     "youtubeUrl": "https://www.youtube.com/results?search_query=NextGen+Sessions+Voss+Carter",
     "related": [
-      { "name": "Alonzo Ray", "genre": "Hip-Hop / Soul" },
+      { "name": "Alonzo Ray", "genre": "West Coast Hip-Hop" },
       { "name": "Jay Starks", "genre": "New York Hip-Hop" },
       { "name": "Karvell Reign", "genre": "West Coast Hip-Hop" }
     ]

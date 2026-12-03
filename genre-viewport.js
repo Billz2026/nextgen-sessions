@@ -33,11 +33,11 @@ function render(v){
 }
 function fit(v){
  if(!v.grid)return;
- const old=v.size,compact=matchMedia("(min-width:680px) and (min-height:480px)").matches;
- const columns=innerWidth>=1100?4:innerWidth>=680?2:2;
+ const old=v.size,compact=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
+ const columns=innerWidth>=1100?4:2;
  const heading=v.node.querySelector(".section-heading");
  const height=v.panel.clientHeight-(heading?.offsetHeight||0)-58;
- if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor(height/94));
+ if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor(height/120));
  else if(!compact)v.size=6;
  v.grid.style.setProperty("--genre-columns",String(columns));
  if(old!==v.size)v.page=Math.floor(v.page*old/v.size);render(v);
@@ -68,6 +68,7 @@ if(quick){
 }
 const back=root.querySelector(".genre-back");if(back)hero.querySelector(".genre-hub-copy")?.prepend(back);
 root.append(nav,workspace);
+const art=document.createElement("script");art.src="/genre-master-art.js?v=1";document.head.append(art);
 root.dataset.viewportReady="true";document.body.classList.add("ngs-genre-viewport");
 activate(views[0]);
 function reveal(){const target=document.getElementById(location.hash.slice(1));const view=views.find(v=>target&&v.node.contains(target));if(view)activate(view);}

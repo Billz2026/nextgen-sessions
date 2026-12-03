@@ -322,6 +322,7 @@ function renderHub(slug, lane, releases, artists, images) {
   const pagePath = path.join(root, "genres", slug, "index.html");
   if (!fs.existsSync(pagePath)) throw new Error(`Missing genre hub page: ${slug}`);
   let html = fs.readFileSync(pagePath, "utf8");
+  html=html.replace(/\/genre-viewport\.css\?v=[^"\s]+/g,"/genre-viewport.css?v=2027-master1").replace(/\/genre-viewport\.js\?v=[^"\s]+/g,"/genre-viewport.js?v=2027-master1");
   const laneItems = laneReleases(releases, lane);
   const lanePeople = laneArtists(artists, lane);
   if (!laneItems.length) throw new Error(`Genre hub ${slug} has no releases`);

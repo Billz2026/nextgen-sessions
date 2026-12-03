@@ -79,3 +79,36 @@ body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] .profile-image-she
   body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .profile-image{object-fit:contain;object-position:center!important}
   body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #artist-discography .discography-card-actions{grid-template-columns:1fr}
 }
+
+/* V3 — compact hero with a height budget shared with the catalogue.
+   The production visual-system stylesheet is injected later, so keep these
+   selectors artist-scoped and explicitly reset inherited text margins. */
+@media(min-width:1000px) and (min-height:650px){
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]{grid-template-columns:minmax(0,min(34%,calc((100dvh - 410px)*1.78))) minmax(0,1fr);grid-template-rows:minmax(232px,1fr) auto minmax(0,1fr)}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero{grid-template-columns:minmax(0,min(32%,220px)) minmax(0,1fr);padding:10px 16px;gap:20px;align-items:center;overflow:visible}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero>div:first-child{min-height:0;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .profile-image-shell{align-self:stretch;height:auto;max-height:100%;min-height:0}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero :is(.profile-back,.eyebrow,.profile-genre,.profile-title,.profile-headline,.profile-location){margin:0;line-height:1.2}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .profile-back{font-size:10px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .eyebrow{display:none}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .profile-title{font-size:clamp(2rem,3.2vw,3.5rem);line-height:1.04}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .profile-headline{max-width:62ch;font-size:clamp(.85rem,1vw,1.05rem);line-height:1.35}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .profile-location{font-size:12px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero :is(.button-row,.discography-actions){margin:4px 0 0!important;gap:6px;flex-wrap:wrap}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .button{min-height:34px;padding:6px 10px;font-size:11px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #featured-release .profile-video-frame{width:100%;flex:1 1 0;min-height:0}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #featured-release .profile-video-copy{padding:5px 9px;gap:2px 6px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #featured-release .profile-video-copy h3{font-size:clamp(1rem,1.5vw,1.35rem)}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #featured-release .profile-video-copy [data-featured-link]{font-size:10px;min-height:32px;padding:5px 8px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #artist-discography .profile-section-heading{margin-bottom:5px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #artist-discography .profile-section-heading .eyebrow{display:none}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #artist-discography .discography-card-body{padding:5px 8px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #artist-discography .discography-card-body h3{font-size:clamp(12px,1.05vw,16px);margin-bottom:2px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] #artist-discography .discography-card-actions{margin-top:5px}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"] .artist-dashboard-pagination{margin-top:5px}
+}
+@media(min-width:1000px) and (min-height:650px) and (max-height:800px){
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]{grid-template-rows:minmax(215px,1fr) auto minmax(0,1fr)}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero .profile-title{font-size:clamp(1.9rem,3vw,3rem)}
+  body.ngs-artist-dashboard #artistProfile[data-artist="reeko"]>.profile-hero{padding-block:8px;gap:14px}
+}

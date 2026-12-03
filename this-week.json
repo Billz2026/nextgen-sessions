@@ -1,11 +1,27 @@
 {
-  "generatedAt": "2026-11-30T18:57:37.532Z",
+  "generatedAt": "2026-12-03T11:58:10.369Z",
   "timezone": "Europe/London",
   "weekStart": "2026-11-30",
   "weekEnd": "2026-12-06",
   "weekLabel": "30 November–6 December 2026",
   "mode": "week",
   "items": [
+    {
+      "artist": "Keisha",
+      "artistSlug": "keisha",
+      "title": "Mi Nuh Follow Yuh",
+      "genre": "Dancehall",
+      "artistUrl": "/artists/keisha/",
+      "releaseUrl": "/releases/keisha-mi-nuh-follow-yuh/",
+      "dateLocal": "2026-12-02",
+      "dateLabel": "WED 2 DEC",
+      "longDate": "Wednesday, 2 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-02T18:00:00.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=uDd_FzcRAzI&size=card",
+      "source": "catalogue"
+    },
     {
       "artist": "Reeko",
       "artistSlug": "reeko",

@@ -46,10 +46,18 @@ async function mount(){
    const old=pageSize;
    const compact=matchMedia("(min-width:680px) and (min-height:480px)").matches;
    if(compact){
-     // Reserve heading, column labels, pagination and list padding.
-     const available=list.clientHeight-list.querySelector("h2").offsetHeight-header.offsetHeight-64;
-     const rowHeight=buttons.length?Math.max(34,...buttons.map(row=>row.offsetHeight)):34;
-     pageSize=Math.max(1,Math.floor(available/rowHeight));
+     // Measure the actual row and available track area; retain pagination for long albums.
+     const listStyle=getComputedStyle(list);
+     const padding=parseFloat(listStyle.paddingTop)+parseFloat(listStyle.paddingBottom);
+     const gap=parseFloat(listStyle.rowGap)||0;
+     const heading=list.querySelector("h2");
+     const headingStyle=getComputedStyle(heading);
+     const headingHeight=heading.offsetHeight+(parseFloat(headingStyle.marginTop)||0)+(parseFloat(headingStyle.marginBottom)||0);
+     const rowHeight=buttons.length?Math.max(parseFloat(getComputedStyle(buttons[0]).minHeight)||30,...buttons.map(row=>row.offsetHeight)):30;
+     const available=list.clientHeight-padding-headingHeight-header.offsetHeight-gap*3;
+     const allFit=buttons.length*rowHeight<=available+1;
+     const pagerHeight=34;
+     pageSize=Math.max(1,Math.min(10,Math.floor((available-(allFit&&buttons.length<=10?0:pagerHeight))/rowHeight)));
    }else pageSize=6;
    if(old!==pageSize)page=Math.floor(page*old/pageSize);
    renderPage();

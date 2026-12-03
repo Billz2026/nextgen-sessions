@@ -111,3 +111,13 @@ body.ngs-mix-dashboard-ready .mix-detail-page>.mix-detail-hero .mix-detail-copy 
 @media(min-width:1000px) and (min-height:650px){body.ngs-mix-detail.ngs-mix-dashboard-ready{height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}body.ngs-mix-dashboard-ready .mix-detail-page{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}body.ngs-mix-dashboard-ready .mix-player-section{display:flex;flex-direction:column;min-height:0}body.ngs-mix-dashboard-ready .mix-player-experience{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}body.ngs-mix-dashboard-ready .mix-player-shell{container-type:size;justify-content:center}body.ngs-mix-dashboard-ready .mix-player-shell .mix-player-frame{width:min(100%,calc(max(1px,100cqh - 85px)*16/9));margin:auto}}
 @media(max-width:999px){body.ngs-mix-dashboard-ready .mix-player-experience{grid-template-columns:1fr}.ngs-mix-dashboard-ready .mix-dashboard-panel{overflow:visible}.ngs-mix-dashboard-ready .mix-selector .mix-option-grid{flex:auto}}
 @media(max-width:640px){body.ngs-mix-detail .mix-detail-page,.ngs-mix-detail .header-inner,.ngs-mix-detail .footer-inner{width:calc(100% - 24px)}body.ngs-mix-dashboard-ready .mix-detail-page>.mix-detail-hero{align-items:flex-start}.ngs-mix-dashboard-ready .mix-detail-art{width:88px}.ngs-mix-dashboard-ready .mix-description{font-size:11px}.ngs-mix-dashboard-ready .mix-detail-copy .button,.ngs-mix-dashboard-ready .mix-dashboard-tabs button{min-height:40px}}
+
+/* Keep both workspace columns on the same row; moved related panels remain visible. */
+@media(min-width:1000px) and (min-height:650px){
+body.ngs-mix-dashboard-ready .mix-detail-page>.mix-detail-hero{grid-row:1}
+body.ngs-mix-dashboard-ready .mix-detail-page>.mix-player-section{grid-row:2}
+body.ngs-mix-dashboard-ready .mix-player-experience>.mix-player-shell{grid-row:1;grid-column:1}
+body.ngs-mix-dashboard-ready .mix-player-experience>.mix-selector{grid-row:1;grid-column:2;height:100%;max-height:none;overflow:hidden}
+body.ngs-mix-dashboard-ready .mix-dashboard-panel:not([hidden]){display:flex;flex:1 1 0;min-height:1px}
+body.ngs-mix-dashboard-ready .mix-player-experience{grid-auto-rows:minmax(0,1fr)}
+}

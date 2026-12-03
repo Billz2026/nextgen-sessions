@@ -174,7 +174,7 @@
     let experience = player.closest(
       "[data-mix-collection], .mix-player-experience",
     );
-    if (!experience) {
+    if (!experience || !experience.querySelector("[data-mix-options]")) {
       experience = document.createElement("div");
       experience.className = "mix-player-experience";
       experience.dataset.mixCollection = "";
@@ -215,8 +215,8 @@
         ),
       );
       selector.append(heading, grid);
-      player.before(experience);
-      experience.append(player, selector);
+      const existing = player.closest(".mix-player-experience");
+      if(existing){existing.before(experience);experience.append(player,selector);existing.remove();}else{player.before(experience);experience.append(player,selector);}
     }
 
     const selector=experience.querySelector(".mix-selector");
@@ -468,7 +468,7 @@
       new MutationObserver(()=>{const rows=Array.from(optionsRoot.querySelectorAll("[data-mix-option]"));const active=rows.findIndex(row=>row.classList.contains("is-active"));if(active>=0)index=Math.floor(active/size);fit();}).observe(optionsRoot,{childList:true});
       if(typeof ResizeObserver==="function")new ResizeObserver(()=>fit()).observe(views[0].panel);
       window.addEventListener("resize",fit,{passive:true});
-      document.body.classList.add("ngs-mix-dashboard-ready");
+      document.body.classList.add("ngs-mix-detail","ngs-mix-dashboard-ready");
       fit();
     }
     hydrateCollection();

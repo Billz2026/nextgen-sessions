@@ -75,7 +75,7 @@
   const reset = document.getElementById("resetArchive");
   const more = document.getElementById("archiveMore");
   const progress = document.getElementById("archiveProgress");
-  const pageSize = () => { const w=innerWidth,h=innerHeight;const fitted=w>=680&&h>=480; const dock=document.body.classList.contains("ngs-player-open")&&w>=1200;const cols=fitted?(dock?4:w>=1400?6:w>=1000?5:3):2;document.getElementById("releaseArchiveGrid")?.style.setProperty("--catalogue-cols",cols);return cols*(fitted?(h>=700?2:1):2); };
+  const pageSize = () => { const w=innerWidth,h=innerHeight;const cols=w>=1400?6:w>=1000?5:w>=680?3:2;const rows=w>=1000&&h>=650?2:w>=1000?1:3;grid.style.setProperty("--catalogue-cols",cols);grid.style.setProperty("--catalogue-rows",rows);return cols*rows; };
   let page = 0;
   const prev = document.getElementById("prevReleases");
   let catalogue = [];
@@ -308,7 +308,7 @@
     const watch = document.createElement("a");
     watch.className = "archive-release-watch archive-release-detail-link";
     watch.href = releasePath(release);
-    watch.textContent = "View details";
+    watch.textContent = "View release →";
     footer.append(date, watch);
     body.append(genre, titleLink, artist, footer);
     card.append(body);
@@ -344,15 +344,16 @@
     const size=pageSize();
     page=Math.max(0,Math.min(page,Math.ceil(visible.length/size)-1));
     grid.replaceChildren(...visible.slice(page*size,(page+1)*size).map(createReleaseCard));
+    document.body.classList.add("ngs-release-ready");
     grid.classList.remove("is-loading");
     grid.setAttribute("aria-busy", "false");
     empty.hidden = visible.length !== 0;
-    if (count) count.textContent = "";
+    if (count) count.textContent = visible.length + (visible.length===1?" release":" releases");
     if (more) more.hidden = visible.length <= size;
     if (prev) prev.disabled = page === 0;
     const next = document.getElementById("loadMoreReleases");
     if (next) next.disabled = (page+1)*size >= visible.length;
-    if (progress) progress.textContent = "";
+    if (progress) progress.textContent = (page*size+1)+"–"+Math.min((page+1)*size,visible.length)+" of "+visible.length;
   }
 
   function resetFilters() {

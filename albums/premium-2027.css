@@ -40,3 +40,28 @@ body.ngs-albums-directory :is(.album-view-link,input,select,button):focus-visibl
  body.ngs-albums-directory .album-directory-tools select{flex:1}
  body.ngs-albums-directory .album-directory-tools input{flex-basis:100%}
 }
+
+/* V2 — artwork-first hierarchy. Preserve original cover geometry. */
+@media(min-width:1000px) and (min-height:650px){
+ html body.ngs-albums-directory .ngs-album-heading>div{grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:12px}
+ body.ngs-albums-directory .ngs-album-heading .eyebrow{grid-column:2;grid-row:1;align-self:center;margin:0}
+ body.ngs-albums-directory .ngs-album-heading h1{grid-column:1;grid-row:1;font-size:clamp(25px,2.1vw,33px)}
+ body.ngs-albums-directory .ngs-album-heading>div>p:last-child{grid-column:3;grid-row:1}
+ html body.ngs-albums-directory .album-directory-tools{padding:4px 7px;gap:6px;margin-bottom:5px}
+ body.ngs-albums-directory .album-directory-tools :is(input,select,button){min-height:30px;height:30px;padding-block:3px;font-size:12px}
+ html body.ngs-albums-directory .ngs-album-grid{gap:8px}
+ html body.ngs-albums-directory .ngs-album-copy{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:2px 6px;padding:5px 8px}
+ body.ngs-albums-directory .ngs-album-copy h3{grid-column:1/-1;grid-row:1;font-size:clamp(13px,1.05vw,16px);line-height:1.15}
+ body.ngs-albums-directory .ngs-album-copy p{grid-column:1;grid-row:2;font-size:12px;line-height:1.15}
+ body.ngs-albums-directory .ngs-album-copy .ngs-album-meta{grid-column:1;grid-row:3;font-size:10px;line-height:1.15}
+ body.ngs-albums-directory .album-view-link{grid-column:2;grid-row:2/4;align-self:center;max-width:116px;min-height:28px;padding:3px 6px;margin:0;font-size:10px;line-height:1.1}
+ body.ngs-albums-directory .ngs-album-play{width:32px;height:32px;right:7px;bottom:7px;border-color:#f0d69a;background:#e5c478}
+ body.ngs-albums-directory .ngs-album-play svg{width:16px;height:16px}
+ body.ngs-albums-directory .ngs-save-music{width:29px;height:29px;top:7px;right:7px;font-size:19px;background:#14110de8}
+}
+@media(min-width:1000px) and (max-width:1399px) and (min-height:650px){
+ body.ngs-albums-directory .album-view-link{max-width:92px}
+}
+body.ngs-albums-directory .ngs-album-art::before{filter:blur(20px) brightness(.46) saturate(.8)}
+body.ngs-albums-directory .ngs-album-art>a{display:flex;align-items:center;justify-content:center}
+body.ngs-albums-directory .ngs-album-art img{object-fit:contain;object-position:center}

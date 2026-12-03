@@ -65,3 +65,31 @@ body.ngs-albums-directory :is(.album-view-link,input,select,button):focus-visibl
 body.ngs-albums-directory .ngs-album-art::before{filter:blur(20px) brightness(.46) saturate(.8)}
 body.ngs-albums-directory .ngs-album-art>a{display:flex;align-items:center;justify-content:center}
 body.ngs-albums-directory .ngs-album-art img{object-fit:contain;object-position:center}
+
+/* V3 — restrained premium finishes; unchanged artwork height and grid capacity. */
+html body.ngs-albums-directory .ngs-album-card{border:1px solid #aa8b514f;border-radius:12px;background:linear-gradient(145deg,#242019,#151515 55%,#111110);box-shadow:inset 0 1px 0 #f1d59a0b,0 3px 10px #0003}
+body.ngs-albums-directory .ngs-album-card:focus-within{border-color:#e5c478}
+@media(hover:hover) and (pointer:fine){body.ngs-albums-directory .ngs-album-card:hover{border-color:#b99a69;box-shadow:0 4px 16px #0008,inset 0 0 0 1px #e5c47818}}
+body.ngs-albums-directory .ngs-album-art{background:radial-gradient(ellipse at center,#383021,#100f0e 85%)}
+body.ngs-albums-directory .ngs-album-art::before{filter:blur(24px) brightness(.42) saturate(.72);opacity:.85}
+body.ngs-albums-directory .ngs-album-art img{filter:none}
+html body.ngs-albums-directory .ngs-album-copy{background:linear-gradient(115deg,#231f19 0%,#171716 62%,#151514 100%);border-top:1px solid #d5b77a38}
+body.ngs-albums-directory .ngs-album-copy h3{font-weight:750;letter-spacing:-.02em;color:#f5f0e7}
+body.ngs-albums-directory .ngs-album-copy p:not(.ngs-album-meta){color:#e2c58d;font-weight:600}
+body.ngs-albums-directory .ngs-album-copy .ngs-album-meta{color:#bfb6a7;font-variant-numeric:tabular-nums}
+body.ngs-albums-directory .album-view-link{background:linear-gradient(155deg,#30271b,#201c17);border-color:#b99a6959;color:#eed5a3;font-weight:650;letter-spacing:.01em}
+body.ngs-albums-directory .album-view-link:hover{background:#e5c478;color:#17120c;border-color:#e5c478}
+body.ngs-albums-directory .ngs-album-play{background:linear-gradient(145deg,#f3dba7,#d1aa60);border:1px solid #f4dda9;box-shadow:0 3px 12px #0009,inset 0 1px 0 #fff5;color:#17120a}
+body.ngs-albums-directory .ngs-save-music{background:linear-gradient(145deg,#211b14ed,#0d0d0de8);border-color:#b99a69;color:#efd6a0;box-shadow:0 2px 8px #0007}
+body.ngs-albums-directory .ngs-save-music[aria-pressed=true]{background:#e5c478;color:#18120a}
+html body.ngs-albums-directory .album-directory-tools{background:linear-gradient(110deg,#211d16,#151515 70%);border-color:#aa8b514f;box-shadow:inset 0 1px 0 #fff05a08}
+body.ngs-albums-directory .ngs-album-heading h1{font-weight:800;letter-spacing:-.04em}
+body.ngs-albums-directory .ngs-album-heading>div>p:last-child{color:#c6bcaa}
+@media(min-width:1000px) and (min-height:650px){
+ html body.ngs-albums-directory .ngs-album-heading>div{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ body.ngs-albums-directory .ngs-album-heading>div>p:last-child{grid-column:2}
+ body.ngs-albums-directory .album-view-link{max-width:none;min-height:28px;padding-inline:8px;font-size:11px;white-space:nowrap}
+ body.ngs-albums-directory .ngs-album-play{width:32px;height:32px;right:9px;bottom:9px}
+ body.ngs-albums-directory .ngs-save-music{top:8px;right:9px}
+}
+@media(prefers-reduced-motion:reduce){body.ngs-albums-directory :is(.ngs-album-card,.ngs-album-play){transition:none}}

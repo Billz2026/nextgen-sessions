@@ -25,3 +25,12 @@ body.ngs-genres-directory .genre-hub-card p{margin:0;font-size:12px;line-height:
 @media(max-width:640px){body.ngs-genres-directory .genre-index-page,.ngs-genres-directory .header-inner,.ngs-genres-directory .footer-inner{width:calc(100% - 24px)}body.ngs-genres-directory .genre-hub-card-copy{padding:7px}.ngs-genres-directory .genre-hub-card p{font-size:11px}}
 
 @media(min-width:1000px) and (min-height:650px){html body.ngs-genres-directory .genre-index-page{box-sizing:border-box;overflow:auto;min-height:0}html body.ngs-genres-directory .genre-index-page>.section{min-height:0;overflow:hidden}html body.ngs-genres-directory .genre-hub-grid{height:100%;min-height:0}html body.ngs-genres-directory .genre-hub-card{min-height:0;height:100%;max-height:100%}html body.ngs-genres-directory .genre-hub-card-copy{min-height:0}}
+
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-genres-directory{display:flex!important;flex-direction:column;height:100dvh;min-height:0}
+html body.ngs-genres-directory>.site-header,html body.ngs-genres-directory>.site-footer{flex:none;position:relative}
+html body.ngs-genres-directory main#main-content{display:flex!important;flex-direction:column;flex:1 1 0;height:auto;min-height:0;overflow:auto}
+html body.ngs-genres-directory .genre-index-hero{flex:none}
+html body.ngs-genres-directory .genre-index-page>.section{flex:1 1 0;min-height:0;overflow:visible}
+html body.ngs-genres-directory .genre-hub-grid{flex:1 1 0;height:auto;min-height:0}
+}

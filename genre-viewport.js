@@ -18,7 +18,7 @@ function add(label,node,gridSelector,cardSelector){
  const pager=document.createElement("nav");pager.className="genre-viewport-pager";pager.setAttribute("aria-label",label+" pages");
  const prev=document.createElement("button"),next=document.createElement("button"),status=document.createElement("span");prev.type=next.type="button";prev.textContent="‹ Previous";next.textContent="Next ›";status.setAttribute("aria-live","polite");pager.append(prev,status,next);panel.append(pager);Object.assign(view,{pager,prev,next,status});
  prev.onclick=()=>{view.page--;render(view)};next.onclick=()=>{view.page++;render(view)};
- new MutationObserver(()=>{view.page=0;fit(view)}).observe(view.grid,{childList:true});
+ new MutationObserver(()=>{fit(view)}).observe(view.grid,{childList:true});
  }
  return view;
 }
@@ -37,12 +37,12 @@ function fit(v){
  const columns=innerWidth>=1100?4:2;
  const heading=v.node.querySelector(".section-heading");
  const height=v.panel.clientHeight-(heading?.offsetHeight||0)-58;
- if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor(height/120));
+ if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor((height-12)/120));
  else if(!compact)v.size=6;
  v.grid.style.setProperty("--genre-columns",String(columns));
  if(old!==v.size)v.page=Math.floor(v.page*old/v.size);render(v);
 }
-function activate(v){views.forEach(x=>{x.panel.hidden=x!==v;x.button.setAttribute("aria-pressed",String(x===v))});requestAnimationFrame(()=>fit(v));}
+function activate(v){views.forEach(x=>{x.panel.hidden=x!==v;x.button.setAttribute("aria-pressed",String(x===v))});fit(v);}
 add("Releases",release,"[data-genre-release-grid]",".genre-release-card");
 add("Artists",artists,"[data-genre-artist-grid]",".genre-artist-card");
 const projects=root.querySelector(".division-spotlights");

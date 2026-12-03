@@ -30,7 +30,7 @@ body.ngs-releases-page{margin:0;min-height:100dvh;display:flex;flex-direction:co
 .ngs-releases-page .archive-release-card{scroll-margin-top:120px;display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;border:1px solid #aa8b514f;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#242019,#151515 55%,#111110);box-shadow:0 3px 10px #0003}
 .ngs-releases-page .archive-release-card:hover,.ngs-releases-page .archive-release-card:focus-within{border-color:#b99a69}
 .ngs-releases-page .archive-release-art{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;min-height:0;background:radial-gradient(ellipse at center,#383021,#100f0e 85%)}
-.ngs-releases-page .archive-release-art::before{content:attr(data-monogram);position:absolute;inset:0;display:grid;place-items:center;z-index:-1;font-size:40px;font-weight:800;color:#b99a6950}
+.ngs-releases-page .archive-release-art::before{content:'';position:absolute;inset:-12px;background:var(--release-art,none) center/cover no-repeat;filter:blur(16px) brightness(.46) saturate(.8);z-index:-1;pointer-events:none}
 .ngs-releases-page .archive-release-art-link{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .ngs-releases-page .archive-release-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .ngs-releases-page .archive-release-play{position:absolute;left:8px;right:auto;bottom:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;border:1px solid #f4dda9;border-radius:50%;background:linear-gradient(145deg,#f3dba7,#d1aa60);color:#17120a;box-shadow:0 3px 12px #0009;cursor:pointer}
@@ -82,3 +82,25 @@ body.ngs-releases-page{margin:0;min-height:100dvh;display:flex;flex-direction:co
 /* Keep play and favourite in separate horizontal zones even on shallow art. */
 .ngs-releases-page .archive-release-card .archive-release-play{left:8px;right:auto}
 @media(max-width:999px){.ngs-releases-page .archive-release-art{min-height:100px;flex-shrink:0}}
+
+/* Final artwork-first proportions and compact toolbar. */
+@media(min-width:1000px){
+ .ngs-releases-page .archive-toolbar{grid-template-columns:minmax(0,1fr) max-content max-content max-content max-content;gap:7px}
+ .ngs-releases-page .archive-toolbar>.release-search{grid-column:auto;width:100%;min-width:0}
+ .ngs-releases-page .archive-toolbar>#releaseCount{grid-column:auto;justify-self:end;padding:0 6px}
+ .ngs-releases-page .archive-select-label{white-space:nowrap}
+ .ngs-releases-page .releases-hero>div{gap:12px}
+ .ngs-releases-page .releases-hero h1{order:-1}
+}
+@media(min-width:1000px) and (min-height:650px){
+ .ngs-releases-page.ngs-release-ready .archive-release-card{display:grid;grid-template-rows:minmax(40px,1fr) 78px}
+ .ngs-releases-page.ngs-release-ready .archive-release-art{height:100%;min-height:0;aspect-ratio:auto}
+ .ngs-releases-page .archive-release-body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:11px 16px 1fr;gap:2px 6px;padding:5px 8px;align-items:center}
+ .ngs-releases-page .archive-release-genre{grid-column:1/-1;font-size:10px}
+ .ngs-releases-page .archive-release-title{grid-column:1/-1}
+ .ngs-releases-page .archive-release-card h3{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;line-height:16px}
+ .ngs-releases-page .archive-release-artist{grid-column:1;grid-row:3;align-self:start;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .ngs-releases-page .archive-release-footer{display:contents}
+ .ngs-releases-page .archive-release-footer>span{grid-column:1;grid-row:3;align-self:end;font-size:10px}
+ .ngs-releases-page .archive-release-watch{grid-column:2;grid-row:3;align-self:center}
+}

@@ -203,6 +203,8 @@
     image.decoding = "async";
     image.src = card.dataset.imageSrc || "";
     image.alt = card.dataset.imageAlt || "";
+    const glow = () => { const art = card.querySelector(".archive-release-art"); if (art && image.src) art.style.setProperty("--release-art", "url(" + JSON.stringify(image.currentSrc || image.src) + ")"); };
+    image.addEventListener("load", glow); glow();
     image.addEventListener("error", () => {
       if (!image.dataset.retried && /^[A-Za-z0-9_-]{11}$/.test(card.dataset.videoId)) { image.dataset.retried="1"; image.src="https://i.ytimg.com/vi/"+card.dataset.videoId+"/hqdefault.jpg"; return; }
       image.hidden = true;
@@ -297,6 +299,7 @@
     titleLink.href = releasePath(release);
     const title = document.createElement("h3");
     title.textContent = release.title;
+    title.title = release.title;
     titleLink.append(title);
     const artist = document.createElement("p");
     artist.className = "archive-release-artist";

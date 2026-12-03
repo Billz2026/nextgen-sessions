@@ -232,7 +232,7 @@ window.NGS_ARTISTS = [
   {
     "name": "Alonzo Ray",
     "slug": "alonzo-ray",
-    "genre": "West Coast Hip-Hop / Soul",
+    "genre": "West Coast Hip-Hop",
     "summary": "Soulful hip-hop with mature writing and a cinematic finish.",
     "featured": false
   },

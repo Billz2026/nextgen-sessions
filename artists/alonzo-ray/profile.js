@@ -2,10 +2,10 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
   "alonzo-ray": {
     "name": "Alonzo Ray",
     "path": "/artists/alonzo-ray/",
-    "genre": "West Coast Hip-Hop / Soul",
+    "genre": "West Coast Hip-Hop",
     "location": "Pasadena, California",
     "eyebrow": "NextGen Sessions featured artist",
-    "headline": "Mature West Coast hip-hop and soul shaped by reflection, long-term vision and late-night Pasadena atmosphere.",
+    "headline": "Mature West Coast hip-hop shaped by reflection, long-term vision and late-night Pasadena atmosphere.",
     "bio": [
       "Alonzo Ray represents the reflective West Coast lane within NextGen Sessions, pairing laid-back authority with soulful production and grounded writing about discipline, spiritual alignment and the work behind lasting progress.",
       "Seasoned, What It Took, Pasadena and All In My Name form a compact catalogue built around experience rather than empty bravado. Warm instrumentation, subtle G-funk colour and a calm vocal presence keep the focus on perspective, legacy and personal growth."

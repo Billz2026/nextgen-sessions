@@ -407,3 +407,16 @@ body.ngs-release-dashboard{--gold:#e5c478;--gold2:#f0d69a;--line:#aa8b514f;--pan
  .ngs-release-dashboard .release-detail-art{display:none}
  .ngs-release-dashboard .release-detail-copy h1{font-size:clamp(23px,7vw,34px)}
 }
+
+/* QA 3.7: retain a fitted release dashboard on tablet/unfolded viewports. */
+@media (min-width:680px) and (max-width:999px) and (min-height:480px){
+ body.ngs-release-dashboard{height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ .ngs-release-dashboard main.release-detail-page{height:100%;min-height:0;box-sizing:border-box;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);overflow:auto;overscroll-behavior:contain}
+ .ngs-release-dashboard main.release-detail-page>.release-detail-hero{grid-column:1/-1;grid-row:1;grid-template-columns:clamp(120px,20vw,180px) minmax(0,1fr);gap:10px;padding:8px 12px}
+ .ngs-release-dashboard main.release-detail-page>.release-video-section{grid-column:1;grid-row:2/4;container-type:size}
+ .ngs-release-dashboard .release-video-frame{width:min(100%,max(0px,calc((100cqh - 48px)*16/9)));max-width:100%}
+ .ngs-release-dashboard .release-dashboard-tabs{grid-column:2;grid-row:2;min-width:0}
+ .ngs-release-dashboard .release-dashboard-panel{grid-column:2;grid-row:3;min-height:0;overflow:auto;overscroll-behavior:contain}
+ .ngs-release-dashboard .release-related-card.has-art{grid-template-columns:clamp(56px,10vw,94px) minmax(0,1fr);gap:2px 8px}
+ .ngs-release-dashboard .release-related-card.has-art img{width:100%}
+}

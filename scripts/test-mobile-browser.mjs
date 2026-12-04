@@ -47,11 +47,15 @@ try {
 
     const card = page.locator(".discography-card").first();
     const art = card.locator(".discography-art");
-    const artBox = await art.boundingBox();
-    const bodyBox = await card.locator(".discography-card-body").boundingBox();
+    // Measure both elements in one layout snapshot after fonts and dashboard initialisation.
+    await page.evaluate(()=>document.fonts.ready);
+    const {artBox,bodyBox}=await card.evaluate(el=>{
+      const rect=node=>{if(!node)return null;const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};};
+      return {artBox:rect(el.querySelector(".discography-art")),bodyBox:rect(el.querySelector(".discography-card-body"))};
+    });
     const frame = page.locator('#featured-release iframe[src*="y_gADQbXSho"]');
     assert.ok(artBox && artBox.width > 160 && artBox.height > 80, viewport.label + ": cover artwork must have visible dimensions");
-    assert.ok(bodyBox && artBox.y + artBox.height <= bodyBox.y + 3, viewport.label + ": cover artwork cannot overlap song text");
+    assert.ok(bodyBox && artBox.y + artBox.height <= bodyBox.y + 3, viewport.label + ": cover artwork cannot overlap song text "+JSON.stringify({artBox,bodyBox}));
     assert.equal(await art.evaluate(el => getComputedStyle(el).display), "block", viewport.label + ": artwork anchor must be a block");
     assert.ok(await frame.count(), viewport.label + ": embedded video must be present");
     assert.ok(await page.locator('script[src^="/site-metrics.js"]').count(), viewport.label + ": mobile navigation runtime must load");

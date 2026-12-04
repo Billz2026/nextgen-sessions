@@ -46,3 +46,19 @@ html body:is(.ngs-about,.ngs-submit-page) .footer-inner{height:auto;min-height:0
 @media(max-width:640px){html body:is(.ngs-about,.ngs-submit-page) .editorial-page,html body:is(.ngs-about,.ngs-submit-page) .header-inner,html body:is(.ngs-about,.ngs-submit-page) .footer-inner{width:calc(100% - 24px)}.editorial-page .about-hero,.editorial-page .about-submit{align-items:flex-start;flex-direction:column}.editorial-page .about-brand{width:140px;order:-1}.editorial-page .about-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-page .dm-template ol{grid-template-columns:1fr}.editorial-page .dm-template li:nth-last-child(-n+2){grid-column:auto}.editorial-page :is(.editorial-hero,.editorial-panel,.dm-card){padding:12px}.editorial-page .button{min-height:40px!important}html body:is(.ngs-about,.ngs-submit-page) .ngs-library-access>span{display:none!important}html body:is(.ngs-about,.ngs-submit-page) .site-header .brand{width:90px;min-width:0}html body:is(.ngs-about,.ngs-submit-page) .site-header .brand img{width:100%;height:auto}}
 
 .editorial-page .sidebar-stack .dm-card:first-child{display:flex;flex-direction:column;justify-content:center}.editorial-page .sidebar-stack .dm-card:first-child ul{display:grid;gap:8px;margin:9px 0}.editorial-page .sidebar-stack .dm-card:first-child li{padding-left:3px}.editorial-page .about-tiles [data-about-tile=artists]{background-position:center 37%}
+
+/* QA 3.7: keep the editorial workspace fitted on unfolded/tablet screens.
+   Allow the main panel to scroll internally if accessibility zoom or text growth requires it. */
+@media (min-width:680px) and (max-width:999px) and (min-height:480px){
+ html body:is(.ngs-about,.ngs-submit-page){height:100dvh;min-height:0}
+ html body:is(.ngs-about,.ngs-submit-page)>:is(.site-header,.site-footer){flex:none}
+ html body:is(.ngs-about,.ngs-submit-page) main#main-content{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+ body.ngs-about .editorial-page .about-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);flex:1 0 auto}
+ body.ngs-about .editorial-page .about-tiles{grid-template-rows:repeat(2,minmax(0,1fr))}
+ body.ngs-about .editorial-page .about-tiles a{min-height:80px}
+ body.ngs-about .editorial-page .about-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ngs-about .editorial-page .about-story{justify-content:center}
+ body.ngs-about .editorial-page :is(.editorial-hero,.editorial-panel){padding:12px 14px}
+ body.ngs-submit-page .editorial-page .dm-grid{flex:1 0 auto;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ body.ngs-submit-page .editorial-page .sidebar-stack{grid-template-rows:1fr auto}
+}

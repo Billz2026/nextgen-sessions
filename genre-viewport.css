@@ -151,3 +151,10 @@ html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hero-media
 html body.ngs-genre-viewport .genre-hub-copy .genre-hero-actions{min-height:0!important;max-width:100%!important}
 html body.ngs-genre-viewport .genre-hub-copy .genre-hero-actions .button{min-height:28px!important;padding:4px 8px!important;line-height:1.2!important}
 }
+
+/* Reserve pager space so measuring the grid cannot oscillate when page count changes. */
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-genre-viewport .genre-viewport-panel:not([hidden]):has(>.genre-hub-section :is(.genre-release-grid,.genre-artist-grid)){grid-template-rows:minmax(0,1fr) 36px!important;gap:6px!important}
+html body.ngs-genre-viewport .genre-viewport-panel>.genre-hub-section:has(:is(.genre-release-grid,.genre-artist-grid)){box-sizing:border-box!important;max-height:100%!important;padding-bottom:0!important}
+html body.ngs-genre-viewport .genre-viewport-panel :is(.genre-release-grid,.genre-artist-grid){box-sizing:border-box!important;height:0!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;flex:1 1 0px!important;grid-auto-rows:92px!important;align-content:start!important}
+}

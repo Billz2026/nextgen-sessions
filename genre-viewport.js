@@ -35,11 +35,14 @@ function fit(v){
  if(!v.grid)return;
  const old=v.size,compact=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
  const columns=innerWidth>=1100?4:2;
- const heading=v.node.querySelector(".section-heading");
- const height=v.panel.clientHeight-(heading?.offsetHeight||0)-72;
- if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor((height-8)/99));
- else if(!compact)v.size=6;
  v.grid.style.setProperty("--genre-columns",String(columns));
+ if(compact&&!v.panel.hidden){
+  const style=getComputedStyle(v.grid), gap=parseFloat(style.rowGap)||0;
+  const actualColumns=style.gridTemplateColumns.split(/\s+/).filter(Boolean).length||columns;
+  const row=parseFloat(style.gridAutoRows)||92;
+  const height=v.grid.clientHeight-(parseFloat(style.paddingTop)||0)-(parseFloat(style.paddingBottom)||0);
+  v.size=actualColumns*Math.max(1,Math.floor((height+gap+0.5)/(row+gap)));
+ }else if(!compact)v.size=6;
  if(old!==v.size)v.page=Math.floor(v.page*old/v.size);render(v);
 }
 function activate(v){views.forEach(x=>{x.panel.hidden=x!==v;x.button.setAttribute("aria-pressed",String(x===v))});fit(v);}
@@ -74,5 +77,5 @@ activate(views[0]);
 function reveal(){const target=document.getElementById(location.hash.slice(1));const view=views.find(v=>target&&v.node.contains(target));if(view)activate(view);}
 window.addEventListener("hashchange",reveal);reveal();
 window.addEventListener("resize",()=>views.filter(v=>!v.panel.hidden).forEach(fit),{passive:true});
-if(typeof ResizeObserver==="function"){const observer=new ResizeObserver(()=>views.filter(v=>!v.panel.hidden).forEach(fit));observer.observe(workspace);}
+if(typeof ResizeObserver==="function"){const observer=new ResizeObserver(()=>views.filter(v=>!v.panel.hidden).forEach(fit));observer.observe(workspace);views.forEach(v=>{if(v.grid)observer.observe(v.grid)});}
 })();

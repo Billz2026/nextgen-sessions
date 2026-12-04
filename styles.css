@@ -52,3 +52,43 @@ html:has(body:not(.ngs-cinematic-home):not(.analytics-ops-page) main):not(:has(b
 @media(max-width:679px){html:has(body:not(.ngs-cinematic-home):not(.analytics-ops-page) main):not(:has(body[data-ngs-canvas-painted="1"]))::before{opacity:.6}html:has(body:not(.ngs-cinematic-home):not(.analytics-ops-page) main):not(:has(body[data-ngs-canvas-painted="1"]))::after{background-size:820px 640px;animation:none;opacity:.67}}
 @media(prefers-reduced-motion:reduce){html:has(body:not(.ngs-cinematic-home):not(.analytics-ops-page) main)::before,html:has(body:not(.ngs-cinematic-home):not(.analytics-ops-page) main)::after{animation:none!important}}
 @media print{html:has(body:not(.ngs-cinematic-home):not(.analytics-ops-page) main)::before,html:has(body:not(.ngs-cinematic-home):not(.analytics-ops-page) main)::after{display:none!important}}
+
+/* Mobile usability pass — responsive only; desktop and cinematic theme unchanged. */
+@media(max-width:1199px){
+  html body:not(.analytics-ops-page) .site-header.ngs-nav-ready .header-inner{flex-wrap:nowrap;align-items:center;min-width:0}
+  html body:not(.analytics-ops-page) .site-header.ngs-nav-ready .nav-toggle{flex:0 0 auto;min-height:44px}
+  html body:not(.analytics-ops-page) .site-header.ngs-nav-ready .nav{max-height:calc(100dvh - 76px - env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+  html body:not(.analytics-ops-page) .site-header.ngs-nav-ready .nav a{min-height:48px}
+  html body.ngs-menu-open:not(.analytics-ops-page) .ngs-v4-global{visibility:hidden}
+  html:has(body.ngs-menu-open):not(:has(body.ngs-cinematic-home))::before,
+  html:has(body.ngs-menu-open):not(:has(body.ngs-cinematic-home))::after{visibility:hidden}
+}
+@media(max-width:999px){
+  body:not(.analytics-ops-page) main{min-width:0;max-width:100%}
+  body:not(.analytics-ops-page) main :is(input,textarea,select){min-width:0;max-width:100%;font-size:16px}
+  body:not(.analytics-ops-page) main :is(.button-row,.submit-actions,.home-feature-actions,.genre-hero-actions,.library-actions){flex-wrap:wrap;min-width:0}
+  body:not(.analytics-ops-page) main :is(.button,.home-play){min-height:44px}
+  body:not(.analytics-ops-page) main :is(h1,h2,h3){overflow-wrap:anywhere}
+  body:not(.analytics-ops-page) main :is(.video-frame,.home-inline-latest,.ngs-shelf-player){max-width:100%}
+  body:not(.analytics-ops-page) .site-footer .footer-links{min-width:0;max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:599px){
+  html body.ngs-cinematic-home.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open){height:auto;min-height:100dvh;overflow-y:auto}
+  html body.ngs-cinematic-home .home-feature h1{font-size:clamp(2rem,10vw,3.8rem);line-height:1}
+  html body.ngs-cinematic-home .home-feature-actions{gap:8px 14px}
+  html body.ngs-cinematic-home .home-browse .dash-tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+  html body.ngs-cinematic-home .home-browse .dash-tile{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  html body.ngs-cinematic-home .home-sections{width:calc(100% - 24px)}
+  html body.ngs-cinematic-home .dash-mobile{padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+  html body.ngs-cinematic-home .dash-mobile :is(a,button){min-height:48px}
+  body.ngs-submit-page .dm-template ol{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:600px) and (max-width:999px) and (min-height:580px){
+  html body.ngs-cinematic-home .home-sections{min-width:0}
+  html body.ngs-cinematic-home .home-sections > *{min-width:0}
+  html body.ngs-cinematic-home #releaseGrid .release-meta{min-width:0}
+}
+@media(max-width:999px) and (max-height:579px){
+  html body.ngs-cinematic-home.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open){height:auto;min-height:100dvh;overflow-y:auto}
+  html body.ngs-cinematic-home .home-feature{min-height:240px}
+}

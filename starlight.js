@@ -51,12 +51,12 @@
     const dpr=Math.min(devicePixelRatio||1,1.5);
     f.w=w;f.h=h;f.canvas.width=Math.round(w*dpr);f.canvas.height=Math.round(h*dpr);
     f.ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=f.hero?(narrow.matches?40:94):(narrow.matches?58:142);
+    const count=f.hero?(narrow.matches?40:94):(narrow.matches?85:220);
     f.stars=Array.from({length:count},(_,i)=>{
       const depth=i< (narrow.matches?3:4)?3:i%11===0?2:i%3===0?1:0;
       return {x:f.hero?range(.04,.96):rand(),y:rand(),
         depth,r:depth===3?range(2.8,4.2):depth===2?range(1.5,2.2):depth===1?range(.75,1.4):range(.3,.75),
-        alpha:depth===3?range(.30,.48):depth===2?range(.85,1):depth===1?range(.45,.78):range(.25,.50),
+        alpha:depth===3?range(.30,.48):depth===2?range(.85,1):depth===1?range(.58,.90):range(.35,.68),
         phase:range(0,Math.PI*2),period:range(4.5,12),vx:depth===3?range(.6,1.5):range(1.2,3.5),vy:depth===3?range(.7,1.8):range(2.5,6.0)*(1+depth*.35)};
     });
   }

@@ -450,7 +450,7 @@
       function render(){
         const rows=Array.from(optionsRoot.querySelectorAll("[data-mix-option]"));
         const total=Math.max(1,Math.ceil(rows.length/size));index=Math.max(0,Math.min(index,total-1));
-        rows.forEach((row,i)=>{row.hidden=i<index*size||i>=(index+1)*size;});
+        rows.forEach((row,i)=>{const hidden=i<index*size||i>=(index+1)*size;row.hidden=hidden;const wrap=row.closest(".ngs-mix-option-wrap");if(wrap)wrap.hidden=hidden;});
         prev.disabled=index===0;next.disabled=index===total-1;pager.hidden=total<=1;
         const label=rows.length?(index*size+1)+"–"+Math.min((index+1)*size,rows.length)+" of "+rows.length:"";
         if(status.textContent!==label)status.textContent=label;
@@ -459,7 +459,7 @@
         const old=size;
         const fitted=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
         const height=views[0].panel.clientHeight;
-        if(fitted&&height>0)size=Math.max(1,Math.floor((height-38)/76));else if(!fitted)size=5;
+        if(fitted&&height>0)size=Math.max(1,Math.floor((height-42)/68));else if(!fitted)size=5;
         if(old!==size)index=Math.floor(index*old/size);
         render();
       }

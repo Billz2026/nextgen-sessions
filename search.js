@@ -58,7 +58,7 @@
    if(token.length<4||token.length>32)return -1;
    const limit=token.length>=8?2:1;
    const near=arr=>arr.some(w=>Math.abs(w.length-token.length)<=limit&&distance(token,w)<=limit);
-   if(near(primary)){score+=14;fuzzy++;}else if(near(secondary)){score+=11;fuzzy++;}else return -1;
+   if(near(primary)){score+=24;fuzzy++;}else if(near(secondary)){score+=11;fuzzy++;}else return -1;
  }
  if(fuzzy>Math.max(1,Math.floor(tokens.length/2)))return -1;
  if(title===q)score+=250;else if(title.startsWith(q))score+=120;else if(title.includes(q))score+=70;

@@ -105,3 +105,17 @@ console.log(`Universal site search validated: ${items.length} indexed items incl
 
 assert.ok(matches("US Drill").some(item => item.type === "genre" && item.url === "/genres/us-drill/"));
 assert.ok(matches("Pop").some(item => item.type === "genre" && item.url === "/genres/pop/"));
+
+// Exercise the actual browser ranking implementation against the generated catalogue.
+const rankingStart = client.indexOf("  function normalise(");
+const rankingEnd = client.indexOf("  function resultCard", rankingStart);
+assert.ok(rankingStart >= 0 && rankingEnd > rankingStart);
+const { scoreItem: rankScore } = new Function(client.slice(rankingStart, rankingEnd) + "\\nreturn {scoreItem};")();
+function ranked(query){return items.map(item=>({item,score:rankScore(item,query)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score);}
+assert.ok(ranked("Reko").slice(0,3).some(x=>x.item.url==="/artists/reeko/"), "ranking: Reko");
+assert.ok(ranked("Reeko we run").slice(0,3).some(x=>x.item.url==="/releases/reeko-we-run-dat/"), "ranking: Reeko we run");
+assert.ok(ranked("Top Shota").slice(0,3).some(x=>x.item.url==="/releases/rudii-marka-top-shotta/"), "ranking: Top Shota");
+assert.ok(ranked("dancheall").slice(0,3).some(x=>x.item.url==="/genres/dancehall/"), "ranking: dancheall");
+assert.ok(ranked("voss cart").slice(0,3).some(x=>x.item.url==="/artists/voss-carter/"), "ranking: voss cart");
+assert.equal(ranked("zzqxvzz").length,0,"nonsense query should not match");
+console.log("Search relevance regression checks passed.");

@@ -271,14 +271,16 @@ try {
     assert.ok((await library.locator("[data-library-frame] iframe").getAttribute("src")).includes("/embed/"+second+"?"));
     await library.locator("[data-close-player]").click();
     assert.equal(await library.locator("[data-library-frame] iframe").count(),0);
-    page.on("dialog",dialog=>dialog.accept());
     await library.locator("[data-clear-recent]").click();
+    await page.getByRole("dialog").getByRole("button",{name:"Clear",exact:true}).click();
     assert.equal(await recent.count(),0);
     assert.equal(await queue.count(),1);
     await library.locator('[data-library-tab="favorites"]').click();
     await library.locator("[data-clear-favorites]").click();
+    await page.getByRole("dialog").getByRole("button",{name:"Clear",exact:true}).click();
     await library.locator('[data-library-tab="queue"]').click();
     await library.locator("[data-clear-queue]").click();
+    await page.getByRole("dialog").getByRole("button",{name:"Clear",exact:true}).click();
     assert.equal(await queue.count(),0);
     assert.ok(await library.locator("[data-play-next]").isDisabled());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),viewport.label+": library overflow");

@@ -36,8 +36,8 @@ function fit(v){
  const old=v.size,compact=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
  const columns=innerWidth>=1100?4:2;
  const heading=v.node.querySelector(".section-heading");
- const height=v.panel.clientHeight-(heading?.offsetHeight||0)-58;
- if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor((height-12)/120));
+ const height=v.panel.clientHeight-(heading?.offsetHeight||0)-62;
+ if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor((height-5)/99));
  else if(!compact)v.size=6;
  v.grid.style.setProperty("--genre-columns",String(columns));
  if(old!==v.size)v.page=Math.floor(v.page*old/v.size);render(v);

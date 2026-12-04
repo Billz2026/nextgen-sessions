@@ -148,3 +148,19 @@ html body.ngs-mix-detail .site-header .dash-search-short{display:none}
 @media(min-width:1000px){html body.ngs-mix-detail .site-header .header-inner{height:68px;min-height:68px;gap:12px;flex-wrap:nowrap}html body.ngs-mix-detail .site-header .nav{gap:clamp(7px,.8vw,15px);font-size:12px}html body.ngs-mix-detail .site-header .brand{width:125px;flex:0 0 auto}html body.ngs-mix-detail .site-header .brand img{width:100%;height:auto}html body.ngs-mix-detail .site-header .dash-search>span{display:none}html body.ngs-mix-detail .site-header .nav-cta{display:none}}
 @media(max-width:999px){html body.ngs-mix-detail .site-header .ngs-header-actions .dash-search>span{display:none}}
 @media(max-width:480px){html body.ngs-mix-detail .site-header .ngs-header-actions{gap:4px}html body.ngs-mix-detail .site-header .ngs-header-actions :is(.dash-search,.ngs-library-access){padding:6px;min-height:34px}html body.ngs-mix-detail .site-header .ngs-library-access>span{display:none}}
+
+.ngs-mix-dashboard-ready .ngs-mix-option-wrap[hidden],.ngs-mix-dashboard-ready .ngs-mix-option-wrap:has(>.mix-option[hidden]){display:none!important}
+.ngs-mix-dashboard-ready .mix-detail-hero::before{filter:blur(8px);opacity:.65}
+.ngs-mix-dashboard-ready .mix-option:hover{border-color:#e5c478;box-shadow:inset 0 0 20px #e5c47812}
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-mix-dashboard-ready .mix-detail-page>.mix-detail-hero{padding:8px 12px!important;min-height:0!important}
+html body.ngs-mix-dashboard-ready .mix-detail-copy h1{font-size:clamp(25px,2.4vw,36px)!important;margin:3px 0!important}
+html body.ngs-mix-dashboard-ready .mix-detail-art{width:112px!important}
+html body.ngs-mix-dashboard-ready .mix-player-experience>.mix-player-shell{flex:1.55 1 0!important}
+html body.ngs-mix-dashboard-ready .mix-player-experience>.mix-selector{flex:1 1 0!important}
+html body.ngs-mix-dashboard-ready .mix-player-shell .mix-player-frame{width:min(100%,calc(max(1px,100cqh - 62px)*16/9))!important}
+html body.ngs-mix-dashboard-ready .mix-dashboard-panel:has(.mix-option-grid){overflow:hidden!important}
+html body.ngs-mix-dashboard-ready .mix-selector .mix-option-grid{min-height:0!important;overflow:hidden!important;gap:5px!important}
+html body.ngs-mix-dashboard-ready .mix-option{min-height:62px!important;max-height:62px!important;padding:5px!important}
+html body.ngs-mix-dashboard-ready .mix-dashboard-pager{position:static!important;margin-top:auto!important;flex:none!important}
+}

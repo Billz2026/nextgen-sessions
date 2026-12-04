@@ -18,7 +18,7 @@ function add(label,node,gridSelector,cardSelector){
  const pager=document.createElement("nav");pager.className="genre-viewport-pager";pager.setAttribute("aria-label",label+" pages");
  const prev=document.createElement("button"),next=document.createElement("button"),status=document.createElement("span");prev.type=next.type="button";prev.textContent="‹ Previous";next.textContent="Next ›";status.setAttribute("aria-live","polite");pager.append(prev,status,next);panel.append(pager);Object.assign(view,{pager,prev,next,status});
  prev.onclick=()=>{view.page--;render(view)};next.onclick=()=>{view.page++;render(view)};
- new MutationObserver(()=>{view.page=0;fit(view)}).observe(view.grid,{childList:true});
+ new MutationObserver(()=>{fit(view)}).observe(view.grid,{childList:true});
  }
  return view;
 }
@@ -33,16 +33,16 @@ function render(v){
 }
 function fit(v){
  if(!v.grid)return;
- const old=v.size,compact=matchMedia("(min-width:680px) and (min-height:480px)").matches;
- const columns=innerWidth>=1100?4:innerWidth>=680?2:2;
+ const old=v.size,compact=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
+ const columns=innerWidth>=1100?4:2;
  const heading=v.node.querySelector(".section-heading");
  const height=v.panel.clientHeight-(heading?.offsetHeight||0)-58;
- if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor(height/94));
+ if(compact&&v.panel.clientHeight>0)v.size=columns*Math.max(1,Math.floor((height-12)/120));
  else if(!compact)v.size=6;
  v.grid.style.setProperty("--genre-columns",String(columns));
  if(old!==v.size)v.page=Math.floor(v.page*old/v.size);render(v);
 }
-function activate(v){views.forEach(x=>{x.panel.hidden=x!==v;x.button.setAttribute("aria-pressed",String(x===v))});requestAnimationFrame(()=>fit(v));}
+function activate(v){views.forEach(x=>{x.panel.hidden=x!==v;x.button.setAttribute("aria-pressed",String(x===v))});fit(v);}
 add("Releases",release,"[data-genre-release-grid]",".genre-release-card");
 add("Artists",artists,"[data-genre-artist-grid]",".genre-artist-card");
 const projects=root.querySelector(".division-spotlights");
@@ -68,6 +68,7 @@ if(quick){
 }
 const back=root.querySelector(".genre-back");if(back)hero.querySelector(".genre-hub-copy")?.prepend(back);
 root.append(nav,workspace);
+const art=document.createElement("script");art.src="/genre-master-art.js?v=1";document.head.append(art);
 root.dataset.viewportReady="true";document.body.classList.add("ngs-genre-viewport");
 activate(views[0]);
 function reveal(){const target=document.getElementById(location.hash.slice(1));const view=views.find(v=>target&&v.node.contains(target));if(view)activate(view);}

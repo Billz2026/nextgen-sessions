@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MIXES_ROOT = ROOT / "mixes"
 CATALOGUE_START = "<!-- MIX-STATIC-CATALOGUE:START -->"
 CATALOGUE_END = "<!-- MIX-STATIC-CATALOGUE:END -->"
-MIX_PLAYER_VERSION = "20260926-player-lock1"
+MIX_PLAYER_VERSION = "2027-master1"
 
 
 def load_mixes() -> list[dict]:
@@ -124,6 +124,12 @@ def render_collection_pages(mixes: list[dict]) -> list[str]:
     changed = []
     for page in sorted(MIXES_ROOT.glob("*/index.html")):
         source = page.read_text(encoding="utf-8")
+        source_versioned = re.sub(r"/mix-detail\.css(?:\?v=[^\"\s]*)?", "/mix-detail.css?v=2027-master1", source)
+        source_versioned = re.sub(r"/mix-player\.js(?:\?v=[^\"\s]*)?", "/mix-player.js?v=2027-master1", source_versioned)
+        if source_versioned != source:
+            page.write_text(source_versioned, encoding="utf-8")
+            changed.append(str(page.relative_to(ROOT)))
+            source = source_versioned
         group = page_group(source)
         if not group:
             continue

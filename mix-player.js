@@ -174,7 +174,7 @@
     let experience = player.closest(
       "[data-mix-collection], .mix-player-experience",
     );
-    if (!experience) {
+    if (!experience || !experience.querySelector("[data-mix-options]")) {
       experience = document.createElement("div");
       experience.className = "mix-player-experience";
       experience.dataset.mixCollection = "";
@@ -215,8 +215,8 @@
         ),
       );
       selector.append(heading, grid);
-      player.before(experience);
-      experience.append(player, selector);
+      const existing = player.closest(".mix-player-experience");
+      if(existing){existing.before(experience);experience.append(player,selector);existing.remove();}else{player.before(experience);experience.append(player,selector);}
     }
 
     const selector=experience.querySelector(".mix-selector");
@@ -257,7 +257,7 @@
     youtubeLink.rel = "noopener";
     youtubeLink.textContent = "Open on YouTube";
 
-    toolbar.append(copy, youtubeLink);
+    const share=document.createElement("button");share.type="button";share.className="mix-share";share.textContent="Share";share.onclick=async()=>{const url=new URL(location.pathname,location.origin);if(state.kind==="video")url.searchParams.set("mix",state.id);try{if(navigator.share)await navigator.share({title:state.title,url:url.href});else{await navigator.clipboard.writeText(url.href);share.textContent="Copied";}}catch(e){if(e.name!=="AbortError")share.textContent="Share unavailable";}};toolbar.append(copy,youtubeLink,share);
     player.before(shell);
     shell.append(toolbar, player);
 
@@ -319,7 +319,8 @@
     });
 
     syncToolbar("Ready to play");
-
+    const playLink=hero?.querySelector('a[href="#listen"]');
+    if(playLink){playLink.textContent="▶ Play collection";playLink.addEventListener("click",event=>{event.preventDefault();loadCurrent();});}
     async function hydrateCollection() {
       const source = String(experience?.dataset.source || "").trim();
       const sourceType = String(experience?.dataset.sourceType || "").trim();
@@ -456,7 +457,7 @@
       }
       function fit(){
         const old=size;
-        const fitted=matchMedia("(min-width:680px) and (min-height:480px)").matches;
+        const fitted=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
         const height=views[0].panel.clientHeight;
         if(fitted&&height>0)size=Math.max(1,Math.floor((height-38)/76));else if(!fitted)size=5;
         if(old!==size)index=Math.floor(index*old/size);
@@ -467,7 +468,7 @@
       new MutationObserver(()=>{const rows=Array.from(optionsRoot.querySelectorAll("[data-mix-option]"));const active=rows.findIndex(row=>row.classList.contains("is-active"));if(active>=0)index=Math.floor(active/size);fit();}).observe(optionsRoot,{childList:true});
       if(typeof ResizeObserver==="function")new ResizeObserver(()=>fit()).observe(views[0].panel);
       window.addEventListener("resize",fit,{passive:true});
-      document.body.classList.add("ngs-mix-dashboard-ready");
+      document.body.classList.add("ngs-mix-detail","ngs-mix-dashboard-ready");
       fit();
     }
     hydrateCollection();

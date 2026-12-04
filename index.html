@@ -590,5 +590,126 @@ body.ngs-searching #ngs-inline-search .site-search-hero{padding:10px 16px;backgr
 </div>
 <footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions<span class="home-footer-description">. Original music and independent artists.</span></div><div class="footer-links"><a href="#music-catalogue" data-dash-open="music-catalogue">Browse music</a><a href="/library/">My Library</a><a href="/about/">About</a><a href="/submit">Submissions</a><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/genres/">Genres</a><a href="/mixes/">Mixes</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer><nav class="dash-mobile" aria-label="Quick mobile navigation"><a href="/" aria-current="page"><span aria-hidden="true">⌂</span>Home</a><a href="#genres"><span aria-hidden="true">◈</span>Explore</a><a href="/albums/"><span aria-hidden="true">▣</span>Albums</a><button type="button" class="ngs-search-trigger"><span aria-hidden="true">⌕</span>Search</button></nav>
 <script src="/artists.js?v=20261124-six" defer></script><script src="/artist-images.js?v=20261013-arif-hd1" defer></script><script src="/site.js?v=catalogue-4e116ee30f" defer></script>
-<script src="/search.js?v=20261201-inline2" defer></script><script>(()=>{const home=document.getElementById("homeQuickSearch"),input=document.getElementById("siteSearchInput"),panel=document.getElementById("ngs-inline-search"),dashboard=document.getElementById("main-content");function update(){const active=!!home.value.trim();dashboard.hidden=active;panel.hidden=!active;if(!active)document.dispatchEvent(new Event("ngs-search-clear"));document.body.classList.toggle("ngs-searching",active);input.value=home.value;input.dispatchEvent(new Event("input",{bubbles:true}));}function clear(){home.value="";document.dispatchEvent(new Event("ngs-search-clear"));update();home.focus();}document.addEventListener("ngs-search-play",()=>{for(const frame of dashboard.querySelectorAll("iframe[src*=youtube]")){frame.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");}});home.addEventListener("input",update);home.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();clear();}else if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();update();panel.querySelector("[data-search-result]")?.focus();}});document.getElementById("ngs-clear-search").addEventListener("click",clear);document.addEventListener("click",e=>{const a=e.target.closest('.ngs-search-trigger,a[href="/search/"]');if(!a)return;if(!home.getClientRects().length){if(a.matches('a[href="/search/"]'))return;e.preventDefault();location.href="/search/";return;}e.preventDefault();e.stopImmediatePropagation();home.focus();},true);document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();e.stopImmediatePropagation();home.focus();}else if(e.key==="Escape"&&!panel.hidden){e.preventDefault();clear();}},true);document.getElementById("siteSearchForm").addEventListener("submit",e=>e.preventDefault());})();</script><script src="/starlight.js?v=7" defer></script>
+<script src="/search.js?v=20261201-inline2" defer></script><script>(()=>{const home=document.getElementById("homeQuickSearch"),input=document.getElementById("siteSearchInput"),panel=document.getElementById("ngs-inline-search"),dashboard=document.getElementById("main-content");function update(){const active=!!home.value.trim();dashboard.hidden=active;panel.hidden=!active;if(!active)document.dispatchEvent(new Event("ngs-search-clear"));document.body.classList.toggle("ngs-searching",active);input.value=home.value;input.dispatchEvent(new Event("input",{bubbles:true}));}function clear(){home.value="";document.dispatchEvent(new Event("ngs-search-clear"));update();home.focus();}document.addEventListener("ngs-search-play",()=>{for(const frame of dashboard.querySelectorAll("iframe[src*=youtube]")){frame.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");}});home.addEventListener("input",update);home.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();clear();}else if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();update();panel.querySelector("[data-search-result]")?.focus();}});document.getElementById("ngs-clear-search").addEventListener("click",clear);document.addEventListener("click",e=>{const a=e.target.closest('.ngs-search-trigger,a[href="/search/"]');if(!a)return;if(!home.getClientRects().length){if(a.matches('a[href="/search/"]'))return;e.preventDefault();location.href="/search/";return;}e.preventDefault();e.stopImmediatePropagation();home.focus();},true);document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();e.stopImmediatePropagation();home.focus();}else if(e.key==="Escape"&&!panel.hidden){e.preventDefault();clear();}},true);document.getElementById("siteSearchForm").addEventListener("submit",e=>e.preventDefault());})();</script><!-- NGS cinematic starlight: homepage-only, independent of catalogue/player -->
+<style>
+body.ngs-cinematic-home > .ngs-starlight {opacity:.85}
+.ngs-cinematic-home .home-feature-starlight {
+  mask-image:linear-gradient(90deg,#000 0%,#000 38%,#0009 52%,transparent 68%);
+}
+.ngs-cinematic-home .ngs-starlight canvas,
+.ngs-cinematic-home .home-feature-starlight canvas {
+  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+}
+body.ngs-cinematic-home.ngs-searching > .ngs-starlight {opacity:.2}
+@media(max-width:679px){
+  body.ngs-cinematic-home > .ngs-starlight {opacity:.65}
+  .ngs-cinematic-home .home-feature-starlight {mask-image:linear-gradient(90deg,#000b, #0007 35%,transparent 68%)}
+}
+@media print {
+  .ngs-cinematic-home .home-feature-starlight,
+  body.ngs-cinematic-home > .ngs-starlight {display:none}
+}
+</style>
+<script>
+(() => {
+  "use strict";
+  if (!document.body.classList.contains("ngs-cinematic-home")) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = matchMedia("(max-width: 679px)");
+  const fields = [];
+  let seed = 19371, raf = 0, last = 0, elapsed = 0;
+  const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const range = (a,b) => a+(b-a)*rand();
+  const wrap = x => ((x%1)+1)%1;
+  function makeField(selector,hero){
+    const host = document.querySelector(selector);
+    if(!host) return;
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden","true");
+    const ctx = canvas.getContext("2d");
+    if(!ctx) return;
+    host.replaceChildren(canvas);
+    fields.push({host,canvas,ctx,hero,w:0,h:0,stars:[],visible:true});
+  }
+  makeField("body > .ngs-starlight",false);
+  makeField(".home-feature-starlight",true);
+  if(!fields.length) return;
+  // Pre-render soft champagne halos; no per-frame shadow filters.
+  const sprite = document.createElement("canvas");
+  sprite.width=sprite.height=48;
+  const sc=sprite.getContext("2d");
+  if(!sc) return;
+  const glow=sc.createRadialGradient(24,24,0,24,24,24);
+  glow.addColorStop(0,"rgba(255,244,218,1)");
+  glow.addColorStop(.12,"rgba(245,221,173,.95)");
+  glow.addColorStop(.28,"rgba(222,181,111,.35)");
+  glow.addColorStop(.65,"rgba(196,150,76,.07)");
+  glow.addColorStop(1,"rgba(196,150,76,0)");
+  sc.fillStyle=glow;sc.fillRect(0,0,48,48);
+  function size(f){
+    const w=f.host.clientWidth,h=f.host.clientHeight;
+    if(!w||!h) return;
+    const dpr=Math.min(devicePixelRatio||1,1.5);
+    f.w=w;f.h=h;f.canvas.width=Math.round(w*dpr);f.canvas.height=Math.round(h*dpr);
+    f.ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=f.hero?(narrow.matches?25:Math.min(96,Math.max(46,Math.round(w*h/9000)))):(narrow.matches?24:60);
+    f.stars=Array.from({length:count},(_,i)=>{
+      const depth=i%9===0?2:i%3===0?1:0;
+      return {x:f.hero?range(0,.64):i%2?range(.005,.15):range(.85,.995),y:rand(),
+        depth,r:depth===2?range(1.05,1.65):depth===1?range(.7,1.1):range(.35,.68),
+        alpha:depth===2?range(.48,.75):range(.23,.56),
+        phase:range(0,Math.PI*2),period:range(5,13),vx:range(-.55,.55),vy:range(.45,1.6)*(1+depth*.45)};
+    });
+  }
+  function paint(f,t){
+    const {ctx,w,h,hero,stars}=f;
+    if(!w||!h) return;
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      const x=wrap(s.x+t*s.vx/w)*w,y=wrap(s.y-t*s.vy/h)*h;
+      const wave=(1+Math.sin(t*2*Math.PI/s.period+s.phase))/2;
+      const a=s.alpha*(.42+.58*wave);
+      const radius=s.r*(s.depth===2?5:3.2);
+      ctx.globalAlpha=a;ctx.drawImage(sprite,x-radius,y-radius,radius*2,radius*2);
+      ctx.fillStyle="#f6ddb0";ctx.beginPath();ctx.arc(x,y,s.r*.55,0,Math.PI*2);ctx.fill();
+      if(s.depth===2 && wave>.89){
+        ctx.globalAlpha=a*(wave-.89)/.11*.45;
+        ctx.strokeStyle="#fff0d0";ctx.lineWidth=.55;
+        ctx.beginPath();ctx.moveTo(x-3.5,y);ctx.lineTo(x+3.5,y);
+        ctx.moveTo(x,y-3.5);ctx.lineTo(x,y+3.5);ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
+  function frame(now){
+    raf=0;
+    if(document.hidden||reduced.matches)return;
+    if(last && now-last<32){raf=requestAnimationFrame(frame);return;}
+    elapsed+=last?Math.min((now-last)/1000,.08):0;last=now;
+    for(const f of fields)if(f.visible)paint(f,elapsed);
+    if(fields.some(f=>f.visible))raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    stop();
+    for(const f of fields)if(f.visible)paint(f,elapsed);
+    if(!document.hidden&&!reduced.matches&&fields.some(f=>f.visible))raf=requestAnimationFrame(frame);
+  }
+  function resize(){for(const f of fields)size(f);sync();}
+  if("ResizeObserver" in window){
+    const ro=new ResizeObserver(resize);for(const f of fields)ro.observe(f.host);
+  }else window.addEventListener("resize",resize,{passive:true});
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(entries=>{
+      for(const entry of entries){const f=fields.find(item=>item.host===entry.target);if(f)f.visible=entry.isIntersecting;}
+      sync();
+    });
+    for(const f of fields)io.observe(f.host);
+  }
+  document.addEventListener("visibilitychange",sync);
+  reduced.addEventListener("change",sync);
+  narrow.addEventListener("change",resize);
+  resize();
+})();
+</script>
 </body></html>

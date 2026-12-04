@@ -16,6 +16,7 @@ await page.locator("body.ngs-genre-viewport").waitFor({timeout:5000});
 const tabs=page.locator(".genre-viewport-tabs button");assert.ok(await tabs.count()>=3);
 for(const tab of await tabs.all()){await tab.click();const id=await tab.getAttribute("aria-controls");assert.ok(await page.locator("#"+id).isVisible());assert.equal(await page.locator(".genre-viewport-panel:visible").count(),1);}
 await tabs.first().click();
+if(viewport.width>=1000){await page.waitForTimeout(100);assert.ok(await page.locator(".genre-hub-hero").evaluate(e=>e.scrollHeight<=e.clientHeight+3&&e.scrollWidth<=e.clientWidth+3),"hero content clipped");assert.ok(await page.locator(".genre-viewport-panel:visible .genre-release-grid").evaluate(e=>[...e.children].filter(x=>!x.hidden).every(x=>x.getBoundingClientRect().bottom<=e.getBoundingClientRect().bottom+3)),"release cards clipped");}
 await page.locator(".genre-release-card:visible").first().waitFor();
 const next=page.locator(".genre-viewport-panel:visible .genre-viewport-pager button").last();
 if(await next.isVisible()&&await next.isEnabled()){const old=await page.locator(".genre-release-card:visible").first().getAttribute("href");await next.click();assert.notEqual(await page.locator(".genre-release-card:visible").first().getAttribute("href"),old);}

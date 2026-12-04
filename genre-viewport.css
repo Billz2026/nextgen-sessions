@@ -104,3 +104,38 @@ html body.ngs-genre-viewport .genre-viewport-panel .division-project-body img{ma
 
 html body.ngs-genre-viewport .genre-viewport-panel [hidden]{display:none!important}html body.ngs-genre-viewport .genre-viewport-panel .genre-viewport-pager{position:relative;flex:none;z-index:2;background:#151515}html body.ngs-genre-viewport .genre-viewport-panel .genre-hub-section{flex:1 1 auto;min-height:0;overflow:auto}html body.ngs-genre-viewport .genre-viewport-panel .genre-release-grid>.genre-release-card[hidden],html body.ngs-genre-viewport .genre-viewport-panel .genre-artist-grid>.genre-artist-card[hidden]{display:none!important}
 @media(min-width:1000px) and (min-height:650px){html body.ngs-genre-viewport main#main-content{box-sizing:border-box;overflow:auto}html body.ngs-genre-viewport .genre-viewport-panel{overflow:hidden}}
+
+/* Screenshot-led desktop refinement. */
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero{overflow:hidden!important;width:100%!important;max-width:none!important;min-width:0!important;grid-template-columns:minmax(0,1fr) minmax(0,290px)!important;gap:12px!important;padding:0!important}
+html body.ngs-genre-viewport .genre-hub-copy{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px!important;padding:9px 16px!important;max-width:100%!important;min-width:0!important}
+html body.ngs-genre-viewport .genre-hub-copy .genre-back{margin:0!important}
+html body.ngs-genre-viewport .genre-hub-copy h1{font-size:clamp(25px,2.5vw,39px)!important;margin:0!important}
+html body.ngs-genre-viewport .genre-hub-copy .hero-copy{max-width:760px!important;margin:0!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-index-stats,html body.ngs-genre-viewport .genre-hub-hero .genre-hero-actions{margin:2px 0!important;gap:5px!important;display:flex!important;flex-wrap:wrap}
+html body.ngs-genre-viewport .genre-hub-hero .genre-stat{padding:3px 7px!important;min-height:0!important}
+html body.ngs-genre-viewport .genre-hero-media{width:calc(100% - 16px)!important;height:auto!important;max-width:274px!important;max-height:150px!important;aspect-ratio:16/9!important;min-width:0!important;min-height:0!important;overflow:hidden!important;margin:8px!important;position:relative!important;inset:auto!important}
+html body.ngs-genre-viewport .genre-hero-media img{width:100%!important;height:100%!important;object-fit:contain!important}
+html body.ngs-genre-viewport .genre-viewport-panel .genre-viewport-pager{position:static!important;inset:auto!important;transform:none!important;z-index:auto!important;margin:0!important;flex:none!important;min-height:36px;background:transparent}
+html body.ngs-genre-viewport .genre-viewport-panel .section-heading{flex:none!important;margin:0 0 6px!important;padding:0!important}
+html body.ngs-genre-viewport .genre-viewport-panel .section-heading p{margin:2px 0!important}
+html body.ngs-genre-viewport .genre-viewport-panel :is(.genre-release-card,.genre-artist-card):hover{border-color:#e5c478!important;box-shadow:inset 0 0 18px #e5c47812!important}
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-genre-viewport main#main-content{display:flex!important;flex-direction:column!important;flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important;gap:7px!important}
+html body.ngs-genre-viewport{display:flex!important;flex-direction:column!important;height:100dvh!important;min-height:0!important}
+html body.ngs-genre-viewport>.site-header,html body.ngs-genre-viewport>.site-footer{flex:none}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero{flex:0 0 auto!important;max-height:none!important;height:auto!important;align-items:center!important}
+html body.ngs-genre-viewport .genre-viewport-workspace{flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
+html body.ngs-genre-viewport .genre-viewport-panel{min-height:0!important;overflow:auto!important;gap:6px!important}
+html body.ngs-genre-viewport .genre-viewport-panel:not([hidden]):has(>.genre-hub-section :is(.genre-release-grid,.genre-artist-grid)){display:grid!important;grid-template-rows:minmax(0,1fr) auto!important;overflow:hidden!important}
+html body.ngs-genre-viewport .genre-viewport-panel[hidden]{display:none!important}
+html body.ngs-genre-viewport .genre-viewport-panel>.genre-hub-section:has(:is(.genre-release-grid,.genre-artist-grid)){display:flex!important;flex-direction:column!important;overflow:hidden!important;min-height:0!important;height:100%!important}
+html body.ngs-genre-viewport .genre-viewport-panel :is(.genre-release-grid,.genre-artist-grid){grid-template-rows:none!important;grid-auto-rows:92px!important;gap:7px!important;min-height:0!important;flex:1 1 0!important;align-content:start!important;overflow:hidden!important}
+html body.ngs-genre-viewport .genre-viewport-panel :is(.genre-release-grid>.genre-release-card,.genre-artist-grid>.genre-artist-card){height:92px!important;min-height:92px!important;max-height:92px!important}
+html body.ngs-genre-viewport .genre-viewport-panel .genre-artist-grid>.genre-artist-card{grid-template-rows:90px!important;grid-template-columns:82px minmax(0,1fr)!important}
+html body.ngs-genre-viewport .genre-viewport-panel .genre-artist-grid>.genre-artist-card img{height:90px!important;width:82px!important;max-height:90px!important}
+}
+@media(max-width:999px){html body.ngs-genre-viewport main#main-content>.genre-hub-hero{grid-template-columns:minmax(0,1fr)!important}html body.ngs-genre-viewport .genre-viewport-panel .genre-hub-section{overflow:visible!important}}
+
+/* Explicitly exclude hidden views from all desktop layout rules. */
+html body.ngs-genre-viewport main#main-content .genre-viewport-workspace>.genre-viewport-panel[hidden]{display:none!important}
+@media(min-width:1000px) and (min-height:650px){html body.ngs-genre-viewport main#main-content>.genre-hub-hero{height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important}html body.ngs-genre-viewport .genre-viewport-panel>.genre-hub-section .genre-release-grid,html body.ngs-genre-viewport .genre-viewport-panel>.genre-hub-section .genre-artist-grid{flex:1 1 0!important;min-height:0!important}html body.ngs-genre-viewport .genre-viewport-panel>.genre-viewport-pager[hidden]{display:none!important}}

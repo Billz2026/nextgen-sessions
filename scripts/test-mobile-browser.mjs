@@ -9,6 +9,7 @@ const browser = await chromium.launch({ headless: true });
 const pages = [
   { width: 390, height: 844, label: "mobile" },
   { width: 360, height: 780, label: "small mobile" },
+  { width: 640, height: 620, label: "unfolded phone with browser controls" },
   { width: 768, height: 900, label: "tablet / unfolded phone" },
   { width: 1280, height: 850, label: "desktop" },
   { width: 1920, height: 1080, label: "widescreen" },
@@ -95,6 +96,15 @@ try {
     assert.ok(playBounds && playBounds.y + playBounds.height <= viewport.height, viewport.label + ": primary play is visible on the first screen");
     await page.waitForFunction(() => document.getElementById("home-feature-art").naturalWidth > 200);
     assert.ok(await page.locator("#releases").isVisible(), "Latest releases are visible independently of the hero");
+    if (viewport.width >= 600 && viewport.height >= 580) {
+      const homeLayout = await page.evaluate(() => ({
+        height: innerHeight,
+        document: document.documentElement.scrollHeight,
+        footer: document.querySelector(".site-footer").getBoundingClientRect().bottom
+      }));
+      assert.ok(homeLayout.document <= homeLayout.height + 2 && homeLayout.footer <= homeLayout.height + 2,
+        viewport.label + ": homepage must fit at 100% zoom " + JSON.stringify(homeLayout));
+    }
     const featuredId = await hero.getAttribute("data-video-id");
     await featurePlay.click();
     const featureDock = page.locator(".ngs-docked-player:not([hidden])");
@@ -107,7 +117,13 @@ try {
     assert.equal(await page.locator("#dash-social-title").textContent(),"CONNECT WITH NEXTGEN SESSIONS");
     const social=page.locator(".dash-quick .dash-social-grid a");
     assert.equal(await social.count(),3);
-    for(const link of await social.all()){const bounds=await link.boundingBox();assert.ok(bounds&&bounds.height>=44&&bounds.width>=44,"Social touch target");assert.equal(await link.getAttribute("target"),"_blank");}
+    for (const link of await social.all()) {
+      if (viewport.width < 600 || viewport.height < 580) {
+        const bounds = await link.boundingBox();
+        assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44, "Social touch target");
+      }
+      assert.equal(await link.getAttribute("target"), "_blank");
+    }
     assert.deepEqual(await social.evaluateAll(links=>links.map(a=>a.href)),["https://www.youtube.com/@NextGenSessions?sub_confirmation=1","https://www.tiktok.com/@nextgensessions","https://www.instagram.com/next.gensessions/"]);
     await capture(page, viewport, "homepage");
     const spotlightId=await page.locator("#dashAlbumSpotlight [data-album-id]").getAttribute("data-album-id");

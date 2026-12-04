@@ -7,6 +7,7 @@ const LEGACY_HOSTS = new Set([
 const MOBILE_NAV_VERSION = "20261202-about1";
 const VISUAL_SYSTEM_VERSION = "20261202-phase3";
 const ANDRE_PORTRAIT_VERSION = "20260806-andre3";
+const STARLIGHT_VERSION = "20261204-perf2";
 const HEADER_LOGO_SRC = "/assets/nextgen-header-wordmark-2026.webp";
 
 export const SECURITY_HEADERS = Object.freeze({
@@ -72,12 +73,26 @@ class SharedFooterRewriter {
   }
 }
 
-class MobileNavHeadInjector {
+// Track references already present in the original document before appending shared assets.
+class ExistingAssetTracker {
+  constructor(seen, attribute) { this.seen = seen; this.attribute = attribute; }
   element(element) {
-    element.append(
-      `<link rel="stylesheet" href="/mobile-nav.css?v=${MOBILE_NAV_VERSION}">`,
-      { html: true }
-    );
+    const value = element.getAttribute(this.attribute);
+    if (!value) return;
+    try {
+      const url = new URL(value, CANONICAL_ORIGIN);
+      if (url.origin === CANONICAL_ORIGIN) this.seen.add(url.pathname);
+    } catch (_) {}
+  }
+}
+
+class MobileNavHeadInjector {
+  constructor(seen) { this.seen = seen; }
+  element(element) {
+    element.onEndTag(tag => {
+      if (!this.seen.has("/mobile-nav.css")) tag.before(
+        `<link rel="stylesheet" href="/mobile-nav.css?v=${MOBILE_NAV_VERSION}">`, { html: true });
+    });
   }
 }
 
@@ -108,18 +123,25 @@ class StarlightHeadInjector {
   }
 }
 class StarlightBodyInjector {
+  constructor(seen) { this.seen = seen; }
   element(element) {
-    element.append('<script src="/starlight.js?v=20261204-v42" defer></script>', { html: true });
+    element.onEndTag(tag => {
+      if (!this.seen.has("/starlight.js")) tag.before(`<script src="/starlight.js?v=${STARLIGHT_VERSION}" defer></script>`, { html: true });
+    });
   }
 }
 
 class SharedBodyInjector {
+  constructor(seen, pathname) { this.seen = seen; this.pathname = pathname.replace(/\/+$/, "") || "/"; }
   element(element) {
-    element.append(
-      `<script src="/mobile-nav.js?v=${MOBILE_NAV_VERSION}" defer></script>` +
-      `<script src="/andre-kadeem-portrait.js?v=${ANDRE_PORTRAIT_VERSION}" defer></script>`,
-      { html: true }
-    );
+    element.onEndTag(tag => {
+      if (!this.seen.has("/mobile-nav.js")) tag.before(
+        `<script src="/mobile-nav.js?v=${MOBILE_NAV_VERSION}" defer></script>`, { html: true });
+      // The portrait script itself exits on every other route.
+      if ((this.pathname === "/artists" || this.pathname === "/artists/andre-kadeem") &&
+          !this.seen.has("/andre-kadeem-portrait.js")) tag.before(
+        `<script src="/andre-kadeem-portrait.js?v=${ANDRE_PORTRAIT_VERSION}" defer></script>`, { html: true });
+    });
   }
 }
 
@@ -143,12 +165,15 @@ export async function onRequest(context) {
 
   if (!shouldEnhance) return withSecurityHeaders(response);
 
+  const seen = new Set();
   const rewriter = new HTMLRewriter()
+    .on("link[href]", new ExistingAssetTracker(seen, "href"))
+    .on("script[src]", new ExistingAssetTracker(seen, "src"))
     .on("a.brand img", new HeaderLogoRewriter())
-    .on("head", new MobileNavHeadInjector())
+    .on("head", new MobileNavHeadInjector(seen))
     .on('a[href="/#about"], a[href="/#about-nextgen"]', new AboutLinkRewriter())
     .on("footer.site-footer .footer-links", new SharedFooterRewriter())
-    .on("body", new SharedBodyInjector());
+    .on("body", new SharedBodyInjector(seen, url.pathname));
 
   // Keep the approved home dashboard and private operations UI unchanged.
   if (/^\/(artists|releases|albums|genres|mixes|library|search)(\/|$)/.test(url.pathname) || url.pathname === "/submit") {
@@ -159,7 +184,7 @@ export async function onRequest(context) {
   // versioned assets. Private operations routes are deliberately excluded.
   if (url.pathname !== "/" && url.pathname !== "/index.html" && !/^\/ops(?:\/|$)/.test(url.pathname)) {
     rewriter.on("head", new StarlightHeadInjector());
-    rewriter.on("body", new StarlightBodyInjector());
+    rewriter.on("body", new StarlightBodyInjector(seen));
   }
   const enhancedResponse = rewriter.transform(response);
 

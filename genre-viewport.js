@@ -71,7 +71,7 @@ if(quick){
 }
 const back=root.querySelector(".genre-back");if(back)hero.querySelector(".genre-hub-copy")?.prepend(back);
 root.append(nav,workspace);
-const art=document.createElement("script");art.src="/genre-master-art.js?v=1";document.head.append(art);
+const art=document.createElement("script");art.src="/genre-master-art.js?v=5";document.head.append(art);
 root.dataset.viewportReady="true";document.body.classList.add("ngs-genre-viewport");
 activate(views[0]);
 function reveal(){const target=document.getElementById(location.hash.slice(1));const view=views.find(v=>target&&v.node.contains(target));if(view)activate(view);}

@@ -29,3 +29,9 @@ body.ngs-starlight-v4{isolation:isolate}
 .ngs-v4-global canvas,.ngs-v4-interior canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 @media(max-width:679px){.ngs-v4-global{opacity:.64}.ngs-v4-interior{opacity:.65}}
 @media print{.ngs-v4-global,.ngs-v4-interior{display:none}}
+
+/* V4.2: fixed foreground atmosphere, independent of page panel stacking. */
+body.ngs-starlight-v4 > .ngs-v4-global{position:fixed!important;inset:0!important;z-index:2147480000!important;opacity:.90!important;pointer-events:none!important;mask-image:linear-gradient(to bottom,transparent 0,transparent 60px,#000 105px,#000 calc(100% - 55px),transparent calc(100% - 15px))!important;mix-blend-mode:screen;}
+body.ngs-starlight-v4 .ngs-v4-interior{opacity:.85}
+@media(max-width:679px){body.ngs-starlight-v4 > .ngs-v4-global{opacity:.72!important}}
+@media print{body.ngs-starlight-v4 > .ngs-v4-global{display:none!important}}

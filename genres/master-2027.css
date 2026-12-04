@@ -1,0 +1,46 @@
+/* Premium genre directory, shared catalogue visual language. */
+body.ngs-genres-directory{--gold:#e5c478;--gold2:#f0d69a;background:radial-gradient(ellipse at 5% 10%,#59442542,transparent 45%),#090909;color:#f5f0e7;min-height:100dvh;display:flex;flex-direction:column}
+.ngs-genres-directory .header-inner,.ngs-genres-directory .footer-inner{width:calc(100% - 40px);max-width:1920px;margin:auto}
+body.ngs-genres-directory .genre-index-page{width:calc(100% - 40px);max-width:1920px;margin:0 auto;padding:8px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+body.ngs-genres-directory .genre-index-hero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0;padding:0;min-height:0;border:0;background:none;box-shadow:none}
+.ngs-genres-directory .genre-index-hero h1{font-size:clamp(25px,2.4vw,36px);line-height:1.1;letter-spacing:-.04em;margin:0;text-transform:none}
+.ngs-genres-directory .genre-index-hero .eyebrow{font-size:11px;color:#e5c478;margin:0}
+.ngs-genres-directory .genre-index-hero .hero-copy{font-size:13px;color:#c9bda9;margin:0;max-width:none}
+body.ngs-genres-directory .genre-index-page>.section{padding:0;margin:0;min-height:0;display:flex;flex-direction:column}
+body.ngs-genres-directory .genre-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:0;flex:1}
+body.ngs-genres-directory .genre-hub-card{display:flex;flex-direction:column;min-width:0;min-height:0;height:auto;overflow:hidden;border:1px solid #aa8b514f;border-radius:11px;background:linear-gradient(145deg,#211c16,#141414 65%);text-decoration:none;color:#f5f0e7;box-shadow:none}
+.ngs-genres-directory .genre-hub-card:hover,.ngs-genres-directory .genre-hub-card:focus-visible{border-color:#e5c478;transform:none}
+.ngs-genres-directory .genre-hub-card-media{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#100e0c}
+.ngs-genres-directory .genre-hub-card-media::before{content:"";position:absolute;inset:-12px;background:var(--genre-art,none) center/cover no-repeat;filter:blur(16px) brightness(.42);z-index:-1;pointer-events:none}
+.ngs-genres-directory .genre-hub-card-media img{display:block;width:100%;height:100%;object-fit:contain;position:relative;background:transparent;transform:none}
+body.ngs-genres-directory .genre-hub-card-copy{display:grid;gap:4px;padding:8px 12px;min-width:0;flex:1;align-content:start}
+body.ngs-genres-directory .genre-hub-card h2{margin:0;min-height:0;font-size:clamp(15px,1.35vw,22px);line-height:1.15;text-transform:none;letter-spacing:-.025em}
+body.ngs-genres-directory .genre-hub-card p{margin:0;font-size:12px;line-height:1.3;color:#c9bda9}
+.ngs-genres-directory .genre-card-count{font-size:11px;color:#e5c478;font-weight:650}
+.ngs-genres-directory .genre-enter{font-size:12px;font-weight:750;color:#e5c478;margin:0}
+.ngs-genres-directory .site-footer{margin:0;min-height:0;padding:3px 0}.ngs-genres-directory .footer-inner{min-height:0;height:auto;padding:4px 0;gap:5px;font-size:11px;line-height:1.3;flex-wrap:wrap}
+.ngs-genres-directory > :is([data-ngs-conversion],.ngs-conversion){display:none!important}
+@media(min-width:1000px) and (min-height:650px){body.ngs-genres-directory{height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}body.ngs-genres-directory .genre-index-page{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);align-content:stretch}body.ngs-genres-directory .genre-hub-grid{grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}body.ngs-genres-directory .genre-hub-card-media{flex:1 1 0;min-height:0;aspect-ratio:auto}body.ngs-genres-directory .genre-hub-card-copy{flex:0 0 auto;min-height:90px}}
+@media(max-width:999px){body.ngs-genres-directory .genre-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){body.ngs-genres-directory .genre-index-page,.ngs-genres-directory .header-inner,.ngs-genres-directory .footer-inner{width:calc(100% - 24px)}body.ngs-genres-directory .genre-hub-card-copy{padding:7px}.ngs-genres-directory .genre-hub-card p{font-size:11px}}
+
+@media(min-width:1000px) and (min-height:650px){html body.ngs-genres-directory .genre-index-page{box-sizing:border-box;overflow:auto;min-height:0}html body.ngs-genres-directory .genre-index-page>.section{min-height:0;overflow:hidden}html body.ngs-genres-directory .genre-hub-grid{height:100%;min-height:0}html body.ngs-genres-directory .genre-hub-card{min-height:0;height:100%;max-height:100%}html body.ngs-genres-directory .genre-hub-card-copy{min-height:0}}
+
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-genres-directory{display:flex!important;flex-direction:column;height:100dvh;min-height:0}
+html body.ngs-genres-directory>.site-header,html body.ngs-genres-directory>.site-footer{flex:none;position:relative}
+html body.ngs-genres-directory main#main-content{display:flex!important;flex-direction:column;flex:1 1 0;height:auto;min-height:0;overflow:auto}
+html body.ngs-genres-directory .genre-index-hero{flex:none}
+html body.ngs-genres-directory .genre-index-page>.section{flex:1 1 0;min-height:0;overflow:visible}
+html body.ngs-genres-directory .genre-hub-grid{flex:1 1 0;height:auto;min-height:0}
+}
+
+/* Restore header action sizing removed with legacy inline styles.
+   Measured failure: unbounded SVGs expanded header to 842px at desktop. */
+html body.ngs-genres-directory .site-header .ngs-header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+html body.ngs-genres-directory .site-header .ngs-header-actions :is(.dash-search,.ngs-library-access){display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-height:36px;padding:7px 10px;border:1px solid #aa8b5166;border-radius:8px;background:#211a11;color:#e5c478;text-decoration:none;white-space:nowrap;font-size:12px;font-weight:650;line-height:1.2}
+html body.ngs-genres-directory .site-header .ngs-header-actions svg{display:block;width:18px!important;height:18px!important;max-width:18px;max-height:18px;flex:0 0 18px}
+html body.ngs-genres-directory .site-header .dash-search-short{display:none}
+@media(min-width:1000px){html body.ngs-genres-directory .site-header .header-inner{height:68px;min-height:68px;gap:12px;flex-wrap:nowrap}html body.ngs-genres-directory .site-header .nav{gap:clamp(7px,.8vw,15px);font-size:12px}html body.ngs-genres-directory .site-header .brand{width:125px;flex:0 0 auto}html body.ngs-genres-directory .site-header .brand img{width:100%;height:auto}html body.ngs-genres-directory .site-header .dash-search>span{display:none}html body.ngs-genres-directory .site-header .nav-cta{display:none}}
+@media(max-width:999px){html body.ngs-genres-directory .site-header .ngs-header-actions .dash-search>span{display:none}}
+@media(max-width:480px){html body.ngs-genres-directory .site-header .ngs-header-actions{gap:4px}html body.ngs-genres-directory .site-header .ngs-header-actions :is(.dash-search,.ngs-library-access){padding:6px;min-height:34px}html body.ngs-genres-directory .site-header .ngs-library-access>span{display:none}}

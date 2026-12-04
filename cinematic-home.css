@@ -4,12 +4,14 @@ body.ngs-cinematic-home.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-o
   display: flex;
   height: auto;
   min-height: 100dvh;
-  background: #0c0b0a;
+  background:
+    radial-gradient(ellipse at 2% 74%, #2a1c12 0%, transparent 36%),
+    radial-gradient(ellipse at 98% 90%, #251b13 0%, transparent 32%),
+    #0c0b0a;
   color: #f7f1e5;
 }
 
-body.ngs-cinematic-home::before,
-.ngs-cinematic-home > .ngs-starlight {
+body.ngs-cinematic-home::before {
   display: none;
 }
 
@@ -27,6 +29,20 @@ body.ngs-cinematic-home.ngs-searching > main#main-content {
 
 .ngs-cinematic-home .site-header {
   background: #0a0909;
+}
+
+body.ngs-cinematic-home .site-header .nav .nav-cta {
+  color: #e7c785;
+  border: 1px solid #b992555c;
+  background: #1b1510;
+  box-shadow: none;
+}
+
+body.ngs-cinematic-home .site-header.ngs-nav-ready .nav .nav-cta:hover,
+body.ngs-cinematic-home .site-header.ngs-nav-ready .nav .nav-cta:focus-visible {
+  color: #fae4b7;
+  border-color: #b99255;
+  background: #292016;
 }
 
 .home-feature {
@@ -67,7 +83,57 @@ body.ngs-cinematic-home.ngs-searching > main#main-content {
   object-position: center 38%;
 }
 
+.home-feature-starlight {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 17% 27%, #daa65816, transparent 53%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 26%, #0008 46%, transparent 63%);
+}
+
+.ngs-cinematic-home :is(.ngs-starlight, .home-feature-starlight) .ngs-star {
+  width: calc(var(--size) * .68);
+  height: calc(var(--size) * .68);
+  opacity: calc(var(--base) * .52);
+  box-shadow: 0 0 5px #e6b76160;
+  animation: home-starlight-intro 4.6s ease-out var(--phase) both;
+}
+
+.ngs-cinematic-home :is(.ngs-starlight, .home-feature-starlight) .ngs-star--hero {
+  box-shadow: 0 0 4px #ffe2aa91, 0 0 10px #dca85542;
+}
+
+@keyframes home-starlight-intro {
+  0% { opacity: calc(var(--base) * .28); transform: translateY(3px); }
+  42% { opacity: calc(var(--peak) * .72); }
+  100% { opacity: calc(var(--base) * .52); transform: none; }
+}
+
+body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
+  animation-play-state: paused;
+}
+
+.ngs-cinematic-home.ngs-searching > .ngs-starlight {
+  opacity: .2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngs-cinematic-home :is(.ngs-starlight, .home-feature-starlight) .ngs-star {
+    animation: none;
+  }
+}
+
+@media print {
+  .ngs-cinematic-home .home-feature-starlight {
+    display: none;
+  }
+}
+
 .home-feature-content {
+  position: relative;
+  z-index: 1;
   width: min(49%, 680px);
   margin-inline-start: var(--feature-left);
   padding-block: 74px;
@@ -310,6 +376,10 @@ body.ngs-cinematic-home.ngs-searching > main#main-content {
     margin: -14px 5.5vw 0;
   }
 
+  .home-feature-starlight {
+    height: clamp(230px, 64vw, 400px);
+  }
+
   .home-feature h1 {
     font-size: clamp(2.9rem, 12vw, 5rem);
     line-height: .93;
@@ -342,11 +412,15 @@ body.ngs-cinematic-home.ngs-searching > main#main-content {
   .ngs-cinematic-home .home-feature[data-layout="album"] .home-feature-art {
     position: absolute;
     height: 100%;
-    object-position: 76% 34%;
+    object-position: 76% 12%;
   }
 
   .ngs-cinematic-home .home-feature[data-layout="album"] .home-feature-art {
     object-position: center 32%;
+  }
+
+  .ngs-cinematic-home .home-feature-starlight {
+    height: auto;
   }
 
   .ngs-cinematic-home .home-feature::after {
@@ -607,6 +681,14 @@ body.ngs-cinematic-home.ngs-searching > main#main-content {
   }
 }
 
+@media (min-width: 1000px) and (580px <= height <= 850px) {
+  .ngs-cinematic-home .home-feature:not([data-layout="album"]) .home-feature-art {
+    inset-inline-start: auto;
+    width: 89%;
+    object-position: 76% 6%;
+  }
+}
+
 @media (min-width: 600px) and (max-width: 999px) and (min-height: 580px) {
   body.ngs-cinematic-home.ngs-dashboard-2027 {
     min-height: calc(100dvh - 1px);
@@ -619,6 +701,10 @@ body.ngs-cinematic-home.ngs-searching > main#main-content {
 
   .ngs-cinematic-home .home-feature {
     min-height: clamp(155px, calc(100dvh - 401px), 430px);
+  }
+
+  .ngs-cinematic-home .home-feature:not([data-layout="album"]) .home-feature-art {
+    object-position: 76% 23%;
   }
 
   .ngs-cinematic-home .home-feature-content {

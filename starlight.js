@@ -33,7 +33,13 @@ function populate(edge,album,quick){
  if(album)fill(album,narrow?40:88,albumPosition,1);
  if(quick)fill(quick,narrow?20:34,quickPosition,.6);
 }
-if(home){
+if(body.classList.contains("ngs-cinematic-home")){
+ const edge=document.querySelector(".ngs-starlight");
+ const feature=document.querySelector(".home-feature-starlight");
+ if(!edge||!feature)return;
+ fill(edge,narrow?14:24,edgePosition,.25);
+ fill(feature,narrow?14:25,()=>[range(2,58),range(5,94)],.3);
+}else if(home){
  const edge=document.querySelector(".ngs-starlight"),album=document.querySelector(".dash-album>.ngs-panel-stars"),quick=document.querySelector(".dash-quick>.ngs-panel-stars");
  if(!edge||!album||!quick||edge.dataset.ready)return;
  populate(edge,album,quick);edge.dataset.ready="1";

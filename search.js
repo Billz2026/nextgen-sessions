@@ -39,58 +39,33 @@
       .replaceAll("'", "&#039;");
   }
 
-  function normalise(value) {
-    return String(value || "")
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[’‘]/g, "'")
-      .replace(/[^a-zA-Z0-9&+\s'-]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .toLowerCase();
-  }
-
+  // Catalogue ranking: exact credits and title words outrank metadata and typo matches.
+  function normalise(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’‘]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");}
   function distance(a,b){let prev=Array.from({length:b.length+1},(_,i)=>i),older=null;for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],older[j-2]+1);}older=prev;prev=row;}return prev[b.length];}
-  function scoreItem(item, query) {
-    const q = normalise(query);
-    if (!q) return 0;
-
-    const title = normalise(item.title);
-    const subtitle = normalise(item.subtitle);
-    const description = normalise(item.description);
-    const keywords = normalise(Array.isArray(item.keywords) ? item.keywords.join(" ") : "");
-    const haystack = `${title} ${subtitle} ${description} ${keywords}`;
-    const tokens = q.split(" ").filter(Boolean);
-
-    const words=(title+" "+subtitle).split(/\s+/);
-    let fuzzy=0;
-    for(const token of tokens){if(haystack.includes(token))continue;if(token.length<4)return -1;const limit=token.length>=7?2:1;if(!words.some(w=>Math.abs(w.length-token.length)<=limit&&distance(token,w)<=limit))return -1;fuzzy++;}
-    if(fuzzy)return 12-fuzzy+tokens.filter(t=>title.includes(t)).length*8;
-
-    let score = 0;
-    if (title === q) score += 240;
-    else if (title.startsWith(q)) score += 170;
-    else if (title.includes(q)) score += 125;
-
-    if (subtitle === q) score += 110;
-    else if (subtitle.startsWith(q)) score += 80;
-    else if (subtitle.includes(q)) score += 55;
-
-    if (keywords.includes(q)) score += 38;
-    if (description.includes(q)) score += 18;
-
-    for (const token of tokens) {
-      if (title === token) score += 32;
-      else if (title.startsWith(token)) score += 25;
-      else if (title.includes(token)) score += 18;
-      if (subtitle.includes(token)) score += 12;
-      if (keywords.includes(token)) score += 7;
-      if (description.includes(token)) score += 3;
-    }
-
-    if (item.type === "artist") score += 4;
-    return score;
-  }
+  function scoreItem(item,query){
+ const q=normalise(query).slice(0,160).trim();if(!q)return -1;
+ const title=normalise(item.title),subtitle=normalise(item.subtitle),keywords=normalise((Array.isArray(item.keywords)?item.keywords:[]).join(" ")),description=normalise(item.description);
+ const words=s=>s.split(" ").filter(Boolean);
+ const primary=words(title),secondary=words(subtitle),metadata=words(keywords+" "+description);
+ const tokens=[...new Set(words(q))];let score=0, fuzzy=0;
+ for(const token of tokens){
+   if(primary.includes(token)){score+=32;continue;}
+   if(secondary.includes(token)){score+=26;continue;}
+   if(token.length>=2&&primary.some(w=>w.startsWith(token))){score+=23;continue;}
+   if(token.length>=2&&secondary.some(w=>w.startsWith(token))){score+=19;continue;}
+   if(metadata.includes(token)){score+=9;continue;}
+   if(token.length>=3&&metadata.some(w=>w.startsWith(token))){score+=5;continue;}
+   if(token.length<4||token.length>32)return -1;
+   const limit=token.length>=8?2:1;
+   const near=arr=>arr.some(w=>Math.abs(w.length-token.length)<=limit&&distance(token,w)<=limit);
+   if(near(primary)){score+=14;fuzzy++;}else if(near(secondary)){score+=11;fuzzy++;}else return -1;
+ }
+ if(fuzzy>Math.max(1,Math.floor(tokens.length/2)))return -1;
+ if(title===q)score+=250;else if(title.startsWith(q))score+=120;else if(title.includes(q))score+=70;
+ if(subtitle===q)score+=65;else if(subtitle.startsWith(q))score+=35;
+ if((subtitle+" "+title).includes(q)||(title+" "+subtitle).includes(q))score+=55;
+ return score-fuzzy*5+(item.type==="artist"?3:0);
+}
 
   function resultCard(item) {
     const labels = TYPE_LABELS[item.type] || ["Results", "Result"];
@@ -205,6 +180,7 @@
     const shortcut = event.target.closest("[data-search-shortcut]");
     if (!shortcut) return;
     input.value = shortcut.dataset.searchShortcut || "";
+    if(inlineHome){const quick=document.getElementById("homeQuickSearch");if(quick)quick.value=input.value;}
     input.focus();
     render();
   });

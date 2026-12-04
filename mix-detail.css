@@ -164,3 +164,28 @@ html body.ngs-mix-dashboard-ready .mix-selector .mix-option-grid{min-height:0!im
 html body.ngs-mix-dashboard-ready .mix-option{min-height:62px!important;max-height:62px!important;padding:5px!important}
 html body.ngs-mix-dashboard-ready .mix-dashboard-pager{position:static!important;margin-top:auto!important;flex:none!important}
 }
+
+/* Keep every save control attached to its own recording. */
+html body.ngs-mix-dashboard-ready .ngs-mix-option-wrap[hidden],html body.ngs-mix-dashboard-ready .ngs-mix-option-wrap:has([data-mix-option][hidden]){display:none!important}
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-mix-dashboard-ready .mix-detail-page>.mix-detail-hero{padding:7px 12px!important;gap:12px!important}
+html body.ngs-mix-dashboard-ready .mix-detail-page>.mix-detail-hero .mix-detail-art{width:150px!important;min-width:0!important;max-width:150px!important}
+html body.ngs-mix-dashboard-ready .mix-detail-page>.mix-detail-hero .mix-detail-copy h1{font-size:clamp(24px,2.1vw,34px)!important;margin:1px 0!important}
+html body.ngs-mix-dashboard-ready .mix-detail-copy .mix-type{margin:0!important}
+html body.ngs-mix-dashboard-ready .mix-detail-copy .mix-back{margin:0!important}
+html body.ngs-mix-dashboard-ready .mix-detail-copy .eyebrow{margin:0!important}
+html body.ngs-mix-dashboard-ready .mix-detail-copy .button-row{margin-top:3px!important}
+html body.ngs-mix-dashboard-ready .mix-detail-copy .button{min-height:28px!important;padding:4px 8px!important}
+html body.ngs-mix-dashboard-ready .mix-player-experience>.mix-player-shell{flex:1.15 1 0!important;padding:8px!important;gap:5px!important;justify-content:flex-start!important}
+html body.ngs-mix-dashboard-ready .mix-player-shell .mix-player-frame{width:min(100%,calc(max(1px,100cqh - 48px)*16/9))!important;margin:auto!important;flex:none!important}
+html body.ngs-mix-dashboard-ready .mix-player-shell .mix-now-playing{flex:none!important}
+html body.ngs-mix-dashboard-ready .mix-player-experience>.mix-selector{flex:1 1 0!important;padding:8px!important;gap:5px!important}
+html body.ngs-mix-dashboard-ready .mix-selector .mix-selector-heading{margin:0!important;padding:0!important}
+html body.ngs-mix-dashboard-ready .mix-selector-heading h3{margin:0!important;font-size:18px!important}
+html body.ngs-mix-dashboard-ready .mix-selector .mix-option-grid{grid-auto-rows:54px!important;gap:5px!important;flex:1 1 0!important;min-height:0!important}
+html body.ngs-mix-dashboard-ready .mix-selector .mix-option{height:54px!important;min-height:54px!important;max-height:54px!important;grid-template-columns:78px minmax(0,1fr)!important;gap:8px!important;padding:4px!important;box-sizing:border-box}
+html body.ngs-mix-dashboard-ready .mix-selector .mix-option img{width:78px!important;height:44px!important}
+html body.ngs-mix-dashboard-ready .mix-selector .ngs-mix-option-wrap{height:54px;min-height:0;align-items:center}
+html body.ngs-mix-dashboard-ready .mix-dashboard-pager{min-height:30px;flex:none!important}
+html body.ngs-mix-dashboard-ready .mix-dashboard-pager[hidden]{display:none!important}
+}

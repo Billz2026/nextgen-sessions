@@ -23,6 +23,16 @@ const frame=await page.locator(".mix-player-frame").boundingBox();assert.ok(fram
 const tabs=page.locator(".mix-dashboard-tabs button");assert.ok(await tabs.count()>=2);
 for(const tab of await tabs.all()){await tab.click();assert.equal(await page.locator(".mix-dashboard-panel:visible").count(),1);}
 await tabs.first().click();
+if(dir==="dancehall-mashups"){
+ await page.locator(".ngs-mix-option-wrap").first().waitFor();
+ await page.waitForTimeout(150);
+ const geometry=await page.evaluate(()=>({options:document.querySelectorAll("[data-mix-option]").length,visible:[...document.querySelectorAll("[data-mix-option]")].filter(e=>e.getBoundingClientRect().height>0).length,orphan:[...document.querySelectorAll(".ngs-mix-option-wrap")].filter(e=>e.getBoundingClientRect().height>0&&e.querySelector("[data-mix-option]")?.hidden).length,frame:document.querySelector(".mix-player-frame").getBoundingClientRect().width}));
+ console.log("DANCEHALL",viewport.width,JSON.stringify(geometry));
+ assert.equal(geometry.orphan,0,"orphan save control");
+ if(viewport.width===1692){assert.equal(geometry.visible,geometry.options,"all Dancehall recordings fit desktop");assert.ok(geometry.frame>=550,"player too small");}
+ const save=page.locator(".ngs-mix-option-wrap:visible .ngs-save-music").first();
+ await save.click();assert.equal(await save.getAttribute("aria-pressed"),"true");await save.click();assert.equal(await save.getAttribute("aria-pressed"),"false");
+}
 const option=page.locator(".mix-option:visible").first();await option.click();
 assert.match(await page.locator(".mix-player-frame iframe").getAttribute("src"),/youtube-nocookie\.com\/embed\//);
 assert.ok(await page.locator(".mix-share").isVisible());

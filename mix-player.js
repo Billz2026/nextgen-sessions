@@ -459,13 +459,14 @@
         const old=size;
         const fitted=matchMedia("(min-width:1000px) and (min-height:650px)").matches;
         const height=views[0].panel.clientHeight;
-        if(fitted&&height>0)size=Math.max(1,Math.floor((height-42)/68));else if(!fitted)size=5;
+        const count=optionsRoot.querySelectorAll("[data-mix-option]").length;
+        if(fitted&&height>0){const capacity=Math.max(1,Math.floor((height+5)/59));size=count<=capacity?capacity:Math.max(1,Math.floor((height-35+5)/59));}else if(!fitted)size=5;
         if(old!==size)index=Math.floor(index*old/size);
         render();
       }
       prev.onclick=()=>{index--;render();};next.onclick=()=>{index++;render();};
       tabs.addEventListener("click",()=>requestAnimationFrame(fit));
-      new MutationObserver(()=>{const rows=Array.from(optionsRoot.querySelectorAll("[data-mix-option]"));const active=rows.findIndex(row=>row.classList.contains("is-active"));if(active>=0)index=Math.floor(active/size);fit();}).observe(optionsRoot,{childList:true});
+      new MutationObserver(()=>{const rows=Array.from(optionsRoot.querySelectorAll("[data-mix-option]"));const active=rows.findIndex(row=>row.classList.contains("is-active"));if(active>=0)index=Math.floor(active/size);fit();}).observe(optionsRoot,{childList:true,subtree:true});
       if(typeof ResizeObserver==="function")new ResizeObserver(()=>fit()).observe(views[0].panel);
       window.addEventListener("resize",fit,{passive:true});
       document.body.classList.add("ngs-mix-detail","ngs-mix-dashboard-ready");

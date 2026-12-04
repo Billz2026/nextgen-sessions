@@ -103,16 +103,12 @@
   function emptyState(query) {
     pager.hidden=true;
     if (!query.trim()) {
-      resultsNode.innerHTML = `<div class="site-search-empty"><strong>Search the catalogue.</strong> Start with an artist, track title, genre or mix. Search stays on this device and does not use a third-party search provider.
-        <div class="search-shortcuts" aria-label="Search suggestions">
-          <button class="search-shortcut" type="button" data-search-shortcut="Renz Cole">Renz Cole</button>
-          <button class="search-shortcut" type="button" data-search-shortcut="Dancehall">Dancehall</button>
-          <button class="search-shortcut" type="button" data-search-shortcut="R&B">R&amp;B</button>
-          <button class="search-shortcut" type="button" data-search-shortcut="UK Rap">UK Rap</button>
-          <button class="search-shortcut" type="button" data-search-shortcut="Heatwave">Heatwave</button>
-        </div>
-      </div>`;
-      statusNode.textContent = "Ready to search";
+      const selected=items.filter(x=>activeFilter==="all"||x.type===activeFilter);
+      const newest=type=>selected.filter(x=>x.type===type&&x.thumbnail).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+      const picks=activeFilter==="all"?[...newest("release").slice(0,3),...newest("artist").slice(0,1),...newest("album").slice(0,1),...newest("mix").slice(0,1)]:newest(activeFilter).slice(0,6);
+      const suggestions=[...new Set([...newest("release").slice(0,2).map(x=>x.subtitle),...items.filter(x=>x.type==="genre").slice(0,3).map(x=>x.title),...newest("album").slice(0,1).map(x=>x.title)].filter(Boolean))].slice(0,6);
+      resultsNode.innerHTML='<div class="search-discovery"><div class="search-discovery-heading"><strong>Discover the catalogue</strong><span>Explore recent music and artists</span></div><div class="search-shortcuts" aria-label="Suggested searches">'+suggestions.map(q=>'<button class="search-shortcut" type="button" data-search-shortcut="'+escapeHtml(q)+'">'+escapeHtml(q)+'</button>').join("")+'</div><div class="search-discovery-grid">'+picks.map(x=>'<a class="search-discovery-card" href="'+escapeHtml(x.url)+'"><div class="search-discovery-art"><img src="'+escapeHtml(x.thumbnail)+'" alt="" loading="lazy"></div><div class="search-discovery-copy"><span>'+escapeHtml(TYPE_LABELS[x.type]?.[1]||"Music")+'</span><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(x.subtitle||"NextGen Sessions")+'</small></div></a>').join("")+'</div></div>';
+      statusNode.textContent=items.length?items.length+" catalogue items":"Loading catalogue";
       return;
     }
 

@@ -182,6 +182,7 @@ body.ngs-player-expanded{overflow:hidden}
               let i=-1;for(let j=0;j<tracks.length;j++){if(tracks[j].start<=t)i=j;else break;}
               if(i!==current){mark(i);title.textContent=i<0?data.title:tracks[i].title;artist.textContent=[data.artist,data.title].filter(Boolean).join(" · ");}
               const duration=event.target.getDuration();
+              if(session.library && (event.target.getPlayerState()===0 || Date.now()-(session.lastProgress||0)>=5000)){session.lastProgress=Date.now();session.library.savePlaybackProgress(data.id,t,duration,event.target.getPlayerState()===0);}
               paintProgress(t,duration);
               if(Number.isFinite(duration)&&duration>0&&session.reportedDuration!==duration){session.reportedDuration=duration;document.dispatchEvent(new CustomEvent("ngs:active-track",{detail:{id:data.id,start:tracks[current]?.start??null,duration}}));}
               if(duration>tracks[tracks.length-1].start)buttons[buttons.length-1].querySelector("small").textContent=format(duration-tracks[tracks.length-1].start);
@@ -199,6 +200,7 @@ body.ngs-player-expanded{overflow:hidden}
     if (!active) return;
     const previous = active;
     active = null;
+    if(previous.library&&previous.yt){try{previous.library.savePlaybackProgress(previous.id,previous.yt.getCurrentTime(),previous.yt.getDuration(),previous.yt.getPlayerState()===0);}catch{}}
     clearInterval(previous.timer);
     try{previous.yt?.destroy();}catch{}
     previous.panel.querySelector(".ngs-tracklist").hidden=true;
@@ -244,7 +246,8 @@ body.ngs-player-expanded{overflow:hidden}
     card.classList.add("ngs-is-playing");
     card.querySelector(".ngs-album-play")?.setAttribute("aria-pressed","true");
     active = {panel,card,trigger,id:data.id};
-    import('/listening-library.js').then(m=>m.recordListening({id:data.id,title:[data.artist,data.title].filter(Boolean).join(' — ')})).catch(()=>{});
+    const session=active;
+    import('/listening-library.js').then(m=>{if(active!==session)return;m.recordListening({id:data.id,title:[data.artist,data.title].filter(Boolean).join(' — ')});session.library=m;}).catch(()=>{});
     panel.hidden = false;
     document.body.classList.add("ngs-player-open");
     if(/album/i.test(data.kind)) attachTracks(active,data,frame);

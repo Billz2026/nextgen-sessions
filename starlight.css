@@ -18,3 +18,14 @@ body.ngs-starlight-paused .ngs-star,body.ngs-starlight-paused .ngs-starlight-int
 @media(max-width:679px){.ngs-starlight-global{opacity:.65}.ngs-starlight-interior{opacity:.85}}
 @media(prefers-reduced-motion:reduce){.ngs-star,.ngs-starlight-interior::after{animation:none;transform:none}}
 @media print{.ngs-starlight-global,.ngs-starlight-interior{display:none}}
+
+/* V4 shared public-page cinema: no layout or input interception. */
+body.ngs-starlight-v4{isolation:isolate}
+.ngs-v4-global,.ngs-v4-interior{pointer-events:none;overflow:hidden;contain:strict}
+.ngs-v4-global{position:fixed;inset:0;z-index:-1}
+.ngs-v4-interior{position:absolute;inset:0;z-index:-1;border-radius:inherit;mask-image:linear-gradient(90deg,#0005 0%,#0009 32%,#000 70%)}
+.ngs-v4-surface{isolation:isolate}
+.ngs-v4-position{position:relative}
+.ngs-v4-global canvas,.ngs-v4-interior canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+@media(max-width:679px){.ngs-v4-global{opacity:.85}.ngs-v4-interior{opacity:.8}}
+@media print{.ngs-v4-global,.ngs-v4-interior{display:none}}

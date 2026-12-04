@@ -590,11 +590,11 @@ body.ngs-searching #ngs-inline-search .site-search-hero{padding:10px 16px;backgr
 </div>
 <footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions<span class="home-footer-description">. Original music and independent artists.</span></div><div class="footer-links"><a href="#music-catalogue" data-dash-open="music-catalogue">Browse music</a><a href="/library/">My Library</a><a href="/about/">About</a><a href="/submit">Submissions</a><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/genres/">Genres</a><a href="/mixes/">Mixes</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer><nav class="dash-mobile" aria-label="Quick mobile navigation"><a href="/" aria-current="page"><span aria-hidden="true">⌂</span>Home</a><a href="#genres"><span aria-hidden="true">◈</span>Explore</a><a href="/albums/"><span aria-hidden="true">▣</span>Albums</a><button type="button" class="ngs-search-trigger"><span aria-hidden="true">⌕</span>Search</button></nav>
 <script src="/artists.js?v=20261124-six" defer></script><script src="/artist-images.js?v=20261013-arif-hd1" defer></script><script src="/site.js?v=catalogue-4e116ee30f" defer></script>
-<script src="/search.js?v=20261201-inline2" defer></script><script>(()=>{const home=document.getElementById("homeQuickSearch"),input=document.getElementById("siteSearchInput"),panel=document.getElementById("ngs-inline-search"),dashboard=document.getElementById("main-content");function update(){const active=!!home.value.trim();dashboard.hidden=active;panel.hidden=!active;if(!active)document.dispatchEvent(new Event("ngs-search-clear"));document.body.classList.toggle("ngs-searching",active);input.value=home.value;input.dispatchEvent(new Event("input",{bubbles:true}));}function clear(){home.value="";document.dispatchEvent(new Event("ngs-search-clear"));update();home.focus();}document.addEventListener("ngs-search-play",()=>{for(const frame of dashboard.querySelectorAll("iframe[src*=youtube]")){frame.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");}});home.addEventListener("input",update);home.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();clear();}else if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();update();panel.querySelector("[data-search-result]")?.focus();}});document.getElementById("ngs-clear-search").addEventListener("click",clear);document.addEventListener("click",e=>{const a=e.target.closest('.ngs-search-trigger,a[href="/search/"]');if(!a)return;if(!home.getClientRects().length){if(a.matches('a[href="/search/"]'))return;e.preventDefault();location.href="/search/";return;}e.preventDefault();e.stopImmediatePropagation();home.focus();},true);document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();e.stopImmediatePropagation();home.focus();}else if(e.key==="Escape"&&!panel.hidden){e.preventDefault();clear();}},true);document.getElementById("siteSearchForm").addEventListener("submit",e=>e.preventDefault());})();</script><!-- NGS cinematic starlight: V3: homepage-only, independent of catalogue/player -->
+<script src="/search.js?v=20261201-inline2" defer></script><script>(()=>{const home=document.getElementById("homeQuickSearch"),input=document.getElementById("siteSearchInput"),panel=document.getElementById("ngs-inline-search"),dashboard=document.getElementById("main-content");function update(){const active=!!home.value.trim();dashboard.hidden=active;panel.hidden=!active;if(!active)document.dispatchEvent(new Event("ngs-search-clear"));document.body.classList.toggle("ngs-searching",active);input.value=home.value;input.dispatchEvent(new Event("input",{bubbles:true}));}function clear(){home.value="";document.dispatchEvent(new Event("ngs-search-clear"));update();home.focus();}document.addEventListener("ngs-search-play",()=>{for(const frame of dashboard.querySelectorAll("iframe[src*=youtube]")){frame.contentWindow?.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");}});home.addEventListener("input",update);home.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();clear();}else if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();update();panel.querySelector("[data-search-result]")?.focus();}});document.getElementById("ngs-clear-search").addEventListener("click",clear);document.addEventListener("click",e=>{const a=e.target.closest('.ngs-search-trigger,a[href="/search/"]');if(!a)return;if(!home.getClientRects().length){if(a.matches('a[href="/search/"]'))return;e.preventDefault();location.href="/search/";return;}e.preventDefault();e.stopImmediatePropagation();home.focus();},true);document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();e.stopImmediatePropagation();home.focus();}else if(e.key==="Escape"&&!panel.hidden){e.preventDefault();clear();}},true);document.getElementById("siteSearchForm").addEventListener("submit",e=>e.preventDefault());})();</script><!-- NGS cinematic starlight: V4: homepage-only, independent of catalogue/player -->
 <style>
 body.ngs-cinematic-home > .ngs-starlight {opacity:1}
 .ngs-cinematic-home .home-feature-starlight {
-  mask-image:linear-gradient(90deg,#000 0%,#000 44%,#0009 60%,transparent 78%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 46%,#000a 62%,transparent 82%);
 }
 .ngs-cinematic-home .ngs-starlight canvas,
 .ngs-cinematic-home .home-feature-starlight canvas {
@@ -652,13 +652,13 @@ body.ngs-cinematic-home.ngs-searching > .ngs-starlight {opacity:.2}
     const dpr=Math.min(devicePixelRatio||1,1.5);
     f.w=w;f.h=h;f.canvas.width=Math.round(w*dpr);f.canvas.height=Math.round(h*dpr);
     f.ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=f.hero?(narrow.matches?55:Math.min(170,Math.max(120,Math.round(w*h/4200)))):(narrow.matches?65:150);
+    const count=f.hero?(narrow.matches?46:126):(narrow.matches?58:142);
     f.stars=Array.from({length:count},(_,i)=>{
-      const depth=i%13===0?3:i%7===0?2:i%3===0?1:0;
+      const depth=i< (narrow.matches?3:4)?3:i%11===0?2:i%3===0?1:0;
       return {x:f.hero?range(0,.74):rand(),y:f.hero?rand():range(.42,1),
-        depth,r:depth===3?range(2.1,3.0):depth===2?range(1.7,2.5):depth===1?range(1.0,1.65):range(.55,1.0),
-        alpha:depth===3?range(.65,.9):depth===2?range(.85,1):range(.48,.86),
-        phase:range(0,Math.PI*2),period:range(3.2,8.5),vx:range(1.2,4.0)*(1+depth*.35),vy:range(3.4,7.2)*(1+depth*.45)};
+        depth,r:depth===3?range(2.8,4.2):depth===2?range(1.5,2.2):depth===1?range(.75,1.4):range(.3,.75),
+        alpha:depth===3?range(.30,.48):depth===2?range(.85,1):depth===1?range(.45,.78):range(.18,.42),
+        phase:range(0,Math.PI*2),period:range(4.5,12),vx:depth===3?range(.6,1.5):range(1.2,3.5),vy:depth===3?range(.7,1.8):range(2.5,6.0)*(1+depth*.35)};
     });
   }
   function paint(f,t){
@@ -669,35 +669,41 @@ body.ngs-cinematic-home.ngs-searching > .ngs-starlight {opacity:.2}
     const breath=.5+.5*Math.sin(t*.36);
     function light(x,y,r,alpha){
       const g=ctx.createRadialGradient(x,y,0,x,y,r);
-      g.addColorStop(0,"rgba(207,155,77,"+alpha+")");
-      g.addColorStop(.35,"rgba(183,125,52,"+(alpha*.35)+")");
+      g.addColorStop(0,"rgba(231,193,127,"+alpha+")");
+      g.addColorStop(.35,"rgba(197,156,94,"+(alpha*.35)+")");
       g.addColorStop(1,"rgba(183,125,52,0)");
       ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
     }
     ctx.globalAlpha=1;
     if(hero){
-      light(w*(.18+.13*Math.sin(t*.19)),h*.13,Math.max(w*.36,h*.9),.12+.09*breath);
-      light(w*.48,h*.95,Math.max(w*.25,h*.8),.065+.035*(1-breath));
+      light(w*(.22+.07*Math.sin(t*.23)),h*.40,Math.max(w*.34,h*1.1),.18+.11*breath);
+      light(w*.12,h*.95,Math.max(w*.24,h*.8),.09+.05*(1-breath));
       // A restrained, feathered diagonal light sweep, not a hard beam.
-      const sweep=(.19+.23*Math.sin(t*.24))*w;
+      const sweep=(.27+.24*Math.sin(t*2*Math.PI/16))*w;
       const beam=ctx.createLinearGradient(sweep-w*.17,0,sweep+w*.17,h*.48);
       beam.addColorStop(0,"rgba(229,190,115,0)");
       beam.addColorStop(.44,"rgba(229,190,115,.018)");
-      beam.addColorStop(.5,"rgba(229,190,115,"+(.045+.035*breath)+")");
+      beam.addColorStop(.5,"rgba(229,190,115,"+(.065+.045*breath)+")");
       beam.addColorStop(.56,"rgba(229,190,115,.018)");
       beam.addColorStop(1,"rgba(229,190,115,0)");
       ctx.fillStyle=beam;ctx.fillRect(0,0,w,h);
     }else{
-      light(w*(.16+.1*Math.sin(t*.17)),h*.73,w*.37,.075+.045*breath);
-      light(w*(.87+.07*Math.cos(t*.14)),h*.86,w*.32,.07+.035*(1-breath));
+      light(w*(.12+.06*Math.sin(t*.22)),h*.64,w*.28,.14+.05*breath);
+      light(w*.52,h*.84,w*.26,.08+.035*(1-breath));
+      light(w*(.87+.05*Math.cos(t*.19)),h*.91,w*.30,.13+.04*(1-breath));
     }
     for(const s of stars){
       const x=wrap(s.x+t*s.vx/w)*w,y=wrap(s.y-t*s.vy/h)*h;
       const wave=(1+Math.sin(t*2*Math.PI/s.period+s.phase))/2;
       const edge=Math.min(1,y/18,(h-y)/18,x/12,(w-x)/12);
       const a=s.alpha*(.42+.58*wave)*Math.max(0,edge);
-      const radius=s.r*(s.depth===3?11:s.depth===2?7:4);
-      ctx.globalAlpha=a;ctx.drawImage(sprite,x-radius,y-radius,radius*2,radius*2);
+      const radius=s.r*(s.depth===3?12:s.depth===2?7:4);
+      ctx.globalAlpha=a;
+      if(s.depth===3){
+        const b=ctx.createRadialGradient(x,y,0,x,y,radius);
+        b.addColorStop(0,'rgba(249,218,156,.65)');b.addColorStop(.24,'rgba(226,184,114,.34)');b.addColorStop(.65,'rgba(204,157,83,.09)');b.addColorStop(1,'rgba(204,157,83,0)');
+        ctx.fillStyle=b;ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+      }else ctx.drawImage(sprite,x-radius,y-radius,radius*2,radius*2);
       if(s.depth!==3){ctx.fillStyle="#fff0cb";ctx.beginPath();ctx.arc(x,y,s.r*.76,0,Math.PI*2);ctx.fill();}
       if(s.depth===2 && wave>.72){
         ctx.globalAlpha=a*(wave-.72)/.28*.85;

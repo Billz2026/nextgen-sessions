@@ -5,6 +5,13 @@
   const hero = document.getElementById("latestVideoFrame");
   const releaseGrid = document.getElementById("releaseGrid");
   const albumGrid = document.querySelector(".ngs-album-grid");
+  // Keep player wiring immediate; fetch hidden shelves only when opened.
+  function whenShelfNeeded(grid,load){
+    const details=grid.closest("details");
+    if(!details||details.open){load();return;}
+    const onToggle=()=>{if(details.open){details.removeEventListener("toggle",onToggle);load();}};
+    details.addEventListener("toggle",onToggle);
+  }
   let active = null;
   let sharedPanel = null;
   const dockStyle = document.createElement("style");
@@ -325,7 +332,7 @@ body.ngs-player-expanded{overflow:hidden}
     if (hero) {
       // The full album archive is maintained by the existing catalogue workflow.
       // Append only newly published archive cards; keep the original shelf if offline.
-      fetch("/albums/", {cache:"no-store"}).then(r => {
+      whenShelfNeeded(albumGrid,()=>fetch("/albums/", {cache:"no-cache"}).then(r => {
         if (!r.ok) throw new Error("Album archive unavailable");
         return r.text();
       }).then(html => {
@@ -340,14 +347,14 @@ body.ngs-player-expanded{overflow:hidden}
           else albumGrid.append(document.importNode(card,true));
         }
         prepareAlbums();
-      }).catch(() => {});
+      }).catch(() => {}));
     }
   }
   if (hero) {
     const mixGrid = document.getElementById("ngsMixGrid");
     if (mixGrid) {
       wireReleaseGrid(mixGrid);
-      fetch("/mixes.json",{cache:"no-store"}).then(r => {
+      whenShelfNeeded(mixGrid,()=>fetch("/mixes.json",{cache:"no-cache"}).then(r => {
         if (!r.ok) throw new Error("Mix catalogue unavailable");
         return r.json();
       }).then(data => {
@@ -370,7 +377,7 @@ body.ngs-player-expanded{overflow:hidden}
         }
         prepareReleaseCards(mixGrid);
         mixGrid.hidden = !mixGrid.children.length;
-      }).catch(() => {});
+      }).catch(() => {}));
     }
   }
 })();

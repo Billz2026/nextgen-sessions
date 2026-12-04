@@ -112,6 +112,7 @@
       }
     }
     ctx.globalAlpha=1;
+    if(!hero)body.dataset.ngsCanvasPainted="1";
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
   function frame(now){

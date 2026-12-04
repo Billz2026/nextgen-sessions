@@ -313,6 +313,54 @@
       </a>`;
   }
 
+  // Personalise only the six-card shelf; the editorial hero and latest player remain unchanged.
+  function homeRecommendations(releases, data) {
+    const eligible = releases.filter(x => x.contentType === "full-release" && dedicatedReleasePath(x.url) && safeVideoId(x.id) && Number.isFinite(Date.parse(x.published)) && Date.parse(x.published) <= Date.now());
+    const byId = new Map(eligible.map(x => [x.id,x]));
+    const artists = new Map(), genres = new Map(), seen = new Set(), queued = new Set();
+    const norm = x => String(x || "").normalize("NFKC").trim().toLowerCase();
+    const add = (map,key,weight) => { if(key) map.set(key,(map.get(key)||0)+weight); };
+    for(const [key,weight] of [["recent",2],["favorites",4]]) {
+      const entries=Array.isArray(data?.[key])?data[key]:[];
+      const unique=new Set();
+      for(const [i,entry] of entries.slice(0,key==="recent"?30:100).entries()){
+        const id=entry?.id;if(unique.has(id))continue;unique.add(id);seen.add(id);
+        const item=byId.get(id);if(!item)continue;
+        const w=weight*(key==="recent"?1/(1+i/10):1);
+        add(artists,norm(item.artist),w);add(genres,norm(item.group),w);
+      }
+    }
+    for(const x of Array.isArray(data?.queue)?data.queue:[])queued.add(x?.id);
+    if(!artists.size&&!genres.size)return [];
+    const ranked=eligible.filter(x=>!seen.has(x.id)&&!queued.has(x.id)).map(x=>({...x,personalScore:3*(artists.get(norm(x.artist))||0)+(genres.get(norm(x.group))||0)})).filter(x=>x.personalScore>0).sort((a,b)=>b.personalScore-a.personalScore||Date.parse(b.published)-Date.parse(a.published)||a.id.localeCompare(b.id));
+    const selected=[],counts=new Map(),ids=new Set();
+    for(const x of ranked){const name=norm(x.artist);if(ids.has(x.id)||(counts.get(name)||0)>=2)continue;ids.add(x.id);counts.set(name,(counts.get(name)||0)+1);selected.push(x);if(selected.length===6)break;}
+    return selected;
+  }
+
+  function renderHomeShelf(releases, verifiedCatalogue) {
+    if(!releaseGrid)return;
+    const heading=document.getElementById("releases-title");
+    const toggle=document.getElementById("homeDiscoveryToggle");
+    const latest=releases.slice(0,6);
+    let recommended=[], preference="";
+    try {
+      const data=JSON.parse(localStorage.getItem("ngs-listening-library-v1")||"{}");
+      preference=localStorage.getItem("ngs-home-shelf-v1")||"";
+      if(verifiedCatalogue)recommended=homeRecommendations(verifiedCatalogue,data);
+    } catch {}
+    // Only switch modes if a complete shelf of genuinely relevant music is available.
+    const available=recommended.length===6;
+    let personal=available&&preference!=="latest";
+    function paint(){
+      if(heading)heading.textContent=personal?"For you":"Latest releases";
+      releaseGrid.innerHTML=(personal?recommended:latest).map(releaseCard).join("");
+      if(toggle){toggle.hidden=!available;toggle.textContent=personal?"Latest releases":"For you";toggle.setAttribute("aria-label",personal?"Show latest releases":"Show personalised recommendations");toggle.setAttribute("aria-pressed",String(personal));}
+    }
+    if(toggle)toggle.onclick=()=>{personal=!personal;try{localStorage.setItem("ngs-home-shelf-v1",personal?"personal":"latest");}catch{}paint();};
+    paint();
+  }
+
   function updateLatest(payload) {
     const releases = Array.isArray(payload?.releases) && payload.releases.length
       ? payload.releases
@@ -368,7 +416,7 @@
     if (latestStatus) latestStatus.textContent = "NextGen Sessions Original";
 
     const releaseOnly = releases.filter(item => item?.contentType === "full-release");
-    if (releaseGrid) releaseGrid.innerHTML = releaseOnly.slice(0, 6).map(releaseCard).join("");
+    renderHomeShelf(releaseOnly,payload?.verifiedCatalogue);
   }
 
   renderRoster("");
@@ -518,7 +566,7 @@
       .sort((a, b) => releaseTimestamp(b) - releaseTimestamp(a))[0] || FALLBACK_LATEST;
 
     try { window.localStorage.setItem("ngs-verified-latest-v1", JSON.stringify(latest)); } catch (_) {}
-    return { latest, releases };
+    return { latest, releases, verifiedCatalogue: cataloguePayload?.source === "curated-youtube-playlists" ? catalogueReleases : null };
   }
 
   async function fetchJson(url) {

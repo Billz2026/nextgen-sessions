@@ -6,5 +6,34 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
 
+# Artwork filenames may be reused when covers or portraits are corrected.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Catalogue data is mutable; permit conditional requests, require revalidation.
+/releases.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/albums.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/mixes.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/latest-feed.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/search-index.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/album-tracks.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/this-week.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/homepage-feature.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/scheduled-releases.json
+  Cache-Control: public, max-age=0, must-revalidate

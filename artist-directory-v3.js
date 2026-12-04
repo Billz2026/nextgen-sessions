@@ -64,6 +64,34 @@
     "pop": /\bpop\b/,
     "global": /punjabi|saraiki|south asian|arabic|afro|bhangra|qawwali/
   };
+  // Discovery is opt-in and local to this browser. No extra request on normal browsing.
+  const discover=document.createElement("button");
+  discover.type="button";discover.id="artistDiscover";discover.className="artist-reset";discover.textContent="Discover for me";discover.setAttribute("aria-pressed","false");
+  artistReset?.before(discover);
+  const notice=document.createElement("p");notice.setAttribute("role","status");notice.className="sr-only";discover.after(notice);
+  let discovery=false, discoveryRanks=null, cataloguePromise=null, generation=0;
+  const norm=value=>String(value||"").normalize("NFKC").trim().toLowerCase();
+  const credits=r=>new Set([norm(r.artist),...String(r.rawTitle||"").split(/\s[-–—]\s/)[0].split(/\s+(?:x|feat\.?|ft\.?|with)\s+|\s*&\s*/i).map(norm)].filter(Boolean));
+  function history(){try{const data=JSON.parse(localStorage.getItem("ngs-listening-library-v1")||"{}");return {recent:Array.isArray(data.recent)?data.recent:[],favorites:Array.isArray(data.favorites)?data.favorites:[]};}catch{return {recent:[],favorites:[]};}}
+  function rankDiscovery(releases,data){
+    const valid=releases.filter(r=>r.contentType==="full-release"&&/^[A-Za-z0-9_-]{11}$/.test(r.id)&&Number.isFinite(Date.parse(r.published))&&Date.parse(r.published)<=Date.now());
+    const byId=new Map(valid.map(r=>[r.id,r])), familiarity=new Set(), weights=new Map(), counts=new Map(), groups=new Map();
+    for(const release of valid){for(const name of credits(release)){counts.set(name,(counts.get(name)||0)+1);if(!groups.has(name))groups.set(name,new Set());groups.get(name).add(norm(release.group));}}
+    for(const [entries,weight] of [[data.recent,2],[data.favorites,4]]){for(const id of new Set(entries.map(x=>x?.id))){const release=byId.get(id);if(!release)continue;for(const name of credits(release))familiarity.add(name);const group=norm(release.group);weights.set(group,(weights.get(group)||0)+weight);}}
+    const day=Math.floor(Date.now()/86400000);
+    const rotation=name=>[...name].reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,day>>>0);
+    return new Map(artists.map(artist=>{const name=norm(artist.name),lanes=groups.get(name)||new Set();return {artist,known:familiarity.has(name),count:counts.get(name)||0,relevance:Math.max(0,...[...lanes].map(g=>weights.get(g)||0)),rotation:rotation(name)};}).filter(x=>x.count>0&&!x.known).sort((a,b)=>b.relevance-a.relevance||Number(Boolean(a.artist.featured))-Number(Boolean(b.artist.featured))||a.rotation-b.rotation||a.artist.name.localeCompare(b.artist.name)).map((x,i)=>[x.artist.slug,i]));
+  }
+  discover.addEventListener("click",async()=>{
+    const token=++generation;
+    if(discovery){discovery=false;discoveryRanks=null;discover.setAttribute("aria-pressed","false");discover.textContent="Discover for me";notice.textContent="All artists";renderRoster(artistSearch?.value);return;}
+    discovery=true;discover.setAttribute("aria-pressed","true");discover.textContent="Show all artists";notice.textContent="Finding artists";
+    try{
+      cataloguePromise ||= fetch("/releases.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Catalogue unavailable");return r.json();}).then(data=>{if(data.source!=="curated-youtube-playlists"||!Array.isArray(data.releases))throw Error("Invalid catalogue");return data.releases;}).catch(e=>{cataloguePromise=null;throw e;});
+      const releases=await cataloguePromise;if(token!==generation||!discovery)return;
+      discoveryRanks=rankDiscovery(releases,history());notice.textContent=discoveryRanks.size?"Explore artists you have not played or saved in this browser":"No undiscovered published artists remain";renderRoster(artistSearch?.value);
+    }catch{if(token!==generation)return;discovery=false;discoveryRanks=null;discover.setAttribute("aria-pressed","false");discover.textContent="Discover for me";notice.textContent="Discovery unavailable. Showing full roster.";renderRoster(artistSearch?.value);}
+  });
   let rosterPage=0;
   const rosterPagination=document.getElementById("rosterPagination");
   const rosterPrev=document.getElementById("rosterPrev");
@@ -84,7 +112,8 @@
     const pattern = artistGenrePatterns[selected];
     const filtered = artists
       .filter(artist => (!pattern || pattern.test(String(artist.genre || "").toLowerCase())) && (!term || [artist.name, artist.genre, artist.summary].join(" ").toLowerCase().includes(term)))
-      .sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
+      .filter(artist=>!discoveryRanks||discoveryRanks.has(artist.slug))
+      .sort((a, b) => discoveryRanks ? discoveryRanks.get(a.slug)-discoveryRanks.get(b.slug) : a.name.localeCompare(b.name, "en-GB"));
 
     if(!keepPage)rosterPage=0;
     const size=rosterPageSize(),pageCount=Math.max(1,Math.ceil(filtered.length/size));
@@ -97,7 +126,7 @@
       rosterNext.disabled=rosterPage>=pageCount-1;
       rosterPageStatus.textContent=filtered.length ? (start+1)+"–"+Math.min(start+visible.length,filtered.length)+" of "+filtered.length : "No artists";
     }
-    rosterGrid.innerHTML = filtered.length ? visible.map(rosterCard).join("") : '<p class="roster-empty">No matching artists. Try a different search or clear your filters.</p>';
+    rosterGrid.innerHTML = filtered.length ? visible.map(rosterCard).join("") : '<p class="roster-empty">No matching artists. Change your filters or show all artists.</p>';
     installImageFallbacks(rosterGrid);
     if (rosterCount) {
       rosterCount.textContent = "";

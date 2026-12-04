@@ -168,3 +168,21 @@ html body.ngs-genre-viewport main#main-content .genre-viewport-workspace>.genre-
 html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-hub-section :is(.genre-release-grid,.genre-artist-grid){grid-area:2/1!important;align-self:stretch!important;height:auto!important;min-height:0!important;max-height:none!important;grid-auto-rows:92px!important;grid-template-columns:repeat(var(--genre-columns,4),minmax(0,1fr))!important}
 html body.ngs-genre-viewport main#main-content .genre-viewport-panel>.genre-viewport-pager:not([hidden]){grid-area:2/1!important}
 }
+
+/* Final density pass: reserve room for two complete catalogue rows. */
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero{grid-template-columns:minmax(0,1fr) 248px!important;gap:8px!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;grid-template-rows:repeat(4,auto)!important;align-content:center!important;align-items:center!important;gap:3px 12px!important;padding:8px 14px!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-hub-copy>.genre-back{grid-area:1/1!important;font-size:10px!important;line-height:1.2!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-hub-copy>.eyebrow{grid-area:1/2!important;font-size:10px!important;line-height:1.2!important;margin:0!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-hub-copy>h1{grid-area:2/1/3/3!important;font-size:clamp(25px,2.2vw,34px)!important;line-height:1.08!important;margin:0!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-hub-copy>.hero-copy{grid-area:3/1/4/3!important;max-width:none!important;margin:0!important;font-size:12px!important;line-height:1.3!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-index-stats{grid-area:4/1!important;display:flex!important;gap:4px!important;margin:0!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-hero-actions{grid-area:4/2!important;display:flex!important;gap:5px!important;margin:0!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-stat{display:flex!important;align-items:baseline!important;gap:4px!important;min-width:0!important;padding:3px 6px!important}
+html body.ngs-genre-viewport .genre-hub-hero .genre-stat strong{font-size:15px!important;line-height:1.2!important}html body.ngs-genre-viewport .genre-hub-hero .genre-stat span{font-size:10px!important;line-height:1.2!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hero-media{width:218px!important;margin:6px!important;max-height:124px!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-hub-section :is(.genre-release-grid,.genre-artist-grid){grid-auto-rows:80px!important;gap:6px!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel :is(.genre-release-grid>.genre-release-card,.genre-artist-grid>.genre-artist-card){height:80px!important;min-height:80px!important;max-height:80px!important;box-sizing:border-box!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-artist-grid>.genre-artist-card{grid-template-rows:78px!important;grid-template-columns:74px minmax(0,1fr)!important}html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-artist-grid>.genre-artist-card img{height:78px!important;width:74px!important;max-height:78px!important}
+}

@@ -322,7 +322,8 @@ function renderHub(slug, lane, releases, artists, images) {
   const pagePath = path.join(root, "genres", slug, "index.html");
   if (!fs.existsSync(pagePath)) throw new Error(`Missing genre hub page: ${slug}`);
   let html = fs.readFileSync(pagePath, "utf8");
-  html=html.replace(/\/genre-viewport\.css\?v=[^"\s]+/g,"/genre-viewport.css?v=2027-master3").replace(/\/genre-viewport\.js\?v=[^"\s]+/g,"/genre-viewport.js?v=2027-master3");
+  html=html.replace(/\/genre-hubs\.js\?v=[^"\s]+/g,"/genre-hubs.js?v=2027-grammar4");
+  html=html.replace(/\/genre-viewport\.css\?v=[^"\s]+/g,"/genre-viewport.css?v=2027-master4").replace(/\/genre-viewport\.js\?v=[^"\s]+/g,"/genre-viewport.js?v=2027-master4");
   const laneItems = laneReleases(releases, lane);
   const lanePeople = laneArtists(artists, lane);
   if (!laneItems.length) throw new Error(`Genre hub ${slug} has no releases`);
@@ -384,7 +385,7 @@ function renderLanding(releases, artists, laneStats) {
   Object.entries(LANES).forEach(([slug], index) => {
     const stats = laneStats[slug];
     const countPattern = new RegExp(`(<span\\b[^>]*\\bdata-lane-count=["']${slug}["'][^>]*>)[\\s\\S]*?(<\\/span>)`, "i");
-    if (countPattern.test(html)) html = html.replace(countPattern, `$1${stats.releases} releases · ${stats.artists} artists$2`);
+    if (countPattern.test(html)) html = html.replace(countPattern, `$1${stats.releases} ${stats.releases===1?"release":"releases"} · ${stats.artists} ${stats.artists===1?"artist":"artists"}$2`);
     html = replaceLaneImage(html, slug, stats.latest, index === 0);
   });
 

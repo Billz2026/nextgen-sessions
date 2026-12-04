@@ -65,7 +65,7 @@
       const lanePeople = laneArtists(lane);
       const laneItems = catalogueLoaded ? laneReleases(releases, lane) : [];
       document.querySelectorAll(`[data-lane-count="${slug}"]`).forEach(node => {
-        node.textContent = catalogueLoaded ? `${laneItems.length} releases · ${lanePeople.length} artists` : `${lanePeople.length} artists`;
+        node.textContent = catalogueLoaded ? `${laneItems.length} ${laneItems.length===1?"release":"releases"} · ${lanePeople.length} ${lanePeople.length===1?"artist":"artists"}` : `${lanePeople.length} ${lanePeople.length===1?"artist":"artists"}`;
       });
       if (catalogueLoaded) {
         const image = document.querySelector(`[data-lane-image="${slug}"]`);

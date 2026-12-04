@@ -89,26 +89,33 @@ body.ngs-cinematic-home .site-header.ngs-nav-ready .nav .nav-cta:focus-visible {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 17% 27%, #daa65816, transparent 53%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 26%, #0008 46%, transparent 63%);
+  background:
+    radial-gradient(ellipse at 45% 21%, #dc9a4f18, transparent 24%),
+    radial-gradient(ellipse at 14% 25%, #f5cb8210, transparent 43%);
+  mask-image: linear-gradient(90deg, #000 0% 40%, #0009 54%, transparent 65%);
 }
 
 .ngs-cinematic-home :is(.ngs-starlight, .home-feature-starlight) .ngs-star {
-  width: calc(var(--size) * .68);
-  height: calc(var(--size) * .68);
-  opacity: calc(var(--base) * .52);
-  box-shadow: 0 0 5px #e6b76160;
-  animation: home-starlight-intro 4.6s ease-out var(--phase) both;
+  width: calc(var(--size) * .63);
+  height: calc(var(--size) * .63);
+  opacity: calc(var(--base) * .46);
+  box-shadow: 0 0 4px #e6b76148;
+  animation: none;
 }
 
-.ngs-cinematic-home :is(.ngs-starlight, .home-feature-starlight) .ngs-star--hero {
-  box-shadow: 0 0 4px #ffe2aa91, 0 0 10px #dca85542;
+.ngs-cinematic-home .home-feature-starlight .ngs-star--hero {
+  width: var(--size);
+  height: var(--size);
+  background: #ffe4ae;
+  opacity: .46;
+  box-shadow: 0 0 4px #ffd78fa0, 0 0 11px #dca85558;
+  animation: home-starlight-glint 3s ease-in-out var(--glint-delay) both;
 }
 
-@keyframes home-starlight-intro {
-  0% { opacity: calc(var(--base) * .28); transform: translateY(3px); }
-  42% { opacity: calc(var(--peak) * .72); }
-  100% { opacity: calc(var(--base) * .52); transform: none; }
+@keyframes home-starlight-glint {
+  0% { opacity: .32; transform: translateY(3px) scale(.8); }
+  40% { opacity: .86; transform: translateY(1px) scale(1.13); }
+  100% { opacity: .46; transform: none; }
 }
 
 body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
@@ -120,7 +127,7 @@ body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ngs-cinematic-home :is(.ngs-starlight, .home-feature-starlight) .ngs-star {
+  .ngs-cinematic-home .home-feature-starlight .ngs-star--hero {
     animation: none;
   }
 }

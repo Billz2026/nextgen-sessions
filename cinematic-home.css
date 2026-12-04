@@ -893,3 +893,13 @@ body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
     font-size: clamp(2rem, 6.3vw, 2.46rem);
   }
 }
+
+/* QA: keep the personalised shelf switch in the existing heading row. */
+.ngs-cinematic-home #homeDiscoveryToggle[hidden]{display:none!important}
+.ngs-cinematic-home .home-sections #releases .section-heading{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:nowrap}
+.ngs-cinematic-home #homeDiscoveryToggle{flex:none;min-height:0!important;padding:2px 6px!important;font-size:10px!important;line-height:1.2}
+@media (600px <= width <= 700px) and (580px <= height <= 660px){
+ .ngs-cinematic-home .home-feature{min-height:clamp(155px,calc(100dvh - 443px),410px)}
+ .ngs-cinematic-home .home-sections > #releases,.ngs-cinematic-home.ngs-dashboard-2027 .home-sections > .dash-album{padding-block:6px 5px}
+ .ngs-cinematic-home .home-sections > #genres{padding-block:2px 4px}
+}

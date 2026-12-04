@@ -82,6 +82,35 @@
     if (artistTotal) artistTotal.textContent = String(artists.length);
   }
 
+  function installJourney(page,lane,items){
+    const actions=page.querySelector(".genre-hero-actions");if(!actions||actions.querySelector("[data-genre-journey]"))return;
+    const valid=x=>/^[A-Za-z0-9_-]{11}$/.test(x?.id)&&Number.isFinite(Date.parse(x.published))&&Date.parse(x.published)<=Date.now();
+    const singles=items.filter(x=>valid(x)&&x.contentType==="full-release").sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
+    if(!singles.length)return;
+    const status=document.createElement("span");status.className="sr-only";status.setAttribute("role","status");
+    const button=(label,shuffle)=>{const b=document.createElement("button");b.type="button";b.className="button button-secondary";b.textContent=label;b.dataset.genreJourney=shuffle?"shuffle":"start";b.onclick=async()=>{
+      const buttons=[...actions.querySelectorAll("[data-genre-journey]")];buttons.forEach(x=>x.disabled=true);status.textContent="Building listening journey";
+      try{
+        const norm=x=>String(x||"").trim().toLowerCase();
+        const artistNames=new Set([...laneArtists(lane).map(x=>norm(x.name)),...singles.map(x=>norm(x.artist))]);
+        const collectionMap={"Dancehall":["dancehall"],"UK Rap & Grime":["uk-rap","grime"],"Hip-Hop & G-Funk":["hip-hop"],"Global Sounds":["bhangra"]};
+        async function load(url,key,source){try{const r=await fetch(url,{cache:"no-cache"});if(!r.ok)return [];const data=await r.json();return data.source===source&&Array.isArray(data[key])?data[key]:[];}catch{return [];}}
+        const [albums,mixes,library]=await Promise.all([load("/albums.json","albums","youtube-album-playlist"),load("/mixes.json","mixes","youtube-mix-archives-and-channel-uploads"),import("/listening-library.js?v=20261204-journey34")]);
+        const pool=[...singles];if(shuffle)for(let i=pool.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[pool[i],pool[k]]=[pool[k],pool[i]];}
+        const diverse=[],remaining=[],seen=new Set();for(const x of pool){const artist=norm(x.artist);if(!seen.has(artist)){seen.add(artist);diverse.push(x);}else remaining.push(x);}
+        const journey=[...diverse,...remaining].slice(0,12).map(x=>({id:x.id,title:x.artist+" — "+x.title}));
+        const album=albums.filter(x=>valid(x)&&artistNames.has(norm(x.artist))&&x.albumTitle).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published))[0];
+        const mix=mixes.filter(x=>valid(x)&&x.contentType==="long-mix"&&(collectionMap[lane.name]||[]).includes(x.collection)).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published))[0];
+        if(album)journey.push({id:album.id,title:album.artist+" — "+album.albumTitle+" (Full album)"});
+        if(mix)journey.push({id:mix.id,title:mix.title});
+        const result=library.appendJourney(journey);if(!result)throw Error("Storage unavailable");
+        if(!result.added){status.textContent="Already queued or queue full. Opening your queue.";location.href="/library/?view=queue";return;}
+        location.href="/library/?view=queue"+(result.wasEmpty?"&journey="+encodeURIComponent(result.firstId):"");
+      }catch{status.textContent="Unable to prepare journey. Please try again.";b.textContent="Try again";buttons.forEach(x=>x.disabled=false);}
+    };return b;};
+    actions.append(button("Start journey",false),button("Shuffle journey",true),status);
+  }
+
   function renderHub(releases, catalogueLoaded) {
     const page = document.querySelector("[data-genre-slug]");
     if (!page) return;
@@ -91,6 +120,7 @@
 
     const lanePeople = laneArtists(lane);
     const laneItems = catalogueLoaded ? laneReleases(releases, lane) : [];
+    if(catalogueLoaded)installJourney(page,lane,laneItems);
     const releaseCount = document.querySelector("[data-hub-release-count]");
     const artistCount = document.querySelector("[data-hub-artist-count]");
     if (releaseCount && catalogueLoaded) releaseCount.textContent = String(laneItems.length);
@@ -138,7 +168,7 @@
       const response = await fetch("/releases.json", { cache: "no-cache" });
       if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`);
       const payload = await response.json();
-      releases = Array.isArray(payload.releases) ? payload.releases : [];
+      releases = payload.source==="curated-youtube-playlists"&&Array.isArray(payload.releases) ? payload.releases : [];
       catalogueLoaded = releases.length > 0;
       if (!catalogueLoaded) throw new Error("Catalogue returned no releases");
     } catch (_error) {

@@ -75,7 +75,7 @@ function mount(){
  root.addEventListener("ngs-library-view",recommend);
  const paging={};let scheduled=false;
  for(const kind of ["recent","favorites","queue"]){const list=root.querySelector("[data-library-"+kind+"]");const pager=document.createElement("nav");pager.className="functional-pager library-pager";pager.setAttribute("aria-label",kind+" pages");const status=document.createElement("span");status.setAttribute("aria-live","polite");const state={list,pager,status,page:0,size:1};const prev=button("‹ Previous",()=>{state.page--;paginate(kind)}),next=button("Next ›",()=>{state.page++;paginate(kind)});Object.assign(state,{prev,next});pager.append(prev,status,next);list.after(pager);paging[kind]=state;}
- function paginate(kind){const p=paging[kind],rows=[...p.list.querySelectorAll(".library-item")];if(p.list.closest("[hidden]"))return;const compact=innerWidth>=1000&&innerHeight>=650;const old=p.size;const gap=parseFloat(getComputedStyle(p.list).rowGap)||5;// Measure all rows before deciding capacity, including previously hidden rows.
+ function paginate(kind){const p=paging[kind],rows=[...p.list.querySelectorAll(".library-item")];if(p.list.closest("[hidden]"))return;if(!player.hidden&&innerWidth>=1000&&innerHeight>=650){rows.forEach(e=>e.hidden=false);p.pager.hidden=true;p.page=0;return;}const compact=innerWidth>=1000&&innerHeight>=650;const old=p.size;const gap=parseFloat(getComputedStyle(p.list).rowGap)||5;// Measure all rows before deciding capacity, including previously hidden rows.
  rows.forEach(e=>e.hidden=false);
  p.pager.hidden=true;
  const heightWithoutPager=p.list.clientHeight;

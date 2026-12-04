@@ -220,6 +220,7 @@ body.ngs-cinematic-home.ngs-searching > main#main-content {
   flex-direction: row;
   align-items: center;
   text-align: left;
+  min-width: 44px;
   min-height: 44px;
   padding: 8px 0;
   background: transparent;

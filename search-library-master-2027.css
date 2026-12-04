@@ -301,3 +301,31 @@ html body.ngs-library-directory #listening-library .library-item>.library-action
  html body.ngs-library-directory #listening-library[data-cinema="true"] .library-item{gap:7px!important}
 }
 @media(max-width:999px){.ngs-library-directory .library-more summary{min-height:44px;display:flex;align-items:center}}
+
+/* V6 theatre: same live iframe, separate immersive viewport. */
+.ngs-library-directory .library-player-buttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ngs-library-directory .library-player-buttons [hidden]{display:none!important}
+.ngs-library-directory #listening-library[data-theatre]{position:fixed!important;inset:0!important;z-index:9000;display:flex!important;flex-direction:column;gap:0;box-sizing:border-box;padding:clamp(10px,2vw,28px);background:#080706;isolation:isolate;overflow:hidden}
+.ngs-library-directory #listening-library[data-theatre]::before{content:"";position:absolute;inset:0;background-image:var(--theatre-art,none);background-size:cover;background-position:center;filter:blur(55px);opacity:.20;pointer-events:none;z-index:-1}
+.ngs-library-directory #listening-library[data-theatre] .library-heading,.ngs-library-directory #listening-library[data-theatre] .library-discover,.ngs-library-directory #listening-library[data-theatre] .library-status{display:none!important}
+html body.ngs-library-directory #listening-library[data-theatre] .library-workspace{display:flex!important;flex:1 1 0!important;min-height:0!important;min-width:0;gap:12px!important;position:relative}
+html body.ngs-library-directory #listening-library[data-theatre] .library-player{display:flex!important;flex:1 1 0;min-width:0;min-height:0!important;container-type:normal;flex-direction:column;gap:10px!important;border:none;background:transparent!important;box-shadow:none;padding:0!important;overflow:hidden}
+html body.ngs-library-directory #listening-library[data-theatre] .library-player-controls{order:2;flex:none;display:flex;align-items:center;padding:8px 0!important;gap:10px;border-top:1px solid #aa8b5140}
+html body.ngs-library-directory #listening-library[data-theatre] .library-player-controls h2{font-size:clamp(17px,2vw,27px)!important}
+html body.ngs-library-directory #listening-library[data-theatre] .library-frame{order:1;flex:1 1 0!important;min-height:0!important;min-width:0;width:100%!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;display:grid;place-items:center;container-type:size;background:transparent!important;border:none;box-shadow:none}
+html body.ngs-library-directory #listening-library[data-theatre] .library-frame iframe{position:relative!important;inset:auto!important;width:min(100%,calc(100cqh * 16 / 9))!important;height:auto!important;max-height:100%;aspect-ratio:16/9;box-shadow:0 12px 50px #000b;border-radius:8px}
+html body.ngs-library-directory #listening-library[data-theatre] .library-grid,html body.ngs-library-directory #listening-library[data-theatre] .library-quick{display:none!important}
+html body.ngs-library-directory #listening-library[data-theatre][data-theatre-drawer="open"] .library-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;flex:0 0 clamp(300px,25vw,420px);min-height:0;overflow:hidden}
+html body.ngs-library-directory #listening-library[data-theatre][data-theatre-drawer="open"] .library-quick{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));order:0;flex:none;margin-bottom:8px}
+html body.ngs-library-directory #listening-library[data-theatre] .library-grid:not([data-view=queue]) [data-library-panel=queue]{display:none!important}
+html body.ngs-library-directory #listening-library[data-theatre] .library-list{overflow-y:auto!important;min-height:0!important}
+html body.ngs-library-directory #listening-library[data-theatre] .library-player-buttons .button{min-height:38px;border-color:#aa8b5170}
+html body.ngs-theatre-active{overflow:hidden!important}
+@media(max-width:999px){
+ html body.ngs-library-directory #listening-library[data-theatre] .library-workspace{flex-direction:column}
+ html body.ngs-library-directory #listening-library[data-theatre][data-theatre-drawer="open"] .library-grid{flex:0 1 42%;min-height:120px}
+ html body.ngs-library-directory #listening-library[data-theatre][data-theatre-drawer="open"] .library-quick{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html body.ngs-library-directory #listening-library[data-theatre] .library-quick button{padding:4px;min-height:36px;flex-direction:column;align-items:center;grid-column:auto}
+ html body.ngs-library-directory #listening-library[data-theatre] .library-quick b{font-size:10px}
+ html body.ngs-library-directory #listening-library[data-theatre] .library-quick small{display:none}
+}

@@ -25,7 +25,7 @@
   let latestPlayerLoaded = false;
 
   // HOMEPAGE:AUTO-FALLBACK:START
-  const FALLBACK_LATEST = {"id":"uDd_FzcRAzI","contentType":"full-release","title":"Keisha – Mi Nuh Follow Yuh","artist":"Keisha","trackTitle":"Mi Nuh Follow Yuh","group":"Dancehall","published":"2026-12-02T18:00:00Z","url":"/releases/keisha-mi-nuh-follow-yuh/"};
+  const FALLBACK_LATEST = {"id":"Lk7cumm8Kwc","contentType":"album","title":"Reeko – After Di Shots (Full Album)","artist":"Reeko","trackTitle":"After Di Shots","published":"2026-12-04T18:00:35Z","url":"/mixes/full-albums/"};
 
   const FALLBACK_RELEASES = [
     {"id":"uDd_FzcRAzI","contentType":"full-release","title":"Keisha – Mi Nuh Follow Yuh","artist":"Keisha","trackTitle":"Mi Nuh Follow Yuh","group":"Dancehall","published":"2026-12-02T18:00:00Z","url":"/releases/keisha-mi-nuh-follow-yuh/"},

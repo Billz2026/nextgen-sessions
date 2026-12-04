@@ -1,16 +1,16 @@
 {
   "source": "verified-youtube-channel-uploads",
   "policy": "full-length-standard-title-no-shorts",
-  "generatedAt": "2026-12-02T18:22:06.574540Z",
+  "generatedAt": "2026-12-04T18:47:03.432628Z",
   "latest": {
-    "id": "uDd_FzcRAzI",
-    "contentType": "full-release",
-    "artist": "Reeko x Keisha",
-    "title": "Mi Nuh Follow Yuh",
-    "rawTitle": "Reeko x Keisha - Mi Nuh Follow Yuh | Dancehall 2026 | NextGen Sessions",
-    "published": "2026-12-02T18:00:00Z",
-    "durationSeconds": 293,
-    "url": "/releases/",
+    "id": "Lk7cumm8Kwc",
+    "contentType": "album",
+    "artist": "Reeko",
+    "title": "After Di Shots (Full Album)",
+    "rawTitle": "Reeko - After Di Shots (Full Album) | Dancehall 2026 | NextGen Sessions",
+    "published": "2026-12-04T18:00:35Z",
+    "durationSeconds": 2407,
+    "url": "/mixes/full-albums/",
     "discoverySource": "youtube-channel-feed"
   }
 }

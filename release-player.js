@@ -92,7 +92,36 @@
     const share=document.createElement("button");share.type="button";share.className="button button-secondary";share.textContent="↗ Share";actions.append(share);
     share.onclick=async()=>{const url=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);status.textContent="Release link copied";}}catch(e){if(e.name!=="AbortError")status.textContent=url;}};
   }
-  fetch("/releases.json").then(r=>r.json()).then(data=>{const map=new Map((data.releases||[]).map(r=>[r.url,r]));for(const card of root.querySelectorAll(".release-related-card")){const item=map.get(card.getAttribute("href"));if(!item||!/^[A-Za-z0-9_-]{11}$/.test(item.id))continue;const img=document.createElement("img");img.alt="";img.loading="lazy";img.src="/api/release-image?id="+encodeURIComponent(item.id)+"&size=card";img.onerror=()=>{img.remove();card.classList.remove("has-art");};card.prepend(img);card.classList.add("has-art");}}).catch(()=>{});
+  function rankRelated(items,current,preferred=[],now=Date.now()){
+ const norm=v=>String(v||"").normalize("NFKC").trim().toLowerCase();
+ const valid=x=>x&&/^[A-Za-z0-9_-]{11}$/.test(x.id)&&/^\/releases\/[a-z0-9-]+\/$/.test(x.url)&&x.contentType==="full-release"&&Number.isFinite(Date.parse(x.published))&&Date.parse(x.published)<=now&&x.artist&&x.title&&x.group;
+ const credits=x=>new Set([norm(x.artist),...String(x.rawTitle||"").split(/\s[-–—]\s/)[0].split(/\s+(?:x|feat\.?|ft\.?|with)\s+|\s*&\s*/i).map(norm)].filter(Boolean));
+ const currentCredits=credits(current),shared=x=>[...credits(x)].some(a=>currentCredits.has(a));
+ const seenIds=new Set([current.id]),seenUrls=new Set([current.url]);
+ const candidates=items.filter(valid).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)||a.id.localeCompare(b.id)).filter(x=>{if(seenIds.has(x.id)||seenUrls.has(x.url))return false;seenIds.add(x.id);seenUrls.add(x.url);return true;});
+ const related=new Set(preferred.map(norm));
+ const same=candidates.filter(shared).sort((a,b)=>Number(norm(b.artist)===norm(current.artist))-Number(norm(a.artist)===norm(current.artist))||Date.parse(b.published)-Date.parse(a.published)).slice(0,3);
+ const peers=candidates.filter(x=>!shared(x)&&norm(x.group)===norm(current.group)).sort((a,b)=>Number(related.has(norm(b.artist)))-Number(related.has(norm(a.artist)))||Date.parse(b.published)-Date.parse(a.published));
+ const diverse=[],artists=new Set();for(const x of peers){const key=norm(x.artist);if(artists.has(key))continue;artists.add(key);diverse.push(x);if(diverse.length===3)break;}
+ return {same,diverse};
+}
+  fetch("/releases.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Catalogue unavailable");return r.json();}).then(data=>{
+    if(data.source!=="curated-youtube-playlists"||!Array.isArray(data.releases))return;
+    const current=data.releases.find(x=>x.id===player?.dataset.videoId);
+    if(current){
+      const preferred=[...root.querySelectorAll('[data-related-artists] .release-related-card strong')].map(el=>el.textContent);
+      const ranked=rankRelated(data.releases,current,preferred);
+      function fill(section,items,reason){
+        const grid=section?.querySelector(".release-related-grid");if(!grid)return;
+        if(!items.length){const a=document.createElement("a");a.className="release-related-card";a.href="/releases/";const title=document.createElement("strong");title.textContent="Explore all releases";a.append(title);grid.replaceChildren(a);return;}
+        const cards=items.map(item=>{const a=document.createElement("a");a.className="release-related-card";a.href=item.url;const label=document.createElement("span");label.textContent=reason(item);const title=document.createElement("strong");title.textContent=item.title;const artist=document.createElement("small");artist.textContent=item.artist;a.append(label,title,artist);return a;});
+        grid.replaceChildren(...cards);
+      }
+      fill(related,ranked.same,x=>x.artist.toLowerCase()===current.artist.toLowerCase()?"Same artist":"Shared artist credit");
+      const peerPanel=panels.find(x=>x.button.textContent==="Same genre")?.panel.querySelector(".release-related-subsection");
+      fill(peerPanel,ranked.diverse,x=>x.group);
+    }
+    const map=new Map(data.releases.map(r=>[r.url,r]));for(const card of root.querySelectorAll(".release-related-card")){const item=map.get(card.getAttribute("href"));if(!item||!/^[A-Za-z0-9_-]{11}$/.test(item.id))continue;const img=document.createElement("img");img.alt="";img.loading="lazy";img.src="/api/release-image?id="+encodeURIComponent(item.id)+"&size=card";img.onerror=()=>{img.remove();card.classList.remove("has-art");};card.prepend(img);card.classList.add("has-art");}}).catch(()=>{});
   const playLink=hero.querySelector('.button-row a[href*="youtube.com/watch"]');
   if(playLink){
     const play=document.createElement("button");

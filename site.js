@@ -524,7 +524,8 @@
   async function fetchJson(url) {
     const response = await fetch(url, {
       headers: { Accept: "application/json" },
-      cache: "no-store"
+      // Revalidate catalogue responses instead of discarding cached validators.
+      cache: "no-cache"
     });
     if (!response.ok) throw new Error(`${url} returned ${response.status}`);
     return response.json();

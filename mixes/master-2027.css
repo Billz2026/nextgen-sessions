@@ -63,3 +63,12 @@ html body.ngs-mixes-directory .site-header .dash-search-short{display:none}
 .ngs-mixes-directory .mix-card-copy .tag{display:inline-flex!important;justify-self:start;margin:0!important;padding:2px 6px!important;border:1px solid #aa8b514f;border-radius:4px;background:#1a160f!important}
 @media(min-width:1000px) and (min-height:650px){html body.ngs-mixes-directory #playlists .mix-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}html body.ngs-mixes-directory .mix-card-copy{padding:6px 9px!important;gap:3px!important;min-height:0!important}}
 @media(prefers-reduced-motion:reduce){.ngs-mixes-directory .mix-card-media img{transition:none!important;transform:none!important}}
+
+/* QA 3.7: fitted tablet shell with accessible internal overflow. */
+@media (min-width:680px) and (max-width:999px) and (min-height:480px){
+ html body.ngs-mixes-directory{height:100dvh;min-height:0;display:flex;flex-direction:column}
+ html body.ngs-mixes-directory>:is(.site-header,.site-footer){flex:none}
+ html body.ngs-mixes-directory main#main-content{box-sizing:border-box;flex:1 1 0;min-height:0;margin:0 auto;overflow:auto;overscroll-behavior:contain}
+ html body.ngs-mixes-directory .mix-category{flex:none}
+ html body.ngs-mixes-directory :is(#mashups,#playlists) .mix-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

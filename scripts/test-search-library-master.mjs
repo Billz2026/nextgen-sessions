@@ -30,5 +30,14 @@ await page.goto(origin+"/library/?view=favorites");await page.locator('[data-lib
 const row=page.locator('[data-library-favorites] [data-library-id="'+id+'"]');await row.getByRole("button",{name:"+ Queue",exact:true}).click();
 await page.locator('[data-library-tab="queue"]').click();await page.locator("[data-library-queue] .library-item").waitFor();await page.locator("[data-play-next]").click();await page.locator("[data-library-frame] iframe").waitFor();await fit();const lf=await page.locator(".library-frame").boundingBox();assert.ok(Math.abs(lf.width/lf.height-16/9)<.04);
 await page.locator("[data-close-player]").click();await page.locator('[data-library-tab="recent"]').click();await page.locator("[data-library-recent] .library-item").waitFor();assert.ok(await page.locator("[data-clear-queue]").isDisabled());await fit();
+// Realistic three-item history, then a long list that must paginate.
+await page.evaluate(()=>{const key="ngs-listening-library-v1",data=JSON.parse(localStorage.getItem(key)||"{}");data.recent=Array.from({length:3},(_,i)=>({id:"testTrack"+String(i).padStart(2,"0"),title:"Recent recording "+i,time:Date.now()-i}));localStorage.setItem(key,JSON.stringify(data));window.dispatchEvent(new StorageEvent("storage",{key}));});
+await page.waitForTimeout(150);
+if(viewport.width===1692)assert.equal(await page.locator("[data-library-recent] .library-item:visible").count(),3,"three recent recordings should fit");
+await page.evaluate(()=>{const key="ngs-listening-library-v1",data=JSON.parse(localStorage.getItem(key)||"{}");data.recent=Array.from({length:12},(_,i)=>({id:"testTrack"+String(i).padStart(2,"0"),title:"Recent recording "+i,time:Date.now()-i}));localStorage.setItem(key,JSON.stringify(data));window.dispatchEvent(new StorageEvent("storage",{key}));});
+await page.waitForTimeout(150);
+const recent=page.locator("[data-library-recent]");const next=page.locator('[aria-label="recent pages"] button').last();assert.ok(await next.isVisible());const first=await recent.locator(".library-item:visible").first().getAttribute("data-library-id");
+if(viewport.width>=1000){const g=await recent.evaluate(e=>({height:e.clientHeight,cards:[...e.querySelectorAll(".library-item:not([hidden])")].map(x=>x.getBoundingClientRect().bottom-e.getBoundingClientRect().top)}));console.log("LIBRARY GEOMETRY",viewport.width,JSON.stringify(g));assert.ok(g.cards.every(b=>b<=g.height+3),"recent cards clipped");}
+await next.click();assert.notEqual(await recent.locator(".library-item:visible").first().getAttribute("data-library-id"),first);
 await page.screenshot({path:"search-library-previews/library-"+viewport.width+".png",fullPage:true});passed++;console.log("PASS",viewport.width,"search and library");await page.close();
 }}finally{await browser.close()}console.log("Passed",passed,"/10");

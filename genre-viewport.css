@@ -139,3 +139,15 @@ html body.ngs-genre-viewport .genre-viewport-panel .genre-artist-grid>.genre-art
 /* Explicitly exclude hidden views from all desktop layout rules. */
 html body.ngs-genre-viewport main#main-content .genre-viewport-workspace>.genre-viewport-panel[hidden]{display:none!important}
 @media(min-width:1000px) and (min-height:650px){html body.ngs-genre-viewport main#main-content>.genre-hub-hero{height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important}html body.ngs-genre-viewport .genre-viewport-panel>.genre-hub-section .genre-release-grid,html body.ngs-genre-viewport .genre-viewport-panel>.genre-hub-section .genre-artist-grid{flex:1 1 0!important;min-height:0!important}html body.ngs-genre-viewport .genre-viewport-panel>.genre-viewport-pager[hidden]{display:none!important}}
+
+/* Decorative glow must not enlarge the hero scrollable area. */
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero::after{inset:0!important;height:auto!important;width:auto!important;background:radial-gradient(ellipse at 85% 85%,#b28b3015,transparent 65%)!important;pointer-events:none}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero::before{inset:0!important;filter:none!important}
+html body.ngs-genre-viewport .genre-hero-media::before{inset:0!important}
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero{grid-template-rows:auto!important;grid-auto-rows:auto!important;align-content:center!important;flex:0 0 auto!important;min-height:max-content!important;height:auto!important;max-height:none!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy{grid-area:1/1!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hero-media{grid-area:1/2!important;width:248px!important;max-width:calc(100% - 16px)!important;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;align-self:center!important;justify-self:center!important}
+html body.ngs-genre-viewport .genre-hub-copy .genre-hero-actions{min-height:0!important;max-width:100%!important}
+html body.ngs-genre-viewport .genre-hub-copy .genre-hero-actions .button{min-height:28px!important;padding:4px 8px!important;line-height:1.2!important}
+}

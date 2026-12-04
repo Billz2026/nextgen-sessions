@@ -1,0 +1,26 @@
+name: Search and library master browser QA
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search-library-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          npm install --no-save playwright@1.56.0
+          npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/search-library-qa.log 2>&1 &
+          trap 'kill $!' EXIT
+          node scripts/test-search-library-master.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-library-previews
+          path: search-library-previews/
+          if-no-files-found: warn

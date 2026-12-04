@@ -186,3 +186,21 @@ html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-hub-
 html body.ngs-genre-viewport main#main-content .genre-viewport-panel :is(.genre-release-grid>.genre-release-card,.genre-artist-grid>.genre-artist-card){height:80px!important;min-height:80px!important;max-height:80px!important;box-sizing:border-box!important}
 html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-artist-grid>.genre-artist-card{grid-template-rows:78px!important;grid-template-columns:74px minmax(0,1fr)!important}html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-artist-grid>.genre-artist-card img{height:78px!important;width:74px!important;max-height:78px!important}
 }
+
+/* Production parity: explicit placement and density independent of injected theme. */
+@media(min-width:1200px) and (min-height:650px){
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy{grid-template-columns:max-content minmax(0,1fr)!important;justify-items:start!important;align-items:center!important;gap:3px 12px!important;padding:7px 14px!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy>.genre-back{position:static!important;inset:auto!important;transform:none!important;grid-area:1/1!important;justify-self:start!important;text-align:left!important;width:auto!important;margin:0!important;padding:0!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy>.eyebrow{grid-area:1/2!important;justify-self:start!important;margin:0!important;padding:0!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy>.genre-index-stats{grid-area:4/1!important;justify-self:start!important;margin:0!important;min-height:0!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy>.genre-hero-actions{grid-area:4/2!important;justify-self:start!important;margin:0!important;min-height:0!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hub-copy>.genre-hero-actions>a.button{min-height:28px!important;padding:4px 8px!important;font-size:11px!important;line-height:1.2!important}
+html body.ngs-genre-viewport main#main-content>.genre-hub-hero>.genre-hero-media{width:205px!important;height:auto!important;max-height:116px!important;margin:5px!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .section-heading{margin:0 0 2px!important;gap:0!important;padding:0!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .section-heading .eyebrow{margin:0!important;line-height:1.1!important;font-size:10px!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .section-heading h2{margin:2px 0!important;font-size:19px!important;line-height:1.15!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .section-heading p{margin:0!important;font-size:11px!important;line-height:1.25!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-hub-section :is(.genre-release-grid,.genre-artist-grid){grid-auto-rows:74px!important;gap:6px!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel :is(.genre-release-grid>.genre-release-card,.genre-artist-grid>.genre-artist-card){height:74px!important;min-height:74px!important;max-height:74px!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-artist-grid>.genre-artist-card{grid-template-rows:72px!important;grid-template-columns:68px minmax(0,1fr)!important}html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-artist-grid>.genre-artist-card img{height:72px!important;width:68px!important;max-height:72px!important}
+}

@@ -167,3 +167,14 @@ html body.ngs-library-directory .library-section>p{margin:0!important;line-heigh
 html body.ngs-library-directory .library-list .library-item{min-height:50px!important;padding:3px 6px!important}
 html body.ngs-library-directory .library-list .library-thumb{max-height:40px!important}
 }
+
+/* Library 2.2: personal playlists, scoped to the library only. */
+body.ngs-library-directory .library-quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ngs-library-directory .library-playlists-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:#77613d #151515}
+.ngs-library-directory .library-playlist-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.ngs-library-directory .library-playlist-toolbar select{flex:1 1 160px;min-width:0;max-width:100%;padding:8px;border:1px solid #aa8b5166;border-radius:8px;background:#191612;color:#f5f0e7;font:inherit}
+.ngs-library-directory .library-playlist-toolbar .button{min-height:36px;font-size:12px;padding:5px 10px}
+.ngs-library-directory .library-playlist-item{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px;border:1px solid #aa8b514f;border-radius:8px;background:linear-gradient(115deg,#282219,#171716);flex:none}
+.ngs-library-directory .library-playlist-item strong{font-size:13px;overflow-wrap:anywhere;min-width:0}
+.ngs-library-directory .library-playlists-content>p{font-size:13px;color:#c9bda9}
+@media(max-width:640px){body.ngs-library-directory .library-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.ngs-library-directory .library-playlist-toolbar .button{min-height:44px}.ngs-library-directory .library-playlists-content{overflow:visible}}

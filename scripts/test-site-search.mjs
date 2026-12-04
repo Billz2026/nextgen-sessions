@@ -110,7 +110,7 @@ assert.ok(matches("Pop").some(item => item.type === "genre" && item.url === "/ge
 const rankingStart = client.indexOf("  function normalise(");
 const rankingEnd = client.indexOf("  function resultCard", rankingStart);
 assert.ok(rankingStart >= 0 && rankingEnd > rankingStart);
-const { scoreItem: rankScore } = new Function(client.slice(rankingStart, rankingEnd) + "\\nreturn {scoreItem};")();
+const { scoreItem: rankScore } = new Function(client.slice(rankingStart, rankingEnd) + "\nreturn {scoreItem};")();
 function ranked(query){return items.map(item=>({item,score:rankScore(item,query)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score);}
 assert.ok(ranked("Reko").slice(0,3).some(x=>x.item.url==="/artists/reeko/"), "ranking: Reko");
 assert.ok(ranked("Reeko we run").slice(0,3).some(x=>x.item.url==="/releases/reeko-we-run-dat/"), "ranking: Reeko we run");

@@ -51,6 +51,16 @@
   }
 
   ensureMobileNavigation();
+  // Public-page fallback: also works when HTML middleware is bypassed.
+  if (!/^\/ops(?:\/|$)/.test(location.pathname) && !document.body?.classList.contains("ngs-cinematic-home") && location.pathname !== "/" && location.pathname !== "/index.html") {
+    if (!document.querySelector('link[href^="/starlight.css"]')) {
+      const link=document.createElement("link");link.rel="stylesheet";link.href="/starlight.css?v=20261204-v42";document.head.append(link);
+    }
+    if (!document.querySelector('script[src^="/starlight.js"]')) {
+      const script=document.createElement("script");script.src="/starlight.js?v=20261204-v42";document.head.append(script);
+    }
+  }
+
 
   function safeSlug(value, fallback) {
     const slug = String(value || "")

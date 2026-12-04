@@ -204,3 +204,26 @@ body.ngs-library-directory .library-quick{grid-template-columns:repeat(5,minmax(
 .ngs-library-directory .library-quick button[aria-pressed=true]{box-shadow:inset 0 -2px #e5c478}
 @media(max-width:640px){.ngs-library-directory .library-quick button{min-height:48px;flex-direction:row;align-items:center}.ngs-library-directory .library-quick button:last-child{grid-column:1/-1}.ngs-library-directory .library-item .button{min-height:44px}.ngs-library-directory .library-modal{padding:18px}.ngs-library-directory .library-playlist-item{grid-template-columns:52px minmax(0,1fr)}.ngs-library-directory .library-playlist-item>.library-thumb{width:52px;height:44px}}
 @media(prefers-reduced-motion:reduce){.ngs-library-directory .library-quick button{transition:none}}
+
+/* Immersive library playback: prioritize the video, retain one useful side panel. */
+.ngs-library-directory .library-player:not([hidden]){background:radial-gradient(ellipse at 50% 40%,#30271b 0%,#11100e 65%);border-color:#aa8b5180}
+.ngs-library-directory .library-player-controls{flex:none}
+.ngs-library-directory .library-player-controls h2{color:#f5e8cb}
+.ngs-library-directory .library-player-controls .library-now-label{display:block;color:#e5c478;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.ngs-library-directory .library-frame{box-shadow:0 12px 32px #0008;border:1px solid #aa8b5140;box-sizing:border-box}
+@media(min-width:1000px) and (min-height:650px){
+ html body.ngs-library-directory #listening-library:has(.library-player:not([hidden])) .library-discover{display:none}
+ html body.ngs-library-directory #listening-library:has(.library-player:not([hidden])) .library-heading{grid-template-columns:minmax(0,1fr) auto;gap:2px!important;padding:6px 12px!important}
+ html body.ngs-library-directory #listening-library:has(.library-player:not([hidden])) .library-heading .eyebrow{display:none}
+ html body.ngs-library-directory #listening-library:has(.library-player:not([hidden])) .library-heading h1{font-size:25px!important}
+ html body.ngs-library-directory #listening-library:has(.library-player:not([hidden])) .library-inline-help{grid-row:1/3}
+ html body.ngs-library-directory .library-workspace:has(.library-player:not([hidden])){grid-template-columns:minmax(260px, .75fr) minmax(0,1.65fr)}
+ html body.ngs-library-directory .library-workspace:has(.library-player:not([hidden])) .library-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ html body.ngs-library-directory .library-workspace:has(.library-player:not([hidden])) .library-grid:not([data-view=queue]) [data-library-panel=queue]{display:none}
+ html body.ngs-library-directory .library-workspace:has(.library-player:not([hidden])) .library-list{overflow-y:auto!important}
+ html body.ngs-library-directory .library-player:not([hidden]){container-type:normal;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;padding:12px!important}
+ html body.ngs-library-directory .library-player:not([hidden]) .library-frame{width:100%;height:auto;min-height:0;flex:1 1 0;aspect-ratio:auto;margin:0}
+}
+@media(max-width:999px){
+ .ngs-library-directory .library-player:not([hidden]) .library-frame{width:100%;aspect-ratio:16/9}
+}

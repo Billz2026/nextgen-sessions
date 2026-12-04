@@ -190,19 +190,36 @@ function renderReleaseCard(release, inlineVideoId = "") {
         </article>`;
 }
 
+function similarArtists(profile, profileByName, published) {
+  const name = normalise(profile.name);
+  const ownAliases = new Set(aliasesFor(profile));
+  const editorial = new Set((profile.related || []).map(x => normalise(x.name)));
+  const credits = release => new Set([normalise(release.artist), ...String(release.rawTitle || "").split(/\s[-–—]\s/)[0].split(/\s+(?:x|feat\.?|ft\.?|with)\s+|\s*&\s*/i).map(normalise)].filter(Boolean));
+  const belongs = (release, aliases) => [...credits(release)].some(x => aliases.has(x));
+  const own = published.filter(r => belongs(r, ownAliases));
+  const groups = new Set(own.map(r => normalise(r.group)).filter(Boolean));
+  const candidates = [...profileByName.values()].filter(target => target !== profile && normalise(target.name) !== name && /^\/artists\/[a-z0-9-]+\/$/.test(target.path || "") && fs.existsSync(path.join(root, target.path.slice(1), "index.html")));
+  return candidates.map(target => {
+    const aliases = new Set(aliasesFor(target));
+    const releases = published.filter(r => belongs(r, aliases));
+    const shared = own.filter(r => belongs(r, aliases)).length;
+    const direct = editorial.has(normalise(target.name));
+    const reciprocal = (target.related || []).some(x => normalise(x.name) === name);
+    const genre = releases.some(r => groups.has(normalise(r.group))) || (normalise(profile.genre) !== "" && normalise(profile.genre) === normalise(target.genre));
+    const score = (shared ? 100 : 0) + (direct ? 50 : 0) + (reciprocal ? 20 : 0) + (genre ? 10 : 0);
+    return {target, score, reason: shared ? "Shared release credit" : direct || reciprocal ? "Editorial artist connection" : "Related genre"};
+  }).filter(x => x.score > 0).sort((a,b) => b.score-a.score || a.target.name.localeCompare(b.target.name,"en-GB")).slice(0,3);
+}
+
 function relatedProfile(profile, profileByName) {
-  const related = Array.isArray(profile.related) ? profile.related : [];
+  const published = catalogue.filter(r => r.contentType === "full-release" && Number.isFinite(Date.parse(r.published)) && Date.parse(r.published) <= Date.now());
+  const related = similarArtists(profile, profileByName, published);
   if (!related.length) return "";
-  const cards = related.map((item) => {
-    const target = profileByName.get(normalise(item.name));
-    const href = target?.path || `https://www.youtube.com/results?search_query=${encodeURIComponent(`NextGen Sessions ${item.name}`)}`;
-    const external = target?.path ? "" : ' target="_blank" rel="noopener"';
-    return `
-            <a class="related-card" href="${escapeHtml(href)}"${external}>
-              <strong>${escapeHtml(item.name)}</strong>
-              <span>${escapeHtml(item.genre || "NextGen Sessions artist")}</span>
-            </a>`;
-  }).join("");
+  const cards = related.map(({target,reason}) => `
+            <a class="related-card" href="${escapeHtml(target.path)}" title="${escapeHtml(reason)}">
+              <strong>${escapeHtml(target.name)}</strong>
+              <span>${escapeHtml(target.genre || "NextGen Sessions artist")} · ${escapeHtml(reason)}</span>
+            </a>`).join("");
   return `
         <aside class="profile-related">
           <h3>Related artists</h3>

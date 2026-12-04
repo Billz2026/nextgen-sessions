@@ -138,3 +138,13 @@ html body.ngs-mix-dashboard-ready .mix-selector-heading,html body.ngs-mix-dashbo
 html body.ngs-mix-dashboard-ready .mix-dashboard-panel:not([hidden]){flex:1 1 0;min-height:0;overflow:auto}
 html body.ngs-mix-dashboard-ready .mix-dashboard-panel[hidden]{display:none!important}
 }
+
+/* Restore header action sizing removed with legacy inline styles.
+   Measured failure: unbounded SVGs expanded header to 842px at desktop. */
+html body.ngs-mix-detail .site-header .ngs-header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+html body.ngs-mix-detail .site-header .ngs-header-actions :is(.dash-search,.ngs-library-access){display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-height:36px;padding:7px 10px;border:1px solid #aa8b5166;border-radius:8px;background:#211a11;color:#e5c478;text-decoration:none;white-space:nowrap;font-size:12px;font-weight:650;line-height:1.2}
+html body.ngs-mix-detail .site-header .ngs-header-actions svg{display:block;width:18px!important;height:18px!important;max-width:18px;max-height:18px;flex:0 0 18px}
+html body.ngs-mix-detail .site-header .dash-search-short{display:none}
+@media(min-width:1000px){html body.ngs-mix-detail .site-header .header-inner{height:68px;min-height:68px;gap:12px;flex-wrap:nowrap}html body.ngs-mix-detail .site-header .nav{gap:clamp(7px,.8vw,15px);font-size:12px}html body.ngs-mix-detail .site-header .brand{width:125px;flex:0 0 auto}html body.ngs-mix-detail .site-header .brand img{width:100%;height:auto}html body.ngs-mix-detail .site-header .dash-search>span{display:none}html body.ngs-mix-detail .site-header .nav-cta{display:none}}
+@media(max-width:999px){html body.ngs-mix-detail .site-header .ngs-header-actions .dash-search>span{display:none}}
+@media(max-width:480px){html body.ngs-mix-detail .site-header .ngs-header-actions{gap:4px}html body.ngs-mix-detail .site-header .ngs-header-actions :is(.dash-search,.ngs-library-access){padding:6px;min-height:34px}html body.ngs-mix-detail .site-header .ngs-library-access>span{display:none}}

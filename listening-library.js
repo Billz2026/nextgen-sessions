@@ -25,6 +25,14 @@ function libraryPlayerAPI(){
 }
 export function isFavourite(id){return validId(id)&&read().favorites.some(x=>x.id===id);}
 export function toggleFavourite(item){if(!validId(item?.id))return null;const data=read();const saved=data.favorites.some(x=>x.id===item.id);data.favorites=saved?data.favorites.filter(x=>x.id!==item.id):[{id:item.id,title:String(item.title||"NextGen Sessions album").slice(0,180),time:Date.now()},...data.favorites].slice(0,100);return write(data)?!saved:null;}
+// Append journeys without replacing any existing queue entries.
+export function appendJourney(items){
+ if(!Array.isArray(items))return null;
+ const data=read(), wasEmpty=!data.queue.length, seen=new Set(data.queue.map(x=>x.id));let added=0;
+ for(const x of items){if(data.queue.length>=100)break;if(!validId(x?.id)||seen.has(x.id))continue;seen.add(x.id);data.queue.push({id:x.id,title:String(x.title||"NextGen Sessions release").slice(0,180)});added++;}
+ if(!added)return {added:0,wasEmpty,firstId:null};
+ return write(data)?{added,wasEmpty,firstId:data.queue[0].id}:null;
+}
 function mount(){
  const root=document.getElementById("listening-library");if(!root)return;
  const message=root.querySelector("[data-library-status]");
@@ -108,6 +116,9 @@ if(old!==p.size)p.page=Math.floor(p.page*old/p.size);const pages=Math.max(1,Math
  root.querySelector("[data-play-next]").addEventListener("click",()=>advanceQueue());
  root.querySelector("[data-close-player]").addEventListener("click",()=>{stopTracking();player.querySelector("[data-library-frame]").replaceChildren();player.hidden=true;theatre(false);root.style.removeProperty("--theatre-art");delete root.dataset.cinema;render();schedule();message.textContent="Player closed.";});
  for(const [kind,selector,label] of [["recent","recent","Listening history"],["favorites","favorites","Favourites"],["queue","queue","Queue"]])root.querySelector("[data-clear-"+selector+"]").addEventListener("click",async()=>{if(!read()[kind].length)return;if(!await libraryDialog({title:"Clear "+label.toLowerCase()+"?",description:"This removes the saved "+label.toLowerCase()+" on this browser only.",action:"Clear",danger:true}))return;const data=read();data[kind]=[];commit(data,label+" cleared.");});
- render();window.addEventListener("storage",e=>{if(e.key===KEY||e.key===PLAYLIST_KEY||e.key===null)render();});
+ render();
+ const journey=new URLSearchParams(location.search).get("journey");
+ if(validId(journey)&&read().queue[0]?.id===journey){const url=new URL(location.href);url.searchParams.delete("journey");history.replaceState(null,"",url);advanceQueue();}
+ window.addEventListener("storage",e=>{if(e.key===KEY||e.key===PLAYLIST_KEY||e.key===null)render();});
 }
 mount();

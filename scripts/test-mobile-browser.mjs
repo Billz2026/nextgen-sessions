@@ -87,7 +87,21 @@ try {
       const box = await tile.boundingBox();
       assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
     }
-    if (viewport.width >= 1000) { const layout = await page.evaluate(() => ({height:innerHeight,scrollHeight:document.documentElement.scrollHeight,footerBottom:document.querySelector(".site-footer").getBoundingClientRect().bottom,sections:[...document.querySelectorAll(".site-header,main > .hero,main > #genres,.site-footer")].map(el=>({name:el.className || el.id,height:el.getBoundingClientRect().height,top:el.getBoundingClientRect().top}))})); assert.ok(layout.scrollHeight <= layout.height + 2 && layout.footerBottom <= layout.height + 2, viewport.label + ": complete dashboard must fit without clipping " + JSON.stringify(layout)); }
+    const hero = page.locator("#home-feature");
+    const featurePlay = hero.locator("#home-feature-play");
+    const heroBounds = await hero.boundingBox();
+    const playBounds = await featurePlay.boundingBox();
+    assert.ok(heroBounds && heroBounds.width >= viewport.width - 2, viewport.label + ": cinematic art spans the viewport");
+    assert.ok(playBounds && playBounds.y + playBounds.height <= viewport.height, viewport.label + ": primary play is visible on the first screen");
+    await page.waitForFunction(() => document.getElementById("home-feature-art").naturalWidth > 200);
+    assert.ok(await page.locator("#releases").isVisible(), "Latest releases are visible independently of the hero");
+    const featuredId = await hero.getAttribute("data-video-id");
+    await featurePlay.click();
+    const featureDock = page.locator(".ngs-docked-player:not([hidden])");
+    await featureDock.locator("iframe").waitFor({state:"attached"});
+    assert.ok((await featureDock.locator("iframe").getAttribute("src")).includes(featuredId), "Hero must play the pinned release");
+    await featureDock.locator(".ngs-shelf-close").click();
+    assert.ok(await featurePlay.evaluate(el => document.activeElement === el), "Closing the player restores focus");
     await page.waitForFunction(()=>!!window.NGS_METRICS);
     assert.equal(await page.locator("[data-ngs-conversion]").count(),0,"Homepage must not inject oversized conversion panel");
     assert.equal(await page.locator("#dash-social-title").textContent(),"CONNECT WITH NEXTGEN SESSIONS");
@@ -95,7 +109,6 @@ try {
     assert.equal(await social.count(),3);
     for(const link of await social.all()){const bounds=await link.boundingBox();assert.ok(bounds&&bounds.height>=44&&bounds.width>=44,"Social touch target");assert.equal(await link.getAttribute("target"),"_blank");}
     assert.deepEqual(await social.evaluateAll(links=>links.map(a=>a.href)),["https://www.youtube.com/@NextGenSessions?sub_confirmation=1","https://www.tiktok.com/@nextgensessions","https://www.instagram.com/next.gensessions/"]);
-    if(viewport.width>=680){const fit=await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,social:document.querySelector(".dash-social").getBoundingClientRect().bottom,panel:document.querySelector(".dash-quick").getBoundingClientRect().bottom,footer:document.querySelector(".site-footer").getBoundingClientRect().bottom}));assert.ok(fit.scroll<=fit.height+2&&fit.footer<=fit.height+2&&fit.social<=fit.panel+1,viewport.label+": dashboard/social fit "+JSON.stringify(fit));}
     await capture(page, viewport, "homepage");
     const spotlightId=await page.locator("#dashAlbumSpotlight [data-album-id]").getAttribute("data-album-id");
     await page.locator("#dashAlbumSpotlight .ngs-album-link").click();
@@ -109,10 +122,6 @@ try {
     // fallback separately; primary discovery uses the visible directory tiles.
     const catalogueLinks=await page.locator(".dash-tile").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href")));
     for(const href of ["/artists/","/releases/","/albums/","/mixes/"])assert.ok(catalogueLinks.includes(href),"Missing primary catalogue tile: "+href);
-    assert.ok(await page.locator("#latestArtist").isVisible());
-    const hero=await page.locator("main > .hero").boundingBox();
-    const player=await page.locator("#latestVideoFrame").boundingBox();
-    assert.ok(hero&&player&&Math.abs(player.width/player.height-16/9)<.03,"Latest player aspect ratio");
     await page.goto(site+"/#music-catalogue",{waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>document.getElementById("music-catalogue")?.open);
     const albumShelf=page.locator("#music-catalogue [data-ngs-albums]");

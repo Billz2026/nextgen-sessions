@@ -35,6 +35,12 @@ The generated `releases.json` is the single public release authority for the arc
 
 Every catalogue item gets a stable `/releases/{artist}-{track}/` page with canonical metadata, structured data, artist links, YouTube embed and related releases. `scripts/render-releases.py` also writes the same releases directly into `/releases/index.html`, so search crawlers and visitors without JavaScript can read the catalogue.
 
+## Homepage feature
+
+Edit `homepage-feature.json` to select the homepage campaign. Set `type` to `single`, `album` or `mix`. Select a public entry by its catalogue `id`, or by its exact `title` and optional `artist`. The hero waits for the selected entry's publication date and public catalogue entry. While it waits, the playable feature in `index.html` is shown.
+
+For a custom hero image, set `artwork` to a versioned path under `/assets/`. Use a wide image with the subject on the right, and add `artistPath` and `genre` when needed. The album spotlight skips an album already featured in the hero. Latest Releases keeps its regular catalogue refresh.
+
 ## New This Week release system
 
 Future release metadata is entered once in `scheduled-releases.json` only when pre-release website awareness is required. The schedule uses a local clock time plus IANA timezone such as `Europe/London`; UTC and daylight-saving conversion are derived automatically.

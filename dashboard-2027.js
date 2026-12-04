@@ -6,8 +6,9 @@
   if (!spot || !shelf || !catalogue) return;
   const idOK = id => /^[A-Za-z0-9_-]{11}$/.test(id || "");
   let featuredId = "";
+  let heroAlbumId = "";
   function sync() {
-    const card = shelf.querySelector("[data-album-id]");
+    const card = [...shelf.querySelectorAll("[data-album-id]")].find(item => item.dataset.albumId !== heroAlbumId);
     if (!card || !idOK(card.dataset.albumId)) return;
     if (featuredId === card.dataset.albumId) return;
     featuredId = card.dataset.albumId;
@@ -23,6 +24,16 @@
     if (art) { art.href="/albums/view/?id="+featuredId; art.setAttribute("aria-label", "View album: " + (clone.querySelector("h3")?.textContent || "Album")); }
     const title=clone.querySelector("h3");if(title){const view=document.createElement("a");view.href="/albums/view/?id="+featuredId;view.textContent=title.textContent;view.style.color="inherit";view.style.textDecoration="none";title.replaceChildren(view);}
     clone.querySelector(".ngs-album-play")?.remove();
+    if (link) {
+      const actions = document.createElement("div");
+      actions.className = "home-spotlight-actions";
+      const tracklist = document.createElement("a");
+      tracklist.className = "home-spotlight-tracklist";
+      tracklist.href = "/albums/view/?id=" + featuredId;
+      tracklist.textContent = "View tracklist";
+      link.before(actions);
+      actions.append(link, tracklist);
+    }
     const image = clone.querySelector("img");
     if (image) {
       image.loading = "eager";
@@ -36,6 +47,10 @@
     spot.replaceChildren(clone);
     if (image) spot.closest(".dash-album").style.setProperty("--dash-album-art", `url("${image.src.replace(/["\\]/g, "")}")`);
   }
+  document.addEventListener("ngs:homepage-feature", event => {
+    heroAlbumId = event.detail.albumId;
+    sync();
+  });
   sync();
   new MutationObserver(sync).observe(shelf, {childList:true});
   spot.addEventListener("click", e => {
@@ -57,7 +72,7 @@
     const id = location.hash.slice(1);
     if (id === "about" || id === "about-nextgen") { location.replace("/about/"); return; }
     if (id === "music-catalogue") { const panel = document.getElementById(id); if (panel) { panel.open = true; panel.scrollIntoView(); } }
-    if (["releases","featured-artists","mixes","ngs-albums-title"].includes(id)) {
+    if (["latestVideoFrame","featured-artists","mixes","ngs-albums-title"].includes(id)) {
       catalogue.open = true;
       document.getElementById(id)?.scrollIntoView();
     }

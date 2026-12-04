@@ -156,5 +156,15 @@ html body.ngs-genre-viewport .genre-hub-copy .genre-hero-actions .button{min-hei
 @media(min-width:1000px) and (min-height:650px){
 html body.ngs-genre-viewport .genre-viewport-panel:not([hidden]):has(>.genre-hub-section :is(.genre-release-grid,.genre-artist-grid)){grid-template-rows:minmax(0,1fr) 36px!important;gap:6px!important}
 html body.ngs-genre-viewport .genre-viewport-panel>.genre-hub-section:has(:is(.genre-release-grid,.genre-artist-grid)){box-sizing:border-box!important;max-height:100%!important;padding-bottom:0!important}
-html body.ngs-genre-viewport .genre-viewport-panel :is(.genre-release-grid,.genre-artist-grid){box-sizing:border-box!important;height:0!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;flex:1 1 0px!important;grid-auto-rows:92px!important;align-content:start!important}
+html body.ngs-genre-viewport .genre-viewport-panel :is(.genre-release-grid,.genre-artist-grid){box-sizing:border-box!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;flex:1 1 0px!important;grid-auto-rows:92px!important;align-content:start!important}
+}
+
+/* Explicit desktop sizing chain; remove legacy grid-area and flex constraints. */
+@media(min-width:1000px) and (min-height:650px){
+html body.ngs-genre-viewport main#main-content{flex:1 1 0px!important;min-height:0!important;height:auto!important;max-height:none!important}
+html body.ngs-genre-viewport main#main-content>.genre-viewport-workspace{display:flex!important;flex:1 1 0px!important;height:auto!important;min-height:0!important;max-height:none!important;align-items:stretch!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-workspace>.genre-viewport-panel:not([hidden]):has(:is(.genre-release-grid,.genre-artist-grid)){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 36px!important;flex:1 1 0px!important;height:auto!important;max-height:none!important;min-height:0!important;align-items:stretch!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-workspace>.genre-viewport-panel:not([hidden])>.genre-hub-section:has(:is(.genre-release-grid,.genre-artist-grid)){display:grid!important;grid-area:1/1!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;grid-auto-rows:auto!important;align-content:stretch!important;align-items:stretch!important;height:auto!important;max-height:none!important;min-height:0!important;gap:6px!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel .genre-hub-section :is(.genre-release-grid,.genre-artist-grid){grid-area:2/1!important;align-self:stretch!important;height:auto!important;min-height:0!important;max-height:none!important;grid-auto-rows:92px!important;grid-template-columns:repeat(var(--genre-columns,4),minmax(0,1fr))!important}
+html body.ngs-genre-viewport main#main-content .genre-viewport-panel>.genre-viewport-pager:not([hidden]){grid-area:2/1!important}
 }

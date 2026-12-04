@@ -18,6 +18,8 @@
   };
 
   let items = [];
+  let loadState = "idle", cataloguePromise = null;
+  const inlineHome = page.id === "ngs-inline-search";
   let activeFilter = "all";
   let activeResultIndex = -1;
   let library=null; const valid=id=>/^[A-Za-z0-9_-]{11}$/.test(id||""); let playingId="";
@@ -123,6 +125,10 @@
   window.addEventListener("resize",()=>render(),{passive:true});
   function render() {
     const query = input.value.trim();
+    if(inlineHome && page.hidden) return;
+    if(loadState === "idle"){ loadCatalogue(); return; }
+    if(loadState === "loading"){statusNode.textContent="Loading catalogue…";pager.hidden=true;return;}
+    if(loadState === "error")return;
     activeResultIndex = -1;
     if(query!==lastQuery||activeFilter!==lastFilter){resultPage=0;lastQuery=query;lastFilter=activeFilter;}
     if (!query) {
@@ -229,7 +235,10 @@
   const initialQuery = new URLSearchParams(window.location.search).get("q") || "";
   input.value = initialQuery;
 
-  Promise.all([fetch("/search-index.json").then(r=>{if(!r.ok)throw Error("index");return r.json();}),...["albums","mixes","releases"].map(n=>fetch("/"+n+".json").then(r=>r.ok?r.json():{}).catch(()=>({})))])
+  function loadCatalogue(){
+    if(cataloguePromise)return cataloguePromise;
+    loadState="loading";statusNode.textContent="Loading catalogue…";
+    cataloguePromise=Promise.all([fetch("/search-index.json").then(r=>{if(!r.ok)throw Error("index");return r.json();}),...["albums","mixes","releases"].map(n=>fetch("/"+n+".json").then(r=>r.ok?r.json():{}).catch(()=>({})))])
     .then(([payload,a,m,r]) => {
       const paths={grime:"grime-mashup-series-1","hip-hop":"hip-hop-mashup-series-1","uk-rap":"uk-rap-mashup-series-1",dancehall:"dancehall-mashups",summer:"sound-of-summer",bhangra:"desi-mixes",other:"special-mixes"};
       const art=id=>"/api/release-image?id="+encodeURIComponent(id)+"&size=card";
@@ -238,11 +247,20 @@
       items.push(...(a.albums||[]).map(x=>({type:"album",videoId:x.id,title:x.albumTitle,subtitle:x.artist,url:"/albums/view/?id="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published})));
       items.push(...(m.mixes||[]).filter(x=>paths[x.collection]).map(x=>({type:"mix",videoId:x.id,title:x.title,subtitle:"Full-length mix",url:"/mixes/"+paths[x.collection]+"/?mix="+encodeURIComponent(x.id),thumbnail:art(x.id),date:x.published,keywords:[x.name,x.collection]})));
 
+      loadState="ready";
       render();
       if (initialQuery && !input.closest("[hidden]")) input.focus();
     })
     .catch(() => {
+      loadState="error";
       statusNode.textContent = "Search is temporarily unavailable";
       resultsNode.innerHTML = '<p class="site-search-empty">The catalogue search index could not be loaded. Browse <a href="/artists/">artists</a>, <a href="/releases/">releases</a>, <a href="/genres/">genres</a> or <a href="/mixes/">mixes</a> directly.</p>';
     });
+    return cataloguePromise;
+  }
+  if(inlineHome){
+    const quick=document.getElementById("homeQuickSearch");
+    quick?.addEventListener("focus",loadCatalogue,{once:true});
+    if(!page.hidden||quick?.value.trim())loadCatalogue();
+  }else loadCatalogue();
 })();

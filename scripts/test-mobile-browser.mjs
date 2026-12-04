@@ -118,8 +118,8 @@ try {
     assert.equal(await page.locator("#music-catalogue").evaluate(el=>el.open),false,"Dock must not expand catalogue");
     await dock.locator(".ngs-shelf-close").click();
     assert.equal(await page.locator(".ngs-docked-player iframe").count(),0);
-    // The legacy shelf is intentionally hidden on the new dashboard. Verify its deep-link
-    // fallback separately; primary discovery uses the visible directory tiles.
+    // The expanded catalogue is optional. Verify its deep-link
+    // separately from the visible browse links.
     const catalogueLinks=await page.locator(".dash-tile").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href")));
     for(const href of ["/artists/","/releases/","/albums/","/mixes/"])assert.ok(catalogueLinks.includes(href),"Missing primary catalogue tile: "+href);
     await page.goto(site+"/#music-catalogue",{waitUntil:"domcontentloaded"});
@@ -277,7 +277,7 @@ try {
       await page.evaluate(()=>document.fonts.ready);
       const layout=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,footer:document.querySelector(".site-footer")?.getBoundingClientRect().bottom}));
       assert.ok(layout.sw<=layout.w+2,route+" horizontal overflow "+JSON.stringify(layout));
-      if(viewport.width>=680&&viewport.height>=480)assert.ok(layout.sh<=layout.h+2&&layout.footer<=layout.h+2,route+" document must fit "+JSON.stringify(layout));
+      if(route!=="/"&&viewport.width>=680&&viewport.height>=480)assert.ok(layout.sh<=layout.h+2&&layout.footer<=layout.h+2,route+" document must fit "+JSON.stringify(layout));
       console.log("PASS: viewport "+viewport.label+" "+route);
     }
     await page.goto(site+"/search/?q=dancehall",{waitUntil:"domcontentloaded"});

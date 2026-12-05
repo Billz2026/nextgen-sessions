@@ -903,3 +903,30 @@ body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
  .ngs-cinematic-home .home-sections > #releases,.ngs-cinematic-home.ngs-dashboard-2027 .home-sections > .dash-album{padding-block:6px 5px}
  .ngs-cinematic-home .home-sections > #genres{padding-block:2px 4px}
 }
+
+/* Folded phone homepage: preserve readable labels and compact, accessible cards. */
+@media(max-width:599px){
+ html body.ngs-cinematic-home .home-browse .dash-tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(54px,auto);gap:8px}
+ html body.ngs-cinematic-home .home-browse .dash-tile{display:flex;flex-direction:row;justify-content:center;align-items:center;width:100%;min-width:0;min-height:54px;height:auto;padding:8px 4px;box-sizing:border-box;border:1px solid #aa8b514f;border-radius:8px;background:#191614;text-align:center}
+ html body.ngs-cinematic-home .home-browse .dash-tile>span{display:block;flex:1 1 auto;width:100%;min-width:0;max-width:100%;text-align:center}
+ html body.ngs-cinematic-home .home-browse .dash-tile strong{display:block;width:auto;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal;font-size:12px;line-height:1.25;letter-spacing:0}
+ html body.ngs-cinematic-home .home-browse .dash-tile .dash-for-artists{display:none}
+ html body.ngs-cinematic-home .home-sections #releases .section-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+ html body.ngs-cinematic-home .home-sections #releases h2{font-size:clamp(20px,6vw,26px);line-height:1.15;margin:0}
+ html body.ngs-cinematic-home #homeDiscoveryToggle:not([hidden]){color:#f0d69a!important;background:#282116!important;border:1px solid #aa8b5188!important;min-height:44px!important;padding:7px 10px!important;font-size:11px!important}
+ html body.ngs-cinematic-home .home-sections #releaseGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+ html body.ngs-cinematic-home #releaseGrid .release-card{min-width:0;border-radius:10px}
+ html body.ngs-cinematic-home #releaseGrid .release-meta{padding:10px;min-height:0}
+ html body.ngs-cinematic-home #releaseGrid .release-meta h3{font-size:14px;line-height:1.3;margin:5px 0;overflow-wrap:break-word}
+ html body.ngs-cinematic-home #releaseGrid .release-meta :is(p,.release-date,.tag){font-size:11px;line-height:1.3}
+ html body.ngs-cinematic-home #releaseGrid .release-meta>p{display:none}
+ html body.ngs-cinematic-home .home-sections #genres .genre-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html body.ngs-cinematic-home .home-sections #genres .dash-division{min-width:0;min-height:52px;padding:8px;gap:6px;box-sizing:border-box}
+ html body.ngs-cinematic-home .home-sections #genres .dash-division strong{font-size:11px;line-height:1.25;word-break:normal;overflow-wrap:normal}
+ html body.ngs-cinematic-home .home-sections #genres .dash-division>svg{width:18px;height:18px;flex:0 0 18px}
+ html body.ngs-cinematic-home .dash-mobile :is(a,button){font:600 11px/1.25 system-ui;text-decoration:none;min-width:0}
+ html body.ngs-cinematic-home .dash-mobile :is(a,button) svg{width:18px;height:18px}
+}
+@media(max-width:340px){
+ html body.ngs-cinematic-home .home-browse .dash-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

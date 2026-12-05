@@ -41,6 +41,11 @@ def render():
         source = page.read_text(encoding="utf-8")
         updated, count = re.subn(r"<!-- NGS-ALBUMS:START -->[\s\S]*?<!-- NGS-ALBUMS:END -->", lambda _: "<!-- NGS-ALBUMS:START -->" + "".join(cards) + "<!-- NGS-ALBUMS:END -->", source)
         assert count == 1, path
+        if path == "index.html":
+            updated, spotlight_count = re.subn(
+                r'(<div id="dashAlbumSpotlight" aria-live="polite">)<article\b[\s\S]*?</article>(?=</div>)',
+                lambda match: match.group(1) + cards[0], updated, count=1)
+            assert spotlight_count == 1, "Homepage album spotlight marker missing"
         page.write_text(updated, encoding="utf-8")
     print(f"Published album shelves synchronized: {len(albums)} albums")
 if __name__ == "__main__":

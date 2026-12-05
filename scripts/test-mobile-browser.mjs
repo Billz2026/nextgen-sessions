@@ -92,6 +92,12 @@ try {
       const box = await tile.boundingBox();
       assert.ok(box && box.height >= 44 && box.width >= 44, "Tiles must have comfortable touch targets");
     }
+    if(viewport.width<600){
+      for(const tile of await page.locator(".home-browse .dash-tile").all()){
+        const metrics=await tile.evaluate(el=>{const label=el.querySelector("strong"),r=label.getBoundingClientRect(),style=getComputedStyle(label);return {height:r.height,width:r.width,line:parseFloat(style.lineHeight),tileHeight:el.getBoundingClientRect().height};});
+        assert.ok(metrics.width>40 && metrics.height<=metrics.line*2+2 && metrics.tileHeight<=90,"Folded homepage navigation must have readable labels: "+JSON.stringify(metrics));
+      }
+    }
     const hero = page.locator("#home-feature");
     const featurePlay = hero.locator("#home-feature-play");
     const heroBounds = await hero.boundingBox();

@@ -6,9 +6,8 @@
   if (!spot || !shelf || !catalogue) return;
   const idOK = id => /^[A-Za-z0-9_-]{11}$/.test(id || "");
   let featuredId = "";
-  let heroAlbumId = "";
   function sync() {
-    const card = [...shelf.querySelectorAll("[data-album-id]")].find(item => item.dataset.albumId !== heroAlbumId);
+    const card = [...shelf.querySelectorAll("[data-album-id]")].find(item => idOK(item.dataset.albumId));
     if (!card || !idOK(card.dataset.albumId)) return;
     if (featuredId === card.dataset.albumId) return;
     featuredId = card.dataset.albumId;
@@ -47,10 +46,6 @@
     spot.replaceChildren(clone);
     if (image) spot.closest(".dash-album").style.setProperty("--dash-album-art", `url("${image.src.replace(/["\\]/g, "")}")`);
   }
-  document.addEventListener("ngs:homepage-feature", event => {
-    heroAlbumId = event.detail.albumId;
-    sync();
-  });
   sync();
   new MutationObserver(sync).observe(shelf, {childList:true});
   spot.addEventListener("click", e => {

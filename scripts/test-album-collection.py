@@ -35,3 +35,14 @@ assert [track["url"].split("v=", 1)[1] for track in playlist["track"]] == ids, "
 for artist, title in (("Alia Bleu", "Bleu Armour"), ("Rudii Marka", "Marked Rudeboi")):
     assert any(a["artist"] == artist and a["albumTitle"] == title for a in albums), f"Missing {artist} album"
 print(f"Album metadata, static page, player and schema validated for {len(albums)} albums.")
+
+# Spotlight follows publication time, not playlist position or the homepage hero.
+from datetime import datetime, timezone
+eligible = [a for a in albums if a.get("published") and datetime.fromisoformat(a["published"].replace("Z", "+00:00")) <= datetime.now(timezone.utc)]
+newest = max(eligible, key=lambda a: datetime.fromisoformat(a["published"].replace("Z", "+00:00")))
+home = (ROOT / "index.html").read_text(encoding="utf-8")
+spot = re.search(r'<div id="dashAlbumSpotlight"[^>]*>\s*<article[^>]*data-album-id="([^"]+)"', home)
+assert spot and spot.group(1) == newest["id"], "Homepage spotlight must show latest published album"
+runtime = (ROOT / "dashboard-2027.js").read_text(encoding="utf-8")
+assert "heroAlbumId" not in runtime, "Spotlight must not exclude the newest album when featured in the hero"
+print("Homepage album spotlight matches newest published album.")

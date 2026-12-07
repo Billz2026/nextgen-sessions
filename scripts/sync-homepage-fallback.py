@@ -219,6 +219,25 @@ def sync_homepage(releases: list[dict], mixes: list[dict], albums: list[dict]) -
 
     index_path = ROOT / "index.html"
     source = index_path.read_text(encoding="utf-8")
+    # The cinematic main banner is reserved for the latest published single.
+    single = max((item for item in releases if eligible_latest(normalise_release(item))), key=latest_timestamp)
+    single_id = esc(single["id"])
+    single_artist = esc(single["artist"])
+    single_title = esc(single["title"])
+    single_group = esc(single.get("group", ""))
+    watch = f"https://www.youtube.com/watch?v={single_id}"
+    def sync_feature(match):
+        feature = match.group(0)
+        feature = replace_once(feature, r'(data-video-id=")[^"]*(")', lambda m: m.group(1) + single_id + m.group(2), "feature id")
+        feature = replace_once(feature, r'(id="home-feature-art" src=")[^"]*(")', lambda m: m.group(1) + f"https://i.ytimg.com/vi/{single_id}/maxresdefault.jpg" + m.group(2), "feature art")
+        artist_slug = re.sub(r"[^a-z0-9]+", "-", str(single["artist"]).lower()).strip("-")
+        artist_url = f"/artists/{artist_slug}/" if (ROOT / "artists" / artist_slug / "index.html").exists() else "/artists/"
+        feature = replace_once(feature, r'(<a id="home-feature-artist" href=")[^"]*(">).*?(</a>)', lambda m: m.group(1) + artist_url + m.group(2) + single_artist + m.group(3), "feature artist")
+        feature = replace_once(feature, r'(<span id="home-feature-genre">).*?(</span>)', lambda m: m.group(1) + single_group + m.group(2), "feature genre")
+        feature = replace_once(feature, r'(<h1 id="hero-title">).*?(</h1>)', lambda m: m.group(1) + single_title + m.group(2), "feature title")
+        feature = re.sub(r'(id="home-feature-(?:play|link)"[^>]*?href=")[^"]*(")', lambda m: m.group(1) + watch + m.group(2), feature)
+        return feature
+    source = replace_once(source, r'<section class="home-feature" id="home-feature".*?</section>', sync_feature, "cinematic homepage single")
     # The homepage brand CTA is evergreen; the latest player links are updated below.
     source = replace_once(source, r'<div class="media-shell"[^>]*>', lambda _m: f'<div class="media-shell" data-content-kind="{esc(presentation["kind"])}" aria-label="{esc(presentation["label"] + ": " + latest_title)}">', "latest media shell")
     source = replace_once(source, r'(<strong id="latestTypeLabel">).*?(</strong>)', lambda m: m.group(1) + esc(presentation["label"]) + m.group(2), "latest type label")

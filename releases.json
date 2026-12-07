@@ -5,11 +5,11 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-03T11:58:09.411310Z",
-  "total": 123,
+  "generatedAt": "2026-12-07T18:46:07.937Z",
+  "total": 124,
   "counts": {
     "US Drill": 1,
-    "Dancehall": 40,
+    "Dancehall": 41,
     "Reggae": 3,
     "UK Rap & Grime": 22,
     "Hip-Hop / G-Funk": 25,
@@ -23,6 +23,18 @@
   },
   "verifiedExtras": 2,
   "releases": [
+    {
+      "id": "mX4vYtoe1gs",
+      "contentType": "full-release",
+      "artist": "Rudii Marka",
+      "title": "Evil Can't Catch Mi",
+      "group": "Dancehall",
+      "published": "2026-12-07T18:00:00Z",
+      "durationSeconds": 338,
+      "rawTitle": "Rudii Marka – Evil Can't Catch Mi | Dancehall 2026 | NextGen Sessions",
+      "slug": "rudii-marka-evil-cant-catch-mi",
+      "url": "/releases/rudii-marka-evil-cant-catch-mi/"
+    },
     {
       "id": "uDd_FzcRAzI",
       "contentType": "full-release",

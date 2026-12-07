@@ -1,16 +1,17 @@
 {
   "source": "verified-youtube-channel-uploads",
   "policy": "full-length-standard-title-no-shorts",
-  "generatedAt": "2026-12-04T18:47:03.432628Z",
+  "generatedAt": "2026-12-07T18:37:06.769Z",
   "latest": {
-    "id": "Lk7cumm8Kwc",
-    "contentType": "album",
-    "artist": "Reeko",
-    "title": "After Di Shots (Full Album)",
-    "rawTitle": "Reeko - After Di Shots (Full Album) | Dancehall 2026 | NextGen Sessions",
-    "published": "2026-12-04T18:00:35Z",
-    "durationSeconds": 2407,
-    "url": "/mixes/full-albums/",
+    "id": "mX4vYtoe1gs",
+    "contentType": "full-release",
+    "artist": "Rudii Marka",
+    "title": "Evil Can't Catch Mi",
+    "rawTitle": "Rudii Marka – Evil Can't Catch Mi | Dancehall 2026 | NextGen Sessions",
+    "published": "2026-12-07T18:00:00Z",
+    "durationSeconds": 338,
+    "group": "Dancehall",
+    "url": "/releases/",
     "discoverySource": "youtube-channel-feed"
   }
 }

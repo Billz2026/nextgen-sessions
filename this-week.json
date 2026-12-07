@@ -1,10 +1,27 @@
 {
-  "generatedAt": "2026-12-07T01:28:22.411Z",
+  "generatedAt": "2026-12-07T18:48:21.659Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-07",
   "weekEnd": "2026-12-13",
   "weekLabel": "7–13 December 2026",
-  "mode": "empty",
-  "items": [],
+  "mode": "week",
+  "items": [
+    {
+      "artist": "Rudii Marka",
+      "artistSlug": "rudii-marka",
+      "title": "Evil Can't Catch Mi",
+      "genre": "Dancehall",
+      "artistUrl": "/artists/rudii-marka/",
+      "releaseUrl": "/releases/rudii-marka-evil-cant-catch-mi/",
+      "dateLocal": "2026-12-07",
+      "dateLabel": "MON 7 DEC",
+      "longDate": "Monday, 7 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-07T18:00:31.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=mX4vYtoe1gs&size=card",
+      "source": "catalogue"
+    }
+  ],
   "nextUp": null
 }

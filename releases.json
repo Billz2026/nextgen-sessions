@@ -5,7 +5,7 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-07T18:46:07.937Z",
+  "generatedAt": "2026-12-07T18:48:20.314483Z",
   "total": 124,
   "counts": {
     "US Drill": 1,
@@ -29,12 +29,11 @@
       "artist": "Rudii Marka",
       "title": "Evil Can't Catch Mi",
       "group": "Dancehall",
-      "published": "2026-12-07T18:00:00Z",
+      "published": "2026-12-07T18:00:31Z",
       "durationSeconds": 338,
       "rawTitle": "Rudii Marka – Evil Can't Catch Mi | Dancehall 2026 | NextGen Sessions",
       "slug": "rudii-marka-evil-cant-catch-mi",
-      "url": "/releases/rudii-marka-evil-cant-catch-mi/",
-      "discoverySource": "public-channel-upload"
+      "url": "/releases/rudii-marka-evil-cant-catch-mi/"
     },
     {
       "id": "uDd_FzcRAzI",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T11:58:10.496Z",
-  "total": 179,
+  "generatedAt": "2026-12-07T18:48:21.766Z",
+  "total": 180,
   "counts": {
     "artists": 36,
-    "releases": 123,
+    "releases": 124,
     "genres": 8,
     "mixes": 12,
     "upcomingReleases": 0
@@ -439,6 +439,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Evil Can't Catch Mi",
+      "subtitle": "Rudii Marka",
+      "description": "Dancehall · 2026-12-07",
+      "url": "/releases/rudii-marka-evil-cant-catch-mi/",
+      "date": "2026-12-07T18:00:31Z",
+      "keywords": [
+        "Rudii Marka",
+        "Dancehall",
+        "Rudii Marka – Evil Can't Catch Mi | Dancehall 2026 | NextGen Sessions",
+        "Evil Can't Catch Mi"
       ]
     },
     {

@@ -136,13 +136,15 @@
   }
 
   function releaseMatchesArtist(release) {
-    const releaseArtist = normaliseText(release?.artist);
-    if (!releaseArtist) return false;
-    return artistAliases().some(alias => {
-      if (releaseArtist === alias) return true;
-      const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return new RegExp(`(^|\\s)(?:${escaped})(?:\\s|$|,|&|x|feat\\.?|ft\\.?)`, "i").test(releaseArtist);
-    });
+    const split = value => normaliseText(value).split(/\s+(?:x|×|feat\.?|ft\.?|with|and)\s+|\s*[&,]\s*/).filter(Boolean);
+    const credits = new Set([normaliseText(release?.artist), ...split(release?.artist)]);
+    const parts = String(release?.rawTitle || "").split("|").map(part => part.trim());
+    const prefix = parts[0]?.match(/^(.+?)\s[-–—]\s/);
+    if (prefix) for (const credit of split(prefix[1])) credits.add(credit);
+    if (parts[1] && normaliseText(parts[0]) === normaliseText(release?.title)) {
+      for (const credit of split(parts[1])) credits.add(credit);
+    }
+    return artistAliases().some(alias => credits.has(alias));
   }
 
   function uniqueReleases(releases) {

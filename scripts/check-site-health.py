@@ -15,8 +15,9 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse, parse_qs
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,38 @@ def read(relative: str) -> str:
 
 def safe_id(value: object) -> bool:
     return re.fullmatch(r"[A-Za-z0-9_-]{11}", str(value or "")) is not None
+
+
+def artist_has_release(source: str, ident: str, detail: str) -> bool:
+    """Accept playable links or the verified detail page, not artwork or text alone."""
+    if not safe_id(ident):
+        return False
+
+    class ReleaseLinks(HTMLParser):
+        found = False
+
+        def handle_starttag(self, tag, attrs):
+            attributes = dict(attrs)
+            if tag == "iframe":
+                url = urlparse(attributes.get("src") or "")
+                if url.scheme == "https" and url.hostname in {
+                    "www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtube-nocookie.com"
+                } and url.path == f"/embed/{ident}":
+                    self.found = True
+            elif tag == "a":
+                url = urlparse(attributes.get("href") or "")
+                if detail.startswith("/releases/") and detail != "/releases/" and (
+                    not url.netloc and not url.scheme and url.path == detail
+                ):
+                    self.found = True
+                elif url.scheme == "https" and url.hostname in {"www.youtube.com", "youtube.com"} and (
+                    url.path == "/watch" and parse_qs(url.query).get("v") == [ident]
+                ):
+                    self.found = True
+
+    parser = ReleaseLinks()
+    parser.feed(source)
+    return parser.found
 
 
 def published_seconds(value: str) -> float | None:
@@ -164,8 +197,8 @@ def run(local_only: bool = False) -> None:
         artist_relative = f"artists/{slug}/index.html"
         if (ROOT / artist_relative).is_file():
             artist_page = read(artist_relative)
-            check(ident in artist_page and f"/embed/{ident}" in artist_page,
-                  f"{verified.get('artist')} profile embeds its published track")
+            check(artist_has_release(artist_page, ident, detail),
+                  f"{verified.get('artist')} profile links to its published track")
             check("/site-metrics.js" in artist_page,
                   f"{verified.get('artist')} profile loads mobile navigation")
         else:
@@ -238,8 +271,8 @@ def run(local_only: bool = False) -> None:
             artist_relative = f"artists/{slug}/index.html"
             if (ROOT / artist_relative).is_file():
                 live_artist = fetch_live(f"/artists/{slug}/")
-                check(f"/embed/{ident}" in live_artist,
-                      f"Production artist profile embeds latest verified video {ident}")
+                check(artist_has_release(live_artist, ident, detail),
+                      f"Production artist profile links to latest verified video {ident}")
                 check("/site-metrics.js" in live_artist,
                       f"Production artist profile loads responsive navigation")
     else:

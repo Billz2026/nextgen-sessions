@@ -39,19 +39,20 @@
   }
 
   async function loadFeature() {
-    const feature = await getJson("/homepage-feature.json");
-    if (!Object.hasOwn(types, feature.type)) return;
-    const type = types[feature.type];
-    const catalogue = await getJson(`/${type.catalogue}.json`);
-    const match = catalogue[type.catalogue]?.find(item => {
-      const published = Date.parse(item.published);
-      if (!validId(item.id) || !Number.isFinite(published) || published > Date.now()) return false;
-      if (feature.id) return item.id === feature.id;
-      const itemTitle = item.albumTitle || item.trackTitle || item.title;
-      return normalize(itemTitle) === normalize(feature.title) &&
-        (!feature.artist || normalize(item.artist) === normalize(feature.artist));
-    });
+    // Latest single belongs in the hero; albums have their own spotlight.
+    const [catalogue, feed] = await Promise.all([
+      getJson("/releases.json").catch(() => ({})),
+      getJson("/latest-feed.json").catch(() => ({}))
+    ]);
+    const valid = item => validId(item?.id) && item.contentType === "full-release" &&
+      Number.isFinite(Date.parse(item.published)) && Date.parse(item.published) <= Date.now() &&
+      !/\b(?:shorts?|teaser|trailer|promo|preview|announcement|coming soon|out tomorrow|out tonight|out now)\b/i.test(item.rawTitle || item.title || "");
+    const verifiedFeed = valid(feed.latest) && Number(feed.latest.durationSeconds) >= 181 ? feed.latest : null;
+    const match = [...(catalogue.releases || []), verifiedFeed].filter(valid)
+      .sort((a,b) => Date.parse(b.published) - Date.parse(a.published))[0];
     if (!match) return;
+    const feature = {type:"single", artist:match.artist, title:match.trackTitle || match.title, genre:match.group};
+    const type = types.single;
 
     const id = match.id;
     const album = feature.type === "album";

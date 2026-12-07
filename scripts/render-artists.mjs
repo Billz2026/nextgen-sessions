@@ -78,14 +78,22 @@ function aliasesFor(profile) {
     .filter(Boolean);
 }
 
+function releaseCredits(release) {
+  const split = value => normalise(value).split(/\s+(?:x|×|feat\.?|ft\.?|with|and)\s+|\s*[&,]\s*/).filter(Boolean);
+  const credits = new Set([normalise(release?.artist), ...split(release?.artist)]);
+  const parts = String(release?.rawTitle || "").split("|").map(part => part.trim());
+  const prefix = parts[0]?.match(/^(.+?)\s[-–—]\s/);
+  if (prefix) for (const credit of split(prefix[1])) credits.add(credit);
+  // Some uploads put the artist credit immediately after the song title.
+  if (parts[1] && normalise(parts[0]) === normalise(release?.title)) {
+    for (const credit of split(parts[1])) credits.add(credit);
+  }
+  return credits;
+}
+
 function releaseMatchesProfile(release, profile) {
-  const releaseArtist = normalise(release?.artist);
-  if (!releaseArtist) return false;
-  return aliasesFor(profile).some((alias) => {
-    if (releaseArtist === alias) return true;
-    const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(`(^|\\s)(?:${escaped})(?:\\s|$|,|&|x|feat\\.?|ft\\.?)`, "i").test(releaseArtist);
-  });
+  const credits = releaseCredits(release);
+  return aliasesFor(profile).some(alias => credits.has(alias));
 }
 
 function releasesFor(profile, catalogue) {
@@ -194,8 +202,7 @@ function similarArtists(profile, profileByName, published) {
   const name = normalise(profile.name);
   const ownAliases = new Set(aliasesFor(profile));
   const editorial = new Set((profile.related || []).map(x => normalise(x.name)));
-  const credits = release => new Set([normalise(release.artist), ...String(release.rawTitle || "").split(/\s[-–—]\s/)[0].split(/\s+(?:x|feat\.?|ft\.?|with)\s+|\s*&\s*/i).map(normalise)].filter(Boolean));
-  const belongs = (release, aliases) => [...credits(release)].some(x => aliases.has(x));
+  const belongs = (release, aliases) => [...releaseCredits(release)].some(x => aliases.has(x));
   const own = published.filter(r => belongs(r, ownAliases));
   const groups = new Set(own.map(r => normalise(r.group)).filter(Boolean));
   const candidates = [...profileByName.values()].filter(target => target !== profile && normalise(target.name) !== name && /^\/artists\/[a-z0-9-]+\/$/.test(target.path || "") && fs.existsSync(path.join(root, target.path.slice(1), "index.html")));

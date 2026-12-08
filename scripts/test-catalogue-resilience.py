@@ -75,3 +75,19 @@ empty_built = catalogue_module.build_catalogue({"releases": []})
 assert empty_built["total"] == 0
 
 print("Unavailable playlists retain their verified catalogue entries.")
+
+# Regression: explicit collaborations and durable editorial corrections.
+assert catalogue_module.split_artist_title("Reeko x Keisha - Mi Nuh Follow Yuh | Dancehall 2026") == ("Reeko x Keisha", "Mi Nuh Follow Yuh")
+for video_id, override in catalogue_module.METADATA_OVERRIDES.items():
+    raw = "Keisha - Mi Nuh Follow Yuh" if video_id == "uDd_FzcRAzI" else "Reeko - " + override["title"] + " From Mi Call Di Shots Album"
+    catalogue_module.video_details = lambda _ids: {
+        video_id: {
+            "status": {"privacyStatus": "public"},
+            "snippet": {"title": raw, "publishedAt": "2026-08-01T17:00:00Z"},
+            "contentDetails": {"duration": "PT4M"},
+        }
+    }
+    prior = {"releases": [{"id": video_id, "group": "Late Night Vibes", "artist": "Keisha" if video_id == "uDd_FzcRAzI" else "Reeko", "title": raw, "rawTitle": raw}]}
+    corrected = catalogue_module.build_catalogue(prior)["releases"][0]
+    for field, value in override.items():
+        assert corrected[field] == value, corrected

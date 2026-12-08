@@ -74,7 +74,8 @@ def assign_urls(releases: list[dict]) -> list[dict]:
     used: dict[str, str] = {}
     output: list[dict] = []
     for release in releases:
-        base = slugify(f"{release.get('artist', '')}-{release.get('title', '')}")
+        pinned = release.get("slug", "")
+        base = pinned if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", pinned) else slugify(f"{release.get('artist', '')}-{release.get('title', '')}")
         slug = base
         if slug in used and used[slug] != release.get("id"):
             slug = f"{base}-{release.get('id', '')[:6].lower()}"

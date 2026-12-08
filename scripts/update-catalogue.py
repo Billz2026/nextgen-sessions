@@ -83,6 +83,23 @@ KNOWN_ARTISTS = [
 ]
 
 
+# Editorial corrections keyed by immutable video ID; never bypass eligibility checks.
+METADATA_OVERRIDES = {
+    "uDd_FzcRAzI": {
+        "artist": "Reeko x Keisha",
+        "slug": "keisha-mi-nuh-follow-yuh"
+    },
+    "7gXvSVq-T_c": {
+        "title": "Gully Boss",
+        "slug": "reeko-gully-boss-from-mi-call-di-shots-album"
+    },
+    "C6eDlpA08pg": {
+        "title": "Ready Fi War",
+        "slug": "reeko-ready-fi-war-from-mi-call-di-shots-album"
+    }
+}
+
+
 def youtube_api(resource: str, **params: str) -> dict:
     params["key"] = os.environ["YT_KEY"]
     url = "https://www.googleapis.com/youtube/v3/" + resource + "?" + urllib.parse.urlencode(params)
@@ -148,6 +165,14 @@ def is_published(value: str) -> bool:
 
 def split_artist_title(raw_title: str) -> tuple[str, str]:
     segments = [segment.strip() for segment in raw_title.split("|") if segment.strip()]
+    # Match explicit collaboration credits before a trailing solo artist can match.
+    names = "|".join(re.escape(name) for name in KNOWN_ARTISTS)
+    for segment in segments:
+        match = re.search(rf"\b((?:{names})(?:\s+x\s+(?:{names}))+)[ \t]*[-–—]\s*(.+)$", segment, re.IGNORECASE)
+        if match:
+            canonical = {name.casefold(): name for name in KNOWN_ARTISTS}
+            credits = [canonical[name.casefold()] for name in re.split(r"\s+x\s+", match.group(1), flags=re.IGNORECASE)]
+            return " x ".join(credits), clean_title(match.group(2))
     for segment in segments:
         for artist in KNOWN_ARTISTS:
             match = re.search(
@@ -459,6 +484,10 @@ def build_catalogue(existing_catalogue: dict | None = None) -> dict:
         else:
             artist, title = split_artist_title(raw_title)
 
+        override = METADATA_OVERRIDES.get(video_id, {})
+        artist = override.get("artist", artist)
+        title = override.get("title", title)
+
         release = {
             "id": video_id,
             "contentType": FULL_RELEASE_CONTENT_TYPE,
@@ -469,6 +498,8 @@ def build_catalogue(existing_catalogue: dict | None = None) -> dict:
             "durationSeconds": duration,
             "rawTitle": raw_title,
         }
+        if override.get("slug"):
+            release["slug"] = override["slug"]
         if candidate.get("discoverySource"):
             release["discoverySource"] = candidate["discoverySource"]
         releases.append(release)

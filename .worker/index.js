@@ -679,9 +679,28 @@ async function onRequestGet7(context) {
   if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
     return errorResponse(404, "Release image not found");
   }
+  // Official uploaded artwork takes precedence over cached YouTube thumbnails.
+  // Check before cache lookup so a newly uploaded cover is visible immediately.
+  try {
+    const coverRequest = new Request(new URL(`/assets/covers/${videoId}.jpg`, context.request.url));
+    const official = context.env?.ASSETS?.fetch
+      ? await context.env.ASSETS.fetch(coverRequest)
+      : await fetch(coverRequest);
+    if (official.ok && /^image\/jpeg(?:\s*;|$)/i.test(official.headers.get("content-type") || "")) {
+      return new Response(official.body, {
+        headers: {
+          "content-type": "image/jpeg",
+          "cache-control": "public, max-age=300, s-maxage=300",
+          "x-content-type-options": "nosniff"
+        }
+      });
+    }
+  } catch (_) {
+    // Missing/unavailable official artwork keeps the existing thumbnail fallback.
+  }
   const cache = caches.default;
   const cacheKey = new Request(
-    new URL(`/api/release-image?id=${encodeURIComponent(videoId)}&size=${size}&v=2`, context.request.url).toString()
+    new URL(`/api/release-image?id=${encodeURIComponent(videoId)}&size=${size}&v=3`, context.request.url).toString()
   );
   const cached = await cache.match(cacheKey);
   if (cached) return cached;

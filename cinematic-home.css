@@ -930,3 +930,24 @@ body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
 @media(max-width:340px){
  html body.ngs-cinematic-home .home-browse .dash-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Official square release covers stay intact, separate from editorial copy. */
+.ngs-cinematic-home .home-feature[data-layout="cover"]::before {
+  content:""; position:absolute; inset:-24px; z-index:-2;
+  background:var(--feature-cover) center/cover no-repeat;
+  filter:blur(28px); opacity:.35; pointer-events:none;
+}
+.ngs-cinematic-home .home-feature[data-layout="cover"]::after {
+  background:linear-gradient(90deg,#090807ed 0%,#090807b8 55%,#09080754 100%);
+}
+.ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-art {
+  z-index:1; inset: 5% 6% 5% auto; height:90%; width:auto; max-width:43%;
+  aspect-ratio:1; object-fit:contain; object-position:center; border-radius:10px;
+}
+.ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-content {width:43%;}
+@media(max-width:599px){
+ .ngs-cinematic-home .home-feature[data-layout="cover"] {display:flex; flex-direction:column; align-items:center; gap:16px; padding:24px 18px;}
+ .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-art {position:relative; inset:auto; width:min(72%,300px); height:auto; max-width:100%; order:0;}
+ .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-content {width:100%; margin:0; padding:0; order:1;}
+ .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-actions {margin-top:16px;}
+}

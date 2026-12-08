@@ -82,6 +82,8 @@ def normalise(value: object) -> str:
 
 def public_path(relative: Path) -> str:
     value = relative.as_posix()
+    if value == "submit.html":
+        return "/submit"
     if value == "index.html":
         return "/"
     if relative.name == "index.html":
@@ -337,6 +339,18 @@ for sitemap_path in sitemap_files:
     for location in locations:
         assert location.startswith(ORIGIN + "/") or location == ORIGIN, f"Non-canonical sitemap URL in {sitemap_path.name}: {location}"
     all_locations.extend(locations)
+
+assert len(all_locations) == len(set(all_locations)), "Duplicate sitemap URLs"
+for required in ("/about/", "/albums/", "/artists/brix-knox/", "/mixes/desi-mixes/", "/mixes/special-mixes/", "/mixes/uk-rap-mashup-series-2/", "/submit"):
+    assert ORIGIN + required in all_locations, f"Missing public sitemap page: {required}"
+for location in all_locations:
+    relative = location.removeprefix(ORIGIN + "/")
+    page = ROOT / ("submit.html" if relative == "submit" else relative + "index.html" if location.endswith("/") else relative)
+    assert page.is_file(), f"Sitemap points at missing page: {location}"
+    source = page.read_text(encoding="utf-8")
+    canonical = CANONICAL_RE.search(source)
+    assert canonical and canonical.group(1) == location, f"Sitemap canonical mismatch: {location}"
+    assert not re.search(r'<meta\s+name="robots"[^>]*content="[^"]*\bnoindex\b', source, re.IGNORECASE), f"Noindex page in sitemap: {location}"
 
 robots_path = ROOT / "robots.txt"
 if robots_path.exists():

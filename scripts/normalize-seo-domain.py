@@ -87,6 +87,8 @@ def normalise(value: object) -> str:
 
 def public_path(relative: Path) -> str:
     value = relative.as_posix()
+    if value == "submit.html":
+        return "/submit"
     if value == "index.html":
         return "/"
     if relative.name == "index.html":

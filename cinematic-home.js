@@ -79,7 +79,7 @@
     }
     if (!selected) return;
 
-    artwork.src = image.src;
+    if (artwork.src !== image.src) artwork.src = image.src;
     hero.dataset.videoId = id;
     hero.dataset.kind = type.kind;
     hero.dataset.details = releasePath;

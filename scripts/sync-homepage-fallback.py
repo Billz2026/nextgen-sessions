@@ -229,7 +229,14 @@ def sync_homepage(releases: list[dict], mixes: list[dict], albums: list[dict]) -
     def sync_feature(match):
         feature = match.group(0)
         feature = replace_once(feature, r'(data-video-id=")[^"]*(")', lambda m: m.group(1) + single_id + m.group(2), "feature id")
-        feature = replace_once(feature, r'(id="home-feature-art" src=")[^"]*(")', lambda m: m.group(1) + f"https://i.ytimg.com/vi/{single_id}/maxresdefault.jpg" + m.group(2), "feature art")
+        cover = f"/assets/covers/{single_id}.jpg"
+        has_cover = (ROOT / cover.lstrip("/")).is_file()
+        artwork_url = cover if has_cover else f"/api/release-image?id={single_id}"
+        layout = "cover" if has_cover else "landscape"
+        backdrop = f"url({cover})" if has_cover else "none"
+        feature = replace_once(feature, r'(data-layout=")[^"]*(")', lambda m: m.group(1) + layout + m.group(2), "feature layout")
+        feature = replace_once(feature, r'(style="--feature-cover:)[^"]*(")', lambda m: m.group(1) + backdrop + m.group(2), "feature backdrop")
+        feature = replace_once(feature, r'(id="home-feature-art" src=")[^"]*(")', lambda m: m.group(1) + artwork_url + m.group(2), "feature art")
         artist_slug = re.sub(r"[^a-z0-9]+", "-", str(single["artist"]).lower()).strip("-")
         artist_url = f"/artists/{artist_slug}/" if (ROOT / "artists" / artist_slug / "index.html").exists() else "/artists/"
         feature = replace_once(feature, r'(<a id="home-feature-artist" href=")[^"]*(">).*?(</a>)', lambda m: m.group(1) + artist_url + m.group(2) + single_artist + m.group(3), "feature artist")

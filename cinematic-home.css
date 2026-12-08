@@ -955,3 +955,26 @@ body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
  .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-content {width:100%; margin:0; padding:0; order:1;}
  .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-actions {margin-top:16px;}
 }
+
+/* Art-led hero: explicit backdrop layer avoids conflicts with global starlight/pseudo-element rules. */
+body.ngs-cinematic-home #home-feature .home-feature-backdrop{display:none}
+body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-backdrop{
+ display:block;position:absolute;inset:-16px;z-index:0;pointer-events:none;
+ background-image:var(--feature-cover);background-size:cover;background-position:center 42%;
+ filter:blur(16px) saturate(1.24);opacity:1;
+}
+body.ngs-cinematic-home #home-feature[data-layout="cover"]::before{display:none}
+body.ngs-cinematic-home #home-feature[data-layout="cover"]::after{
+ z-index:1;background:linear-gradient(90deg,rgba(8,8,7,.88) 0%,rgba(8,8,7,.69) 27%,rgba(8,8,7,.30) 59%,rgba(8,8,7,.22) 85%,rgba(8,8,7,.42) 100%),linear-gradient(0deg,rgba(8,8,7,.65),transparent 28%,transparent 82%,rgba(8,8,7,.18));
+}
+body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-starlight{z-index:2;opacity:.55}
+body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-content{z-index:3;text-shadow:0 2px 18px #0008}
+body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-art{z-index:3;box-shadow:0 16px 48px #000b,0 0 0 1px #f3d58b55}
+@media(min-width:1000px){
+ body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-content{margin-inline-start:max(7.5vw,calc((100% - 1320px)/2));width:min(45%,620px)}
+ body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-art{inset-inline-end:max(13%,calc((100% - 1120px)/2));}
+}
+@media(max-width:599px){
+ body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-backdrop{background-position:center;filter:blur(20px) saturate(1.1)}
+ body.ngs-cinematic-home #home-feature[data-layout="cover"]::after{background:linear-gradient(0deg,#080807ed 0%,#08080780 55%,#08080738)}
+}

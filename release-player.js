@@ -10,7 +10,32 @@
 
   document.querySelectorAll("[data-release-player]").forEach(player => {
     const button = player.querySelector("[data-release-play]");
-    if (!button) return;
+    if (!button) {
+      const frame = player.querySelector("iframe[data-watch-pilot]");
+      if (!frame) return;
+      let recorded = false;
+      const init = () => {
+        if (!window.YT?.Player) return;
+        const api = new YT.Player(frame, {events: {
+          onReady: () => { player.watchPilotApi = api; },
+          onStateChange: event => {
+            if (event.data !== YT.PlayerState.PLAYING || recorded) return;
+            recorded = true;
+            import("/listening-library.js").then(m=>m.recordListening({id:player.dataset.videoId,title:frame.title})).catch(()=>{});
+          }
+        }});
+      };
+      if (window.YT?.Player) init();
+      else {
+        const previous = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => { if (typeof previous === "function") previous(); init(); };
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        document.head.append(script);
+      }
+      return;
+    }
 
     button.addEventListener("click", () => {
       const videoId = String(player.dataset.videoId || "").trim();
@@ -126,10 +151,11 @@
   if(playLink){
     const play=document.createElement("button");
     play.type="button";play.className="button button-primary release-dashboard-play";
-    play.textContent="▶ Play release";
+    play.textContent=player?.querySelector("[data-watch-pilot]")?"▶ Watch release":"▶ Play release";
     play.addEventListener("click",()=>{
       const poster=video.querySelector("[data-release-play]");
       if(poster)poster.click();
+      else if (player?.watchPilotApi) player.watchPilotApi.playVideo();
       else video.querySelector("iframe")?.focus();
     });
     playLink.classList.remove("button-primary");playLink.classList.add("button-secondary");

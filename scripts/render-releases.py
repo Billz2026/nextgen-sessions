@@ -182,6 +182,10 @@ def release_page(release: dict, related: list[dict], slugs: dict[str, str]) -> s
         schema["subjectOf"].pop("uploadDate", None)
     schema_json = json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     description = f"Listen to {release['title']} by {release['artist']}, an official {release['group']} release from NextGen Sessions."
+    watch_pilot = video_id == "p1H92T9rwzg"
+    player_markup = (f'<iframe data-watch-pilot title="{artist} — {title}" src="https://www.youtube-nocookie.com/embed/{video_id}?rel=0&amp;modestbranding=1&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fnextgensessions.com" width="1280" height="720" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' if watch_pilot else f'<button class="video-poster" type="button" data-release-play aria-label="Play {artist} — {title}"><img loading="lazy" decoding="async" src="/api/release-image?id={video_id}" alt=""><span class="video-poster-overlay" aria-hidden="true"><span class="video-play-icon"></span><span class="video-play-copy">Play official video</span></span></button>')
+    pilot_style = '<style> @media(max-width:560px){.ngs-release-dashboard main.release-detail-page:has([data-watch-pilot])>.release-detail-hero{grid-template-columns:76px minmax(0,1fr)}.ngs-release-dashboard main:has([data-watch-pilot]) .release-detail-art{display:flex;aspect-ratio:1}} </style>' if watch_pilot else ""
+    player_version = "20261208-watch-pilot" if watch_pilot else "2027-master"
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -206,6 +210,7 @@ def release_page(release: dict, related: list[dict], slugs: dict[str, str]) -> s
   <link rel="stylesheet" href="/releases.css?v=20260807-r2">
   <link rel="stylesheet" href="/release-detail.css?v=2027-master">
   <script type="application/ld+json">{schema_json}</script>
+  {pilot_style}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -216,11 +221,11 @@ def release_page(release: dict, related: list[dict], slugs: dict[str, str]) -> s
     <div class="release-detail-art"><img src="/api/release-image?id={video_id}" alt="{title} by {artist}" width="1280" height="720"></div>
     <div class="release-detail-copy"><p class="eyebrow">Official NextGen Sessions release</p><span class="profile-genre">{group}</span><h1>{title}</h1><p class="release-detail-artist">By {artist_link}</p><p class="release-detail-date">Released {esc(published)}</p><div class="button-row"><a class="button button-primary" href="https://www.youtube.com/watch?v={video_id}" target="_blank" rel="noopener">Watch on YouTube</a>{f'<a class="button button-secondary" href="/artists/{esc(artist_slug)}/">View {artist}</a>' if artist_slug else ''}</div></div>
   </section>
-  <section class="release-video-section" aria-labelledby="watch-title"><div class="section-heading"><p class="eyebrow">Official video</p><h2 id="watch-title">Watch {title}</h2></div><div class="release-video-frame" data-release-player data-video-id="{video_id}" data-video-title="{artist} — {title}"><button class="video-poster" type="button" data-release-play aria-label="Play {artist} — {title}"><img loading="lazy" decoding="async" src="/api/release-image?id={video_id}" alt=""><span class="video-poster-overlay" aria-hidden="true"><span class="video-play-icon"></span><span class="video-play-copy">Play official video</span></span></button><noscript><a class="video-no-script" href="https://www.youtube.com/watch?v={video_id}">Watch {title} on YouTube</a></noscript></div></section>
+  <section class="release-video-section" aria-labelledby="watch-title"><div class="section-heading"><p class="eyebrow">Official video</p><h2 id="watch-title">Watch {title}</h2></div><div class="release-video-frame" data-release-player data-video-id="{video_id}" data-video-title="{artist} — {title}">{player_markup}<noscript><a class="video-no-script" href="https://www.youtube.com/watch?v={video_id}">Watch {title} on YouTube</a></noscript></div></section>
   <section class="release-related" aria-labelledby="related-title"><div class="section-heading"><p class="eyebrow">Keep listening</p><h2 id="related-title">More from {artist}</h2></div><div class="release-related-grid">{related_markup}</div></section>
 </main>
 <footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions. Original music and independent artists.</div><div class="footer-links"><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/mixes/">Mixes</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer>
-<script src="/release-player.js?v=2027-master" defer></script>
+<script src="/release-player.js?v={player_version}" defer></script>
 </body>
 </html>
 '''

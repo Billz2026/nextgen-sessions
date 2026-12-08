@@ -934,17 +934,21 @@ body.ngs-cinematic-home.ngs-starlight-paused .ngs-star {
 /* Official square release covers stay intact, separate from editorial copy. */
 .ngs-cinematic-home .home-feature[data-layout="cover"]::before {
   content:""; position:absolute; inset:-24px; z-index:-2;
-  background:var(--feature-cover) center/cover no-repeat;
-  filter:blur(28px); opacity:.35; pointer-events:none;
+  background:var(--feature-cover) center 43%/cover no-repeat;
+  filter:blur(34px) saturate(1.12); opacity:.90; pointer-events:none;
 }
 .ngs-cinematic-home .home-feature[data-layout="cover"]::after {
-  background:linear-gradient(90deg,#090807ed 0%,#090807b8 55%,#09080754 100%);
+  background:linear-gradient(90deg,#090807e8 0%,#090807bd 26%,#09080780 52%,#09080738 78%,#09080766 100%),linear-gradient(0deg,#090807ba 0%,transparent 26%,transparent 85%,#09080744 100%);
 }
 .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-art {
-  z-index:1; inset: 5% 6% 5% auto; height:90%; width:auto; max-width:43%;
-  aspect-ratio:1; object-fit:contain; object-position:center; border-radius:10px;
+  z-index:1; inset: 5% max(9%,calc((100% - 1260px)/2)) 5% auto; height:90%; width:auto; max-width:43%;
+  aspect-ratio:1; object-fit:contain; object-position:center; border-radius:10px; box-shadow:0 14px 45px #0009,0 0 0 1px #e5c47840;
 }
-.ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-content {width:43%;}
+.ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-content {width:44%; margin-inline-start:max(7.5vw,calc((100% - 1260px)/2));}
+@media(min-width:600px) and (max-width:999px){
+ .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-art {inset-inline-end:5%;}
+ .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-content {margin-inline-start:5.5vw;}
+}
 @media(max-width:599px){
  .ngs-cinematic-home .home-feature[data-layout="cover"] {display:flex; flex-direction:column; align-items:center; gap:16px; padding:24px 18px;}
  .ngs-cinematic-home .home-feature[data-layout="cover"] .home-feature-art {position:relative; inset:auto; width:min(72%,300px); height:auto; max-width:100%; order:0;}

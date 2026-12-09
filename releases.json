@@ -5,13 +5,13 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-08T10:56:08.760970Z",
-  "total": 124,
+  "generatedAt": "2026-12-09T20:42:08.076984Z",
+  "total": 125,
   "counts": {
     "US Drill": 1,
     "Dancehall": 41,
     "Reggae": 3,
-    "UK Rap & Grime": 22,
+    "UK Rap & Grime": 23,
     "Hip-Hop / G-Funk": 25,
     "Asian": 8,
     "Lovers Rock": 8,
@@ -23,6 +23,18 @@
   },
   "verifiedExtras": 2,
   "releases": [
+    {
+      "id": "X5OGlFlVLBE",
+      "contentType": "full-release",
+      "artist": "Renz Cole",
+      "title": "Still Got Smoke",
+      "group": "UK Rap & Grime",
+      "published": "2026-12-09T18:00:39Z",
+      "durationSeconds": 218,
+      "rawTitle": "Renz Cole - Still Got Smoke | UK Rap 2026 | NextGen Sessions",
+      "slug": "renz-cole-still-got-smoke",
+      "url": "/releases/renz-cole-still-got-smoke/"
+    },
     {
       "id": "mX4vYtoe1gs",
       "contentType": "full-release",

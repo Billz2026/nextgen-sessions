@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T10:56:10.319Z",
-  "total": 180,
+  "generatedAt": "2026-12-09T20:42:13.062Z",
+  "total": 181,
   "counts": {
     "artists": 36,
-    "releases": 124,
+    "releases": 125,
     "genres": 8,
     "mixes": 12,
     "upcomingReleases": 0
@@ -439,6 +439,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Still Got Smoke",
+      "subtitle": "Renz Cole",
+      "description": "UK Rap & Grime · 2026-12-09",
+      "url": "/releases/renz-cole-still-got-smoke/",
+      "date": "2026-12-09T18:00:39Z",
+      "keywords": [
+        "Renz Cole",
+        "UK Rap & Grime",
+        "Renz Cole - Still Got Smoke | UK Rap 2026 | NextGen Sessions",
+        "Still Got Smoke"
       ]
     },
     {

@@ -35,11 +35,16 @@ The generated `releases.json` is the single public release authority for the arc
 
 Every catalogue item gets a stable `/releases/{artist}-{track}/` page with canonical metadata, structured data, artist links, YouTube embed and related releases. `scripts/render-releases.py` also writes the same releases directly into `/releases/index.html`, so search crawlers and visitors without JavaScript can read the catalogue.
 
-## Homepage feature
+## Homepage feature — locked cinematic artwork standard
 
-Edit `homepage-feature.json` to select the homepage campaign. Set `type` to `single`, `album` or `mix`. Select a public entry by its catalogue `id`, or by its exact `title` and optional `artist`. The hero waits for the selected entry's publication date and public catalogue entry. While it waits, the playable feature in `index.html` is shown.
+Every new official single must use the approved Rudii Marka / Renz Cole cinematic homepage treatment. This is a permanent design requirement, not a one-off campaign.
 
-For a custom hero image, set `artwork` to a versioned path under `/assets/`. Use a wide image with the subject on the right, and add `artistPath` and `genre` when needed. The album spotlight skips an album already featured in the hero. Latest Releases keeps its regular catalogue refresh.
+- Preserve the original official square cover (prefer 2000 × 2000 or higher, 1:1). Show the full cover intact as foreground artwork, without stretching, cropping, or replacing its typography.
+- Use the same cover as a full-width cinematic backdrop, with the established dark gradient, subtle blur/contrast and starlight. Keep the separate track title, artist, genre and playback controls legible.
+- Keep the existing responsive cover layout on desktop and mobile. Do not revert to the landscape YouTube thumbnail design as the intended presentation.
+- The cover belongs in `assets/covers/<YouTubeVideoId>.jpg`, with `<YouTubeVideoId>-cover.jpg` supported as an alternate path. The official art takes precedence over YouTube thumbnails. If it is missing, treat the thumbnail as a temporary fallback only; restore the original cover promptly.
+- Source original covers from the designated Google Drive cover-art folder. Match artist/title and verified public YouTube video ID; do not publish unreleased images merely because they are in Drive. Prepare covers before release where practical and confirm the live homepage loads the square cover and matching backdrop after publication.
+- `cinematic-home.js` selects the latest verified public single, independently of the album spotlight. The release monitor and automatic Drive sync require separate activation; neither should change this artwork standard.
 
 ## New This Week release system
 

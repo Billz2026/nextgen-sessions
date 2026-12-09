@@ -193,7 +193,7 @@ for (const marker of [
   'fetchLiveChannelLatest()',
   'selectLongMixes',
   'selectAlbums',
-  'new URL("/api/latest?v=r8"',
+  'new URL("/api/latest?v=r9"',
 ]) {
   assert.ok(source.includes(marker), `Latest API source is missing: ${marker}`);
 }
@@ -519,3 +519,5 @@ assert.ok(latestFeedUpdater.includes('seconds >= minimum'), "Scheduled updater m
 assert.ok(latestFeedUpdater.includes('MINIMUM_REGULAR_SECONDS = 181'), "Channel-only singles must exceed the 180-second Short duration limit");
 assert.ok(latestFeedUpdater.includes('lead_without_edits'), "Song titles with parenthetical riddim names must not be misclassified as full mixes");
 console.log("Homepage Latest policy passed: Shorts/announcements blocked, verified singles, albums and mixes permitted.");
+
+await import("./test-release-monitor.mjs");

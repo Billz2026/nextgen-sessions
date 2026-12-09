@@ -310,23 +310,40 @@ function combinedItems(releases, mixes, albums, liveItems = []) {
   return [...byId.values()].sort((a, b) => publishedTimestamp(b) - publishedTimestamp(a));
 }
 
+// The independent Worker verifies public uploads centrally and exposes only
+// verified metadata. This binding is optional during rollout.
+async function fetchMonitorItems(context) {
+  if (!context.env?.RELEASE_MONITOR) return [];
+  try {
+    const response = await context.env.RELEASE_MONITOR.fetch("https://release-monitor.internal/latest");
+    if (!response.ok) return [];
+    const data = await response.json();
+    if (data.source !== "verified-youtube-release-monitor" || !Array.isArray(data.items)) return [];
+    return [...data.items, data.latestSingle].filter(item =>
+      item && validVideoId(item.id) && ["full-release","album","long-mix"].includes(item.contentType) &&
+      releasedNow(item) && trustedLatestFeedTitle(item.rawTitle) && safeTitle(item) &&
+      Number(item.durationSeconds) >= (item.contentType === "long-mix" ? 600 : 181));
+  } catch (_) { return []; }
+}
+
 export async function onRequestGet(context) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL("/api/latest?v=r8", context.request.url).toString());
+  const cacheKey = new Request(new URL("/api/latest?v=r9", context.request.url).toString());
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
+  const monitorItems = await fetchMonitorItems(context);
   const [releases, mixes, albums, liveLatest, savedFeed] = await Promise.all([
     fetchReleaseCatalogue(context).catch(() => []),
     fetchMixCatalogue(context),
     fetchAlbumCatalogue(context),
-    fetchLiveChannelLatest().catch(() => null),
+    monitorItems.length ? Promise.resolve(null) : fetchLiveChannelLatest().catch(() => null),
     fetchAssetJson(context, "/latest-feed.json", "r8").catch(() => null)
   ]);
 
   const saved = savedFeed?.source === "verified-youtube-channel-uploads" ? savedFeed.latest : null;
   const verifiedSaved = saved && validVideoId(saved.id) && ["full-release", "album", "long-mix"].includes(saved.contentType) && releasedNow(saved) && safeTitle(saved) && Number(saved.durationSeconds) >= (saved.contentType === "long-mix" ? 600 : 181) ? saved : null;
-  const feedItems = [verifiedSaved, liveLatest].filter(Boolean).sort((a,b) => publishedTimestamp(b)-publishedTimestamp(a));
+  const feedItems = [verifiedSaved, liveLatest, ...monitorItems].filter(Boolean).sort((a,b) => publishedTimestamp(b)-publishedTimestamp(a));
   const items = combinedItems(releases, mixes, albums, feedItems);
   if (!items.length) {
     return jsonResponse({
@@ -347,13 +364,13 @@ export async function onRequestGet(context) {
   ).filter(item => item?.contentType === "full-release");
 
   const output = jsonResponse({
-    source: liveLatest ? "verified-catalogues-plus-public-channel-feed" : "verified-full-length-catalogues",
+    source: monitorItems.length ? "verified-catalogues-plus-release-monitor" : liveLatest ? "verified-catalogues-plus-public-channel-feed" : "verified-full-length-catalogues",
     policy: "songs-albums-mixes-no-shorts",
     generatedAt: new Date().toISOString(),
     latest: items[0],
     releases: releaseItems.slice(0, 8),
     items: items.slice(0, 12)
-  }, "public, max-age=45, s-maxage=90, stale-while-revalidate=300");
+  }, monitorItems.length ? "public, max-age=15, s-maxage=15" : "public, max-age=45, s-maxage=90, stale-while-revalidate=300");
   context.waitUntil(cache.put(cacheKey, output.clone()));
   return output;
 }

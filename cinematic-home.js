@@ -38,20 +38,39 @@
     return response.json();
   }
 
+  let displayedPublished = 0;
+  let displayedId = "";
+  let lastDetails = "";
+  let refreshing = false;
+
   async function loadFeature() {
-    // Latest single belongs in the hero; albums have their own spotlight.
-    const [catalogue, feed] = await Promise.all([
+    // Keep the saved catalogue as a fallback, but the live endpoint can discover
+    // a public single before the static catalogue has been regenerated.
+    const [catalogue, feed, live] = await Promise.all([
       getJson("/releases.json").catch(() => ({})),
-      getJson("/latest-feed.json").catch(() => ({}))
+      getJson("/latest-feed.json").catch(() => ({})),
+      getJson("/api/latest").catch(() => ({}))
     ]);
     const valid = item => validId(item?.id) && item.contentType === "full-release" &&
       Number.isFinite(Date.parse(item.published)) && Date.parse(item.published) <= Date.now() &&
       !/\b(?:shorts?|teaser|trailer|promo|preview|announcement|coming soon|out tomorrow|out tonight|out now)\b/i.test(item.rawTitle || item.title || "");
     const verifiedFeed = valid(feed.latest) && Number(feed.latest.durationSeconds) >= 181 ? feed.latest : null;
-    const match = [...(catalogue.releases || []), verifiedFeed].filter(valid)
-      .sort((a,b) => Date.parse(b.published) - Date.parse(a.published))[0];
-    if (!match) return;
-    const feature = {type:"single", artist:match.artist, title:match.trackTitle || match.title, genre:match.group};
+    const liveReleases = live.policy === "songs-albums-mixes-no-shorts" && Array.isArray(live.releases)
+      ? live.releases : [];
+    // Catalogue records take precedence for identical IDs; an uncatalogued
+    // live record must be independently verified as longer than a Short.
+    const canonical = new Map();
+    for (const item of Array.isArray(catalogue.releases) ? catalogue.releases : []) {
+      if (valid(item)) canonical.set(item.id, item);
+    }
+    for (const item of [...liveReleases, verifiedFeed]) {
+      if (valid(item) && Number(item.durationSeconds) >= 181 && !canonical.has(item.id)) canonical.set(item.id, item);
+    }
+    const match = [...canonical.values()].sort((a,b) => Date.parse(b.published) - Date.parse(a.published))[0];
+    if (!match || Date.parse(match.published) < displayedPublished) return;
+    const details = match.url || "";
+    if (displayedId === match.id && lastDetails === details) return;
+    const feature = {type:"single", artist:match.artist, title:match.trackTitle || match.title, genre:match.group, artistPath: match.artistPath};
     const type = types.single;
 
     const id = match.id;
@@ -80,6 +99,9 @@
     if (!selected) return;
 
     if (artwork.src !== image.src) artwork.src = image.src;
+    displayedPublished = Date.parse(match.published);
+    displayedId = id;
+    lastDetails = details;
     hero.dataset.videoId = id;
     hero.dataset.kind = type.kind;
     hero.dataset.details = releasePath;
@@ -99,5 +121,15 @@
     document.dispatchEvent(new CustomEvent("ngs:homepage-feature", { detail: { albumId: album ? id : "" } }));
   }
 
-  loadFeature().catch(() => { /* The HTML includes a playable fallback release. */ });
+  async function refresh() {
+    if (refreshing || document.hidden) return;
+    refreshing = true;
+    try { await loadFeature(); }
+    catch (_) { /* The HTML includes a playable fallback release. */ }
+    finally { refreshing = false; }
+  }
+
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 })();

@@ -80,7 +80,8 @@
     const customArt = /^\/assets\/[a-zA-Z0-9/_-]+\.(?:webp|jpg|png)$/.test(feature.artwork) ? feature.artwork : "";
     const image = new Image();
     const cover = `/assets/covers/${id}.jpg`;
-    const images = [...new Set([cover, customArt,
+    const alternateCover = `/assets/covers/${id}-cover.jpg`;
+    const images = [...new Set([cover, alternateCover, customArt,
       album ? `/assets/albums/${id}.webp` : `/api/release-image?id=${id}`,
       `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
       `https://i.ytimg.com/vi/${id}/hqdefault.jpg`].filter(Boolean))];
@@ -105,8 +106,8 @@
     hero.dataset.videoId = id;
     hero.dataset.kind = type.kind;
     hero.dataset.details = releasePath;
-    hero.dataset.layout = selected === cover ? "cover" : album && !customArt ? "album" : "landscape";
-    hero.style.setProperty("--feature-cover", selected === cover ? `url("${cover}")` : "none");
+    hero.dataset.layout = (selected === cover || selected === alternateCover) ? "cover" : album && !customArt ? "album" : "landscape";
+    hero.style.setProperty("--feature-cover", (selected === cover || selected === alternateCover) ? `url("${selected}")` : "none");
     title.textContent = feature.title || match.albumTitle || match.trackTitle || match.title;
     artist.textContent = feature.artist || match.artist || "NextGen Sessions";
     artist.href = artistPath || (album ? "/albums/" : feature.type === "mix" ? "/mixes/" : "/artists/");

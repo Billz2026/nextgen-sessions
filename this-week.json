@@ -1,11 +1,28 @@
 {
-  "generatedAt": "2026-12-09T20:42:12.938Z",
+  "generatedAt": "2026-12-11T20:13:15.885Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-07",
   "weekEnd": "2026-12-13",
   "weekLabel": "7–13 December 2026",
   "mode": "week",
   "items": [
+    {
+      "artist": "NextGen Sessions",
+      "artistSlug": "",
+      "title": "Nextgen Sessions Presents : BEST OF 2026",
+      "genre": "NextGen Special Mixes",
+      "contentType": "long-mix",
+      "artistUrl": "/mixes/",
+      "releaseUrl": "/mixes/",
+      "dateLocal": "2026-12-11",
+      "dateLabel": "FRI 11 DEC",
+      "longDate": "Friday, 11 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-11T18:00:31.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=_z42Ewam020&size=card",
+      "source": "mix-catalogue"
+    },
     {
       "artist": "Renz Cole",
       "artistSlug": "renz-cole",

@@ -7,8 +7,8 @@
     "genericMixTitlesAllowed": true,
     "albumsAllowed": false
   },
-  "generatedAt": "2026-12-02T09:21:55.503001Z",
-  "total": 14,
+  "generatedAt": "2026-12-11T20:13:13.133573Z",
+  "total": 15,
   "counts": {
     "grime": 1,
     "hip-hop": 2,
@@ -16,7 +16,7 @@
     "dancehall": 4,
     "summer": 1,
     "bhangra": 2,
-    "other": 2
+    "other": 3
   },
   "mixes": [
     {
@@ -1071,6 +1071,101 @@
         }
       ],
       "thumbnail": "https://i.ytimg.com/vi/1mcXhXn-VP0/hqdefault.jpg"
+    },
+    {
+      "id": "_z42Ewam020",
+      "contentType": "long-mix",
+      "collection": "other",
+      "title": "Nextgen Sessions Presents : BEST OF 2026",
+      "label": "Full-length mix",
+      "name": "NextGen Mix",
+      "sequence": 0,
+      "published": "2026-12-11T18:00:31Z",
+      "durationSeconds": 5741,
+      "rawTitle": "Nextgen Sessions Presents : BEST OF 2026 | Special Mix | EDITOR'S PICKS (PART 1)",
+      "tracks": [
+        {
+          "start": 0,
+          "title": "Voss Carter - Sunshine on the Way Home"
+        },
+        {
+          "start": 299,
+          "title": "Marlo Saint - Play It Right"
+        },
+        {
+          "start": 520,
+          "title": "Jay Starks - Jamaica Avenue"
+        },
+        {
+          "start": 860,
+          "title": "Andre Kadeem - From Round Here"
+        },
+        {
+          "start": 1134,
+          "title": "Renz Cole - Catch My Wave"
+        },
+        {
+          "start": 1410,
+          "title": "Alonzo Ray - Pasadena"
+        },
+        {
+          "start": 1669,
+          "title": "Alia Bleu - If I Let You In"
+        },
+        {
+          "start": 2011,
+          "title": "Dean Lawson - Dangerous Love"
+        },
+        {
+          "start": 2373,
+          "title": "Asif Sultaan - Wazan"
+        },
+        {
+          "start": 2608,
+          "title": "Rudii Marka - Marked Rudeboi"
+        },
+        {
+          "start": 2870,
+          "title": "Arif Sial - Chitta Suit Pa Ke"
+        },
+        {
+          "start": 3168,
+          "title": "Leila Nour - Noor El Oud"
+        },
+        {
+          "start": 3467,
+          "title": "Reiss - No Comment"
+        },
+        {
+          "start": 3704,
+          "title": "Mizzy G - Corner to Crown"
+        },
+        {
+          "start": 3991,
+          "title": "Omari V - When Di Breeze Call"
+        },
+        {
+          "start": 4304,
+          "title": "Kemarco - Badman Don't Rush"
+        },
+        {
+          "start": 4624,
+          "title": "Deon Creed - Days Like These"
+        },
+        {
+          "start": 4893,
+          "title": "Jay Starks - Who Owns the Corner Now?"
+        },
+        {
+          "start": 5216,
+          "title": "Kemar Ranka - Top Ranka"
+        },
+        {
+          "start": 5455,
+          "title": "Reeko - Gully Boss"
+        }
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/_z42Ewam020/hqdefault.jpg"
     }
   ]
 }

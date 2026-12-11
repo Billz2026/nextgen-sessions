@@ -25,7 +25,7 @@
   let latestPlayerLoaded = false;
 
   // HOMEPAGE:AUTO-FALLBACK:START
-  const FALLBACK_LATEST = {"id":"X5OGlFlVLBE","contentType":"full-release","title":"Renz Cole – Still Got Smoke","artist":"Renz Cole","trackTitle":"Still Got Smoke","group":"UK Rap & Grime","published":"2026-12-09T18:00:39Z","url":"/releases/renz-cole-still-got-smoke/"};
+  const FALLBACK_LATEST = {"id":"_z42Ewam020","contentType":"long-mix","title":"Nextgen Sessions Presents : BEST OF 2026","published":"2026-12-11T18:00:31Z","url":"/mixes/","durationSeconds":5741};
 
   const FALLBACK_RELEASES = [
     {"id":"X5OGlFlVLBE","contentType":"full-release","title":"Renz Cole – Still Got Smoke","artist":"Renz Cole","trackTitle":"Still Got Smoke","group":"UK Rap & Grime","published":"2026-12-09T18:00:39Z","url":"/releases/renz-cole-still-got-smoke/"},

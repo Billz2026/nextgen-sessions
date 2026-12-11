@@ -167,7 +167,7 @@ def eligible_latest(item: dict) -> bool:
     if item.get("contentType") == "long-mix" and int(item.get("durationSeconds", 0) or 0) < 600:
         return False
     published = parse_date(str(item.get("published", "")))
-    return not published or published <= datetime.now(timezone.utc)
+    return published is not None and published <= datetime.now(timezone.utc)
 
 
 def latest_timestamp(item: dict) -> float:
@@ -219,32 +219,42 @@ def sync_homepage(releases: list[dict], mixes: list[dict], albums: list[dict]) -
 
     index_path = ROOT / "index.html"
     source = index_path.read_text(encoding="utf-8")
-    # The cinematic main banner is reserved for the latest published single.
-    single = max((item for item in releases if eligible_latest(normalise_release(item))), key=latest_timestamp)
-    single_id = esc(single["id"])
-    single_artist = esc(single["artist"])
-    single_title = esc(single["title"])
-    single_group = esc(single.get("group", ""))
-    watch = f"https://www.youtube.com/watch?v={single_id}"
+    # Main banner: newest verified published single or full-length mix.
+    feature_item = select_latest_content(releases, mixes, [])
+    feature_id = esc(feature_item["id"])
+    is_mix = feature_item["contentType"] == "long-mix"
+    feature_artist = esc("NextGen Sessions" if is_mix else feature_item["artist"])
+    feature_title = esc(feature_item.get("trackTitle") or feature_item["title"])
+    feature_group = esc("Full mix" if is_mix else feature_item.get("group", ""))
+    feature_kind = "Full mix" if is_mix else "Official release"
+    watch = f"https://www.youtube.com/watch?v={feature_id}"
     def sync_feature(match):
         feature = match.group(0)
-        feature = replace_once(feature, r'(data-video-id=")[^"]*(")', lambda m: m.group(1) + single_id + m.group(2), "feature id")
-        cover = f"/assets/covers/{single_id}.jpg"
+        feature = replace_once(feature, r'(data-video-id=")[^"]*(")', lambda m: m.group(1) + feature_id + m.group(2), "feature id")
+        feature = replace_once(feature, r'(data-kind=")[^"]*(")', lambda m: m.group(1) + feature_kind + m.group(2), "feature kind")
+        cover = f"/assets/covers/{feature_id}.jpg"
+        alternate_cover = f"/assets/covers/{feature_id}-cover.jpg"
+        if not (ROOT / cover.lstrip("/")).is_file() and (ROOT / alternate_cover.lstrip("/")).is_file():
+            cover = alternate_cover
         has_cover = (ROOT / cover.lstrip("/")).is_file()
-        artwork_url = cover if has_cover else f"/api/release-image?id={single_id}"
+        artwork_url = cover if has_cover else (
+            f"https://i.ytimg.com/vi/{feature_id}/maxresdefault.jpg" if is_mix else f"/api/release-image?id={feature_id}"
+        )
         layout = "cover" if has_cover else "landscape"
         backdrop = f"url({cover})" if has_cover else "none"
         feature = replace_once(feature, r'(data-layout=")[^"]*(")', lambda m: m.group(1) + layout + m.group(2), "feature layout")
         feature = replace_once(feature, r'(style="--feature-cover:)[^"]*(")', lambda m: m.group(1) + backdrop + m.group(2), "feature backdrop")
         feature = replace_once(feature, r'(id="home-feature-art" src=")[^"]*(")', lambda m: m.group(1) + artwork_url + m.group(2), "feature art")
-        artist_slug = re.sub(r"[^a-z0-9]+", "-", str(single["artist"]).lower()).strip("-")
-        artist_url = f"/artists/{artist_slug}/" if (ROOT / "artists" / artist_slug / "index.html").exists() else "/artists/"
-        feature = replace_once(feature, r'(<a id="home-feature-artist" href=")[^"]*(">).*?(</a>)', lambda m: m.group(1) + artist_url + m.group(2) + single_artist + m.group(3), "feature artist")
-        feature = replace_once(feature, r'(<span id="home-feature-genre">).*?(</span>)', lambda m: m.group(1) + single_group + m.group(2), "feature genre")
-        feature = replace_once(feature, r'(<h1 id="hero-title">).*?(</h1>)', lambda m: m.group(1) + single_title + m.group(2), "feature title")
+        artist_slug = re.sub(r"[^a-z0-9]+", "-", str(feature_item.get("artist", "")).lower()).strip("-")
+        artist_url = "/mixes/" if is_mix else (f"/artists/{artist_slug}/" if (ROOT / "artists" / artist_slug / "index.html").exists() else "/artists/")
+        feature = replace_once(feature, r'(<a id="home-feature-artist" href=")[^"]*(">).*?(</a>)', lambda m: m.group(1) + artist_url + m.group(2) + feature_artist + m.group(3), "feature artist")
+        feature = replace_once(feature, r'(<span id="home-feature-genre">).*?(</span>)', lambda m: m.group(1) + feature_group + m.group(2), "feature genre")
+        feature = replace_once(feature, r'(<h1 id="hero-title">).*?(</h1>)', lambda m: m.group(1) + feature_title + m.group(2), "feature title")
         feature = re.sub(r'(id="home-feature-(?:play|link)"[^>]*?href=")[^"]*(")', lambda m: m.group(1) + watch + m.group(2), feature)
+        feature = replace_once(feature, r'(id="home-feature-play")(?: data-release-play)?', lambda m: m.group(1) + ("" if is_mix else " data-release-play"), "feature play type")
+        feature = replace_once(feature, r'(<a class="home-play"[^>]*>.*?<span>).*?(</span>)', lambda m: m.group(1) + ("Play mix" if is_mix else "Play on site") + m.group(2), "feature play copy")
         return feature
-    source = replace_once(source, r'<section class="home-feature" id="home-feature".*?</section>', sync_feature, "cinematic homepage single")
+    source = replace_once(source, r'<section class="home-feature" id="home-feature".*?</section>', sync_feature, "cinematic homepage feature")
     # The homepage brand CTA is evergreen; the latest player links are updated below.
     source = replace_once(source, r'<div class="media-shell"[^>]*>', lambda _m: f'<div class="media-shell" data-content-kind="{esc(presentation["kind"])}" aria-label="{esc(presentation["label"] + ": " + latest_title)}">', "latest media shell")
     source = replace_once(source, r'(<strong id="latestTypeLabel">).*?(</strong>)', lambda m: m.group(1) + esc(presentation["label"]) + m.group(2), "latest type label")

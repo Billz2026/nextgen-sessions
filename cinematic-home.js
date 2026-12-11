@@ -45,23 +45,30 @@
 
   async function loadFeature() {
     // Keep the saved catalogue as a fallback, but the live endpoint can discover
-    // a public single before the static catalogue has been regenerated.
-    const [catalogue, feed, live] = await Promise.all([
+    // a public single or mix before the static catalogue has been regenerated.
+    const [catalogue, mixes, feed, live] = await Promise.all([
       getJson("/releases.json").catch(() => ({})),
+      getJson("/mixes.json").catch(() => ({})),
       getJson("/latest-feed.json").catch(() => ({})),
       getJson("/api/latest").catch(() => ({}))
     ]);
-    const valid = item => validId(item?.id) && item.contentType === "full-release" &&
+    const valid = item => validId(item?.id) && ["full-release", "long-mix"].includes(item.contentType) &&
+      (item.contentType !== "long-mix" || Number(item.durationSeconds) >= 600) &&
       Number.isFinite(Date.parse(item.published)) && Date.parse(item.published) <= Date.now() &&
       !/\b(?:shorts?|teaser|trailer|promo|preview|announcement|coming soon|out tomorrow|out tonight|out now)\b/i.test(item.rawTitle || item.title || "");
-    const verifiedFeed = valid(feed.latest) && Number(feed.latest.durationSeconds) >= 181 ? feed.latest : null;
-    const liveReleases = live.policy === "songs-albums-mixes-no-shorts" && Array.isArray(live.releases)
-      ? live.releases : [];
+    const verifiedFeed = feed.source === "verified-youtube-channel-uploads" && valid(feed.latest) && Number(feed.latest.durationSeconds) >= 181 ? feed.latest : null;
+    const liveReleases = live.policy === "songs-albums-mixes-no-shorts"
+      ? [ ...(Array.isArray(live.releases) ? live.releases : []), ...(Array.isArray(live.items) ? live.items : []), live.latest ] : [];
     // Catalogue records take precedence for identical IDs; an uncatalogued
     // live record must be independently verified as longer than a Short.
     const canonical = new Map();
     for (const item of Array.isArray(catalogue.releases) ? catalogue.releases : []) {
       if (valid(item)) canonical.set(item.id, item);
+    }
+    if (mixes.source === "youtube-mix-archives-and-channel-uploads" && mixes.contentPolicy?.shortsAllowed === false) {
+      for (const item of Array.isArray(mixes.mixes) ? mixes.mixes : []) {
+        if (valid(item) && item.contentType === "long-mix") canonical.set(item.id, item);
+      }
     }
     for (const item of [...liveReleases, verifiedFeed]) {
       if (valid(item) && Number(item.durationSeconds) >= 181 && !canonical.has(item.id)) canonical.set(item.id, item);
@@ -70,8 +77,10 @@
     if (!match || Date.parse(match.published) < displayedPublished) return;
     const details = match.url || "";
     if (displayedId === match.id && lastDetails === details) return;
-    const feature = {type:"single", artist:match.artist, title:match.trackTitle || match.title, genre:match.group, artistPath: match.artistPath};
-    const type = types.single;
+    const feature = match.contentType === "long-mix"
+      ? {type:"mix", artist:"NextGen Sessions", title:match.rawTitle?.split("|")[0].trim() || match.title, genre:"Full mix"}
+      : {type:"single", artist:match.artist, title:match.trackTitle || match.title, genre:match.group, artistPath:match.artistPath};
+    const type = types[feature.type];
 
     const id = match.id;
     const album = feature.type === "album";
@@ -82,7 +91,7 @@
     const cover = `/assets/covers/${id}.jpg`;
     const alternateCover = `/assets/covers/${id}-cover.jpg`;
     const images = [...new Set([cover, alternateCover, customArt,
-      album ? `/assets/albums/${id}.webp` : `/api/release-image?id=${id}`,
+      album ? `/assets/albums/${id}.webp` : feature.type === "single" ? `/api/release-image?id=${id}` : "",
       `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
       `https://i.ytimg.com/vi/${id}/hqdefault.jpg`].filter(Boolean))];
 

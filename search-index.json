@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T20:13:15.255Z",
-  "total": 181,
+  "generatedAt": "2026-12-15T02:31:37.811Z",
+  "total": 182,
   "counts": {
     "artists": 36,
-    "releases": 125,
+    "releases": 126,
     "genres": 8,
     "mixes": 12,
     "upcomingReleases": 0
@@ -439,6 +439,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Scenes They'll Never See",
+      "subtitle": "Reiss",
+      "description": "UK Rap & Grime · 2026-12-14",
+      "url": "/releases/reiss-scenes-theyll-never-see/",
+      "date": "2026-12-14T18:00:01Z",
+      "keywords": [
+        "Reiss",
+        "UK Rap & Grime",
+        "Reiss - Scenes They'll Never See | UK Rap 2026 | NextGen Sessions",
+        "Scenes They'll Never See"
       ]
     },
     {

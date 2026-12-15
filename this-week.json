@@ -1,10 +1,27 @@
 {
-  "generatedAt": "2026-12-14T06:29:15.944Z",
+  "generatedAt": "2026-12-15T02:31:37.707Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-14",
   "weekEnd": "2026-12-20",
   "weekLabel": "14–20 December 2026",
-  "mode": "empty",
-  "items": [],
+  "mode": "week",
+  "items": [
+    {
+      "artist": "Reiss",
+      "artistSlug": "reiss",
+      "title": "Scenes They'll Never See",
+      "genre": "UK Rap & Grime",
+      "artistUrl": "/artists/reiss/",
+      "releaseUrl": "/releases/reiss-scenes-theyll-never-see/",
+      "dateLocal": "2026-12-14",
+      "dateLabel": "MON 14 DEC",
+      "longDate": "Monday, 14 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-14T18:00:01.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=7Tc9qH7MqGc&size=card",
+      "source": "catalogue"
+    }
+  ],
   "nextUp": null
 }

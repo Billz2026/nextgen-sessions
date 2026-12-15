@@ -5,13 +5,13 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-09T20:42:08.076984Z",
-  "total": 125,
+  "generatedAt": "2026-12-15T02:31:35.257818Z",
+  "total": 126,
   "counts": {
     "US Drill": 1,
     "Dancehall": 41,
     "Reggae": 3,
-    "UK Rap & Grime": 23,
+    "UK Rap & Grime": 24,
     "Hip-Hop / G-Funk": 25,
     "Asian": 8,
     "Lovers Rock": 8,
@@ -23,6 +23,18 @@
   },
   "verifiedExtras": 2,
   "releases": [
+    {
+      "id": "7Tc9qH7MqGc",
+      "contentType": "full-release",
+      "artist": "Reiss",
+      "title": "Scenes They'll Never See",
+      "group": "UK Rap & Grime",
+      "published": "2026-12-14T18:00:01Z",
+      "durationSeconds": 235,
+      "rawTitle": "Reiss - Scenes They'll Never See | UK Rap 2026 | NextGen Sessions",
+      "slug": "reiss-scenes-theyll-never-see",
+      "url": "/releases/reiss-scenes-theyll-never-see/"
+    },
     {
       "id": "X5OGlFlVLBE",
       "contentType": "full-release",

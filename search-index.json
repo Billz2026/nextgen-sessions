@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-15T02:31:37.811Z",
-  "total": 182,
+  "generatedAt": "2026-12-16T19:40:21.095Z",
+  "total": 183,
   "counts": {
     "artists": 36,
-    "releases": 126,
+    "releases": 127,
     "genres": 8,
     "mixes": 12,
     "upcomingReleases": 0
@@ -439,6 +439,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dil Mangda",
+      "subtitle": "Ravi Heer",
+      "description": "Asian · 2026-12-16",
+      "url": "/releases/ravi-heer-dil-mangda/",
+      "date": "2026-12-16T18:00:18Z",
+      "keywords": [
+        "Ravi Heer",
+        "Asian",
+        "Ravi Heer – Dil Mangda | Punjabi 2026 | NextGen Sessions",
+        "Dil Mangda"
       ]
     },
     {

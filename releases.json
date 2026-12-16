@@ -5,15 +5,15 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-15T02:31:35.257818Z",
-  "total": 126,
+  "generatedAt": "2026-12-16T19:40:18.296674Z",
+  "total": 127,
   "counts": {
     "US Drill": 1,
     "Dancehall": 41,
     "Reggae": 3,
     "UK Rap & Grime": 24,
     "Hip-Hop / G-Funk": 25,
-    "Asian": 8,
+    "Asian": 9,
     "Lovers Rock": 8,
     "R&B & Soul": 10,
     "Late Night Afro": 4,
@@ -23,6 +23,18 @@
   },
   "verifiedExtras": 2,
   "releases": [
+    {
+      "id": "kVZYszERTBM",
+      "contentType": "full-release",
+      "artist": "Ravi Heer",
+      "title": "Dil Mangda",
+      "group": "Asian",
+      "published": "2026-12-16T18:00:18Z",
+      "durationSeconds": 223,
+      "rawTitle": "Ravi Heer – Dil Mangda | Punjabi 2026 | NextGen Sessions",
+      "slug": "ravi-heer-dil-mangda",
+      "url": "/releases/ravi-heer-dil-mangda/"
+    },
     {
       "id": "7Tc9qH7MqGc",
       "contentType": "full-release",

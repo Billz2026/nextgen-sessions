@@ -25,15 +25,15 @@
   let latestPlayerLoaded = false;
 
   // HOMEPAGE:AUTO-FALLBACK:START
-  const FALLBACK_LATEST = {"id":"7Tc9qH7MqGc","contentType":"full-release","title":"Reiss – Scenes They'll Never See","artist":"Reiss","trackTitle":"Scenes They'll Never See","group":"UK Rap & Grime","published":"2026-12-14T18:00:01Z","url":"/releases/reiss-scenes-theyll-never-see/"};
+  const FALLBACK_LATEST = {"id":"kVZYszERTBM","contentType":"full-release","title":"Ravi Heer – Dil Mangda","artist":"Ravi Heer","trackTitle":"Dil Mangda","group":"Asian","published":"2026-12-16T18:00:18Z","url":"/releases/ravi-heer-dil-mangda/"};
 
   const FALLBACK_RELEASES = [
+    {"id":"kVZYszERTBM","contentType":"full-release","title":"Ravi Heer – Dil Mangda","artist":"Ravi Heer","trackTitle":"Dil Mangda","group":"Asian","published":"2026-12-16T18:00:18Z","url":"/releases/ravi-heer-dil-mangda/"},
     {"id":"7Tc9qH7MqGc","contentType":"full-release","title":"Reiss – Scenes They'll Never See","artist":"Reiss","trackTitle":"Scenes They'll Never See","group":"UK Rap & Grime","published":"2026-12-14T18:00:01Z","url":"/releases/reiss-scenes-theyll-never-see/"},
     {"id":"X5OGlFlVLBE","contentType":"full-release","title":"Renz Cole – Still Got Smoke","artist":"Renz Cole","trackTitle":"Still Got Smoke","group":"UK Rap & Grime","published":"2026-12-09T18:00:39Z","url":"/releases/renz-cole-still-got-smoke/"},
     {"id":"mX4vYtoe1gs","contentType":"full-release","title":"Rudii Marka – Evil Can't Catch Mi","artist":"Rudii Marka","trackTitle":"Evil Can't Catch Mi","group":"Dancehall","published":"2026-12-07T18:00:31Z","url":"/releases/rudii-marka-evil-cant-catch-mi/"},
     {"id":"uDd_FzcRAzI","contentType":"full-release","title":"Reeko x Keisha – Mi Nuh Follow Yuh","artist":"Reeko x Keisha","trackTitle":"Mi Nuh Follow Yuh","group":"Dancehall","published":"2026-12-02T18:00:00Z","url":"/releases/keisha-mi-nuh-follow-yuh/"},
-    {"id":"iSebMrECDXs","contentType":"full-release","title":"Reeko – We Run Dat","artist":"Reeko","trackTitle":"We Run Dat","group":"Dancehall","published":"2026-11-30T18:00:11Z","url":"/releases/reeko-we-run-dat/"},
-    {"id":"PFLIYHfUTsM","contentType":"full-release","title":"Brix Knox – Knock Knock Who's There?","artist":"Brix Knox","trackTitle":"Knock Knock Who's There?","group":"US Drill","published":"2026-11-23T18:00:17Z","url":"/releases/brix-knox-knock-knock-whos-there/"}
+    {"id":"iSebMrECDXs","contentType":"full-release","title":"Reeko – We Run Dat","artist":"Reeko","trackTitle":"We Run Dat","group":"Dancehall","published":"2026-11-30T18:00:11Z","url":"/releases/reeko-we-run-dat/"}
   ];
   // HOMEPAGE:AUTO-FALLBACK:END
 

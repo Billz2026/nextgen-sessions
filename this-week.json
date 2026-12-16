@@ -1,11 +1,27 @@
 {
-  "generatedAt": "2026-12-15T02:31:37.707Z",
+  "generatedAt": "2026-12-16T19:40:20.959Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-14",
   "weekEnd": "2026-12-20",
   "weekLabel": "14–20 December 2026",
   "mode": "week",
   "items": [
+    {
+      "artist": "Ravi Heer",
+      "artistSlug": "",
+      "title": "Dil Mangda",
+      "genre": "Asian",
+      "artistUrl": "/artists/",
+      "releaseUrl": "/releases/ravi-heer-dil-mangda/",
+      "dateLocal": "2026-12-16",
+      "dateLabel": "WED 16 DEC",
+      "longDate": "Wednesday, 16 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-16T18:00:18.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=kVZYszERTBM&size=card",
+      "source": "catalogue"
+    },
     {
       "artist": "Reiss",
       "artistSlug": "reiss",

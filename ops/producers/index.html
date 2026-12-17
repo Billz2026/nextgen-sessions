@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producer review | NextGen Sessions</title><meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f0e;color:#f4ebdb;font:15px/1.6 system-ui,sans-serif}main{max-width:1000px;padding:28px 20px;margin:auto}h1{font-size:30px;margin:0}h2{font-size:22px}p{color:#c7bfb0}section{border:1px solid #594c34;padding:18px;border-radius:10px;margin:16px 0;background:#191714}input,button,select{font:inherit;padding:10px;border:1px solid #8d7853;border-radius:6px;max-width:100%}input,select{background:#100f0e;color:#f4ebdb}button{background:#e5c478;color:#15130f;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#24211b;color:#e5c478}label{display:block;margin:8px 0}label input:not([type=checkbox]){display:block;width:100%}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.entry{display:block;text-align:left;width:100%;padding:12px;margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto;border:1px solid #594c34;padding:10px;background:#100f0e}[hidden]{display:none!important}a{color:#e5c478}
+</style></head><body><main><h1>Producer submissions</h1><p>Private review and licence evidence. Approval assigns one song only. Do not approve without independent rights checks.</p>
+<section id="login"><h2>Access</h2><form id="login-form"><label>Producer administration key<input id="key" type="password" required autocomplete="off"></label><button>Open review queue</button></form></section>
+<div id="workspace" hidden><div class="toolbar"><button id="refresh">Refresh submissions</button><button id="logout" class="secondary">Sign out</button></div>
+<section><h2>Review queue</h2><div id="entries"></div><button id="more" hidden>Load more</button></section>
+<section id="details" hidden><h2 id="detail-title">Submission</h2><p id="disposition"></p><div class="toolbar"><button id="download">Download audio</button><button id="evidence">Download licence evidence</button></div><pre id="record"></pre>
+<form id="review-form"><label>Decision<select id="decision"><option value="">Choose…</option><option value="approved">Approve</option><option value="rejected">Reject</option></select></label>
+<label>Single finished song title (required to approve)<input id="song" maxlength="150"></label><label><input type="checkbox" id="verified"> I have independently checked the producer's authority and sample clearances, and have confirmed this one-song agreement and credit arrangements.</label>
+<button>Record final decision</button></form></section></div><p role="status" id="status"></p></main>
+<script src="/ops/producers/review.js" defer></script></body></html>

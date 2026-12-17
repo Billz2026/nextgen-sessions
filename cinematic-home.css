@@ -1061,3 +1061,6 @@ body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-art{
   body.ngs-cinematic-home .home-mix-card {grid-template-columns:clamp(94px,30vw,140px) minmax(0,1fr);gap:13px}
   body.ngs-cinematic-home .home-mix-copy h3 {font-size:1.22rem}
 }
+
+/* The two spotlight labels share the same editorial hierarchy. */
+body.ngs-cinematic-home.ngs-dashboard-2027 .dash-mix .dash-label h2{font-size:12px;color:#e6c77f;text-transform:uppercase;letter-spacing:.12em;font-weight:800}

@@ -40,6 +40,31 @@ async function capture(page, viewport, name) {
 }
 
 try {
+  // Validate submissions first and independently of unrelated catalogue interactions.
+  for (const viewport of [...pages,{width:1440,height:640,label:"compact desktop"},{width:1366,height:650,label:"short desktop"}]) {
+    const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
+    await page.goto(site+"/submit.html",{waitUntil:"domcontentloaded"});
+    await page.locator(".submit-content-grid").waitFor();
+    await page.locator(".site-header.ngs-nav-ready").waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    const primary=page.getByRole("link",{name:"Message us on TikTok",exact:true});
+    assert.equal(await primary.getAttribute("href"),"https://www.tiktok.com/@nextgensessions");
+    assert.equal(await page.getByRole("link",{name:"Message on Instagram",exact:true}).getAttribute("href"),"https://www.instagram.com/next.gensessions/");
+    const box=await primary.boundingBox();
+    assert.ok(box&&box.height>=44&&box.y+box.height<=viewport.height,"TikTok CTA must be tappable and visible on first screen");
+    const layout=await page.evaluate(()=>{const main=document.querySelector("main");return {w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,mainHeight:main.clientHeight,mainScroll:main.scrollHeight,footer:document.querySelector(".site-footer").getBoundingClientRect().bottom};});
+    assert.ok(layout.sw<=layout.w+2,"Submission horizontal overflow "+JSON.stringify(layout));
+    if(viewport.width>=680&&viewport.height>=640){
+      assert.ok(layout.sh<=layout.h+2&&layout.footer<=layout.h+2&&layout.mainScroll<=layout.mainHeight+2,"Submission must fit entirely without scrolling "+viewport.label+" "+JSON.stringify(layout));
+    }
+    await capture(page,viewport,"submit");
+    await page.getByLabel("Your submission message").fill("Artist name: QA test\nTrack title: Test track");
+    await page.getByRole("button",{name:"Copy message",exact:true}).click();
+    await page.locator("#copy-status").filter({hasText:/Copied|selected/}).waitFor({state:"visible"});
+    assert.equal(await page.locator("main form").count(),0,"Music messages must not be submitted to the website");
+    console.log("PASS: "+viewport.label+" TikTok submission and layout "+JSON.stringify(layout));
+    await page.close();
+  }
   for (const viewport of pages) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
     await page.goto(site + "/artists/dean-lawson/", { waitUntil: "domcontentloaded", timeout: 30000 });
@@ -322,20 +347,6 @@ try {
       const layout=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,footer:document.querySelector(".site-footer")?.getBoundingClientRect().bottom}));
       assert.ok(layout.sw<=layout.w+2,route+" horizontal overflow "+JSON.stringify(layout));
       if(route!=="/"&&viewport.width>=680&&viewport.height>=480)assert.ok(layout.sh<=layout.h+2&&layout.footer<=layout.h+2,route+" document must fit "+JSON.stringify(layout));
-      if(route==="/submit.html"){
-        const primary=page.getByRole("link",{name:"Message us on TikTok",exact:true});
-        assert.equal(await primary.getAttribute("href"),"https://www.tiktok.com/@nextgensessions");
-        assert.equal(await page.getByRole("link",{name:"Message on Instagram",exact:true}).getAttribute("href"),"https://www.instagram.com/next.gensessions/");
-        const box=await primary.boundingBox();
-        assert.ok(box && box.height>=44 && box.y+box.height<=viewport.height,"TikTok CTA must be tappable and visible on first screen");
-        await capture(page,viewport,"submit");
-        const message=page.getByLabel("Your submission message");
-        await message.fill("Artist name: QA test\nTrack title: Test track");
-        await page.getByRole("button",{name:"Copy message",exact:true}).click();
-        await page.locator("#copy-status").filter({hasText:/Copied|selected/}).waitFor({state:"visible"});
-        assert.equal(await page.locator("main form").count(),0,"Music messages must not be submitted to the website");
-        console.log("PASS: "+viewport.label+" TikTok submission CTA, Instagram fallback and copy message");
-      }
       console.log("PASS: viewport "+viewport.label+" "+route);
     }
     await page.goto(site+"/search/?q=dancehall",{waitUntil:"domcontentloaded"});

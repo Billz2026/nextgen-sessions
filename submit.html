@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Submit Music by DM | NextGen Sessions</title>
-  <meta name="description" content="Send one finished track to NextGen Sessions by Instagram DM for consideration.">
+  <title>Submit Music on TikTok | NextGen Sessions</title>
+  <meta name="description" content="Submit your music or collaboration idea directly to NextGen Sessions on TikTok. One finished track, one message, no upload form.">
   <link rel="canonical" href="https://nextgensessions.com/submit">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Submit Music by DM | NextGen Sessions">
-  <meta property="og:description" content="Send one finished track and a short artist introduction by Instagram DM.">
+  <meta property="og:title" content="Submit Music on TikTok | NextGen Sessions">
+  <meta property="og:description" content="Send one finished track and a short artist introduction directly to NextGen Sessions on TikTok.">
   <meta property="og:url" content="https://nextgensessions.com/submit">
   <meta property="og:image" content="https://nextgensessions.com/assets/nextgen-social-card.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +19,85 @@
   <link rel="stylesheet" href="/styles.css?v=20260809-header1">
   
 <link rel="stylesheet" href="/editorial-master-2027.css?v=2">
+<style>
+/* Submission-only styling. Shared header, navigation and footer are unchanged. */
+html body.ngs-submit-page main.submit-page{
+  width:min(1180px,calc(100% - 40px));max-width:1180px;gap:12px;padding:16px 0 20px;
+}
+html body.ngs-submit-page{height:auto;min-height:100dvh}
+html body.ngs-submit-page main#main-content{flex:1 0 auto;min-height:auto;overflow:visible}
+.ngs-submit-page .editorial-page .submit-intro{
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(285px,.8fr);
+  align-items:center;gap:24px;padding:clamp(20px,3.1vw,36px);
+  border-color:#b69b5f66;background:#191610;
+}
+.ngs-submit-page .editorial-page .submit-intro::before{
+  background:linear-gradient(90deg,#18140ff5 0%,#18140eea 46%,#18140ec9 100%),
+  url('/assets/editorial-studio-2027.svg') right center/auto 145% no-repeat;
+}
+.ngs-submit-page .editorial-page h1{font-size:clamp(30px,3.65vw,48px)!important;max-width:700px;margin:9px 0 11px!important}
+.ngs-submit-page .editorial-page h2{font-size:clamp(21px,2vw,25px)!important;margin:0 0 6px!important}
+.ngs-submit-page .editorial-page p,.ngs-submit-page .editorial-page li{font-size:14px;line-height:1.55!important}
+.ngs-submit-page .editorial-page .eyebrow{font-size:11px!important;letter-spacing:.13em}
+.submit-hero-copy p:not(.eyebrow){max-width:560px;color:#ded5c5;font-size:15px}
+.submit-profile{background:#100e0de8;border:1px solid #bba05e6b;border-radius:12px;padding:18px;min-width:0}
+.submit-profile-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.submit-platform-icon{width:44px;height:44px;border-radius:11px;background:#242019;border:1px solid #b99d624d;display:grid;place-items:center;color:#e5c478;flex:none}
+.submit-platform-icon svg{width:24px;height:24px}
+.submit-platform-name{font-weight:750;color:#f4f0e6;font-size:17px;line-height:1.25}
+.submit-platform-handle{font-size:13px;color:#e5c478;overflow-wrap:anywhere}
+html body.ngs-submit-page .editorial-page .submit-button{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px!important;
+  padding:12px 14px!important;font:750 14px/1.3 system-ui!important;letter-spacing:0!important;
+  text-transform:none!important;border-radius:8px;text-align:center;text-decoration:none;
+}
+html body.ngs-submit-page .editorial-page .submit-button svg{width:19px;height:19px;flex:none}
+html body.ngs-submit-page .editorial-page .submit-primary{
+  background:linear-gradient(135deg,#f2db9f,#d5ad65);border:1px solid #e5c478;color:#191209;
+}
+html body.ngs-submit-page .editorial-page .submit-primary:hover{background:#f0d69a}
+html body.ngs-submit-page .editorial-page .submit-secondary{color:#e5c478;background:#201b14;border:1px solid #a98b5166}
+html body.ngs-submit-page .editorial-page .submit-secondary:hover{background:#342818;border-color:#e5c478}
+.submit-profile .submit-hint{font-size:12px!important;color:#bcb2a2;text-align:center;margin:10px 0 0}
+.ngs-submit-page .editorial-page .submit-content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:12px;align-items:start}
+.ngs-submit-page .editorial-page .dm-card{padding:clamp(16px,2.2vw,25px);background:linear-gradient(145deg,#1c1813,#131313 70%);border-color:#a98b5152}
+.submit-template{margin:14px 0 10px;padding:15px 16px;background:#0d0d0d;border:1px solid #b99d6242;border-radius:9px}
+.submit-template label{display:block;color:#e5c478;font-weight:750;font-size:13px;margin-bottom:9px}
+.submit-template textarea{
+  display:block;width:100%;min-height:155px;height:155px;resize:vertical;background:transparent;color:#f1eadb;border:0;
+  padding:0;font:14px/1.65 system-ui,sans-serif;border-radius:3px;overflow:auto;
+}
+.submit-template textarea:focus-visible{outline:2px solid #e5c478;outline-offset:4px}
+.submit-template .submit-button{margin-top:10px}
+.submit-continue{display:flex;justify-content:center;align-items:center;min-height:42px;color:#e5c478;font-size:13px;text-align:center;text-underline-offset:3px;font-weight:700;margin-top:4px}
+.submit-template .copy-status{font-size:13px!important;color:#e5c478;margin-top:9px}
+.submit-guidance{display:flex;flex-direction:column;gap:12px;min-width:0}
+.submit-steps{display:grid;gap:9px;list-style:none;padding:0;margin:12px 0 0;counter-reset:ngs-submit-step}
+.submit-steps li{display:flex;gap:11px;align-items:flex-start;counter-increment:ngs-submit-step;margin:0!important}
+.submit-steps li::before{content:counter(ngs-submit-step);flex:0 0 26px;height:26px;display:grid;place-items:center;border:1px solid #b99d625c;border-radius:50%;background:#241d13;color:#e5c478;font-size:12px;font-weight:800}
+.submit-steps strong{color:#f3ecdf}
+.submit-steps span{min-width:0;padding-top:2px}
+.submit-guide-divider{height:1px;border:0;background:#a98b5140;margin:14px 0}
+.submit-contact-copy{font-size:13px!important}
+.submit-contact-copy a{color:#e5c478;overflow-wrap:anywhere;text-underline-offset:3px}
+.submit-social-note{margin-top:12px!important}
+.submit-page :is(a,button):focus-visible{outline:2px solid #f3d99b;outline-offset:3px}
+.submit-page .submit-button[hidden]{display:none!important}
+@media(max-width:850px){
+  html body.ngs-submit-page main.submit-page{width:calc(100% - 28px)}
+  .ngs-submit-page .editorial-page .submit-intro{grid-template-columns:1fr;gap:16px}
+  .ngs-submit-page .editorial-page .submit-content-grid{grid-template-columns:1fr}
+  .submit-profile{padding:14px}
+}
+@media(max-width:640px){
+  html body.ngs-submit-page main.submit-page{width:calc(100% - 24px);padding:12px 0 16px}
+  .ngs-submit-page .editorial-page .submit-intro{padding:19px 16px}
+  .ngs-submit-page .editorial-page h1{font-size:31px!important}
+  .submit-hero-copy p:not(.eyebrow){font-size:14px}
+  .submit-template{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.submit-page .button{transition:none}.submit-page .button:hover{transform:none}}
+</style>
 </head>
 <body class="ngs-submit-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,56 +105,58 @@
 
 <main id="main-content" class="submit-page editorial-page">
   <section class="submit-intro editorial-hero" aria-labelledby="submit-heading">
-    <p class="eyebrow">Artist submissions</p>
-    <h1 id="submit-heading">Your music. Your next chapter.</h1>
-    <p>Independent artists, original music. Send one finished track to NextGen Sessions for consideration. No account or upload form required.</p>
-    <div class="submit-actions">
-      <a class="button button-primary" href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener" data-track="submit_open_instagram">Submit via Instagram</a>
-      <a class="button button-secondary" href="mailto:submissions@nextgensessions.com?subject=NextGen%20Sessions%20Music%20Submission&amp;body=Artist%20name%3A%0D%0ATrack%20title%3A%0D%0AGenre%3A%0D%0ACity%20%2F%20country%3A%0D%0ASocial%20handle%3A%0D%0AListening%20link%3A%0D%0AWhy%20this%20track%3A%0D%0A" data-track="submit_email_backup">Email instead</a>
+    <div class="submit-hero-copy">
+      <p class="eyebrow">Artist submissions &amp; collaborations</p>
+      <h1 id="submit-heading">Your music.<br>Your next chapter.</h1>
+      <p>Have a finished track or a collaboration idea? Get in touch with NextGen Sessions directly on TikTok. No website account, upload or email required.</p>
+    </div>
+    <div class="submit-profile">
+      <div class="submit-profile-heading">
+        <span class="submit-platform-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v12a4 4 0 1 1-4-4m4-8c0 4 3 6 6 6"/></svg></span>
+        <div><div class="submit-platform-name">TikTok</div><div class="submit-platform-handle">@nextgensessions</div></div>
+      </div>
+      <a class="button submit-button submit-primary" href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener noreferrer" data-submit-channel="tiktok">Message us on TikTok <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      <p class="submit-hint">Opens our profile. Sign in and tap <strong>Message</strong> to send your submission.</p>
     </div>
   </section>
 
-  <div class="dm-grid">
+  <div class="submit-content-grid">
     <section class="dm-card" aria-labelledby="dm-heading">
-      <p class="eyebrow">Instagram submission</p>
       <h2 id="dm-heading">Send your best track</h2>
-      <a class="dm-handle" href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">@next.gensessions</a>
-      <p>Keep it focused. One strong, finished track is more useful than a folder of unfinished music.</p>
-
-      <div class="dm-template">
-        <div class="template-heading"><p>Include these seven details:</p><button class="button button-secondary" type="button" data-copy-submission>Copy DM template</button></div><p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
-        <ol>
-          <li><strong>Artist name</strong></li>
-          <li><strong>Track title</strong></li>
-          <li><strong>Genre</strong></li>
-          <li><strong>City / country</strong></li>
-          <li><strong>Your main social handle</strong></li>
-          <li><strong>Listening link</strong> — YouTube, SoundCloud or another accessible link</li>
-          <li><strong>One sentence</strong> explaining why this track represents you</li>
-        </ol>
+      <p>Complete the message below, copy it and send everything in one TikTok DM. Nothing you type here is submitted to the website.</p>
+      <div class="submit-template">
+        <label for="submission-template">Your submission message</label>
+        <textarea id="submission-template" autocomplete="off" spellcheck="false" aria-describedby="template-note">Artist name:
+Track title:
+Genre:
+City / country:
+Listening link:
+Short introduction:</textarea>
+        <button class="button submit-button submit-secondary" type="button" id="copy-template" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> <span>Copy message</span></button>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <a class="submit-continue" href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener noreferrer" data-submit-channel="tiktok">Open TikTok to send your message</a>
       </div>
-
-      <div class="notice"><strong>Important:</strong> Send a link, not a large audio attachment. Check that the link opens without requesting access.</div>
+      <p id="template-note">Use one finished original track you have permission to share. A public YouTube or SoundCloud link is ideal; make sure it opens without requesting access.</p>
+      <p class="submit-social-note"><strong>Collaborations:</strong> Send a short introduction, your role and a link to your work instead.</p>
     </section>
 
-    <aside class="sidebar-stack" aria-label="Submission guidance">
-      <section class="dm-card">
-        <p class="eyebrow">Before sending</p>
-        <h3>What we consider</h3>
-        <ul>
-          <li>Original music you are authorised to submit</li>
-          <li>Finished, clean audio</li>
-          <li>A clear artist identity</li>
-          <li>Music suited to the NextGen catalogue</li>
-          <li>Strong visual or campaign potential</li>
-        </ul>
+    <aside class="submit-guidance" aria-label="Submission guidance">
+      <section class="dm-card" aria-labelledby="how-to-heading">
+        <h2 id="how-to-heading">How to submit</h2>
+        <ol class="submit-steps">
+          <li><span><strong>Prepare your message.</strong> Fill in the message and include one accessible listening link.</span></li>
+          <li><span><strong>Open TikTok.</strong> Visit @nextgensessions, tap Message and paste your details.</span></li>
+          <li><span><strong>Wait for a reply.</strong> We respond when there is a genuine fit. Please don't send repeated requests.</span></li>
+        </ol>
+        <hr class="submit-guide-divider">
+        <p>Submissions are reviewed for consideration. Sending a track does not guarantee a release, placement or feedback.</p>
       </section>
-
-      <section class="dm-card">
-        <p class="eyebrow">What happens next</p>
-        <h3>Review &amp; consideration</h3>
-        <p>NextGen Sessions reviews suitable submissions and replies where there is a genuine fit. Sending a track does not guarantee feedback, placement or release.</p>
-        <p>Instagram not available? Email <a class="email-link" href="mailto:submissions@nextgensessions.com">submissions@nextgensessions.com</a>.</p>
+      <section class="dm-card" aria-labelledby="alternative-heading">
+        <h2 id="alternative-heading">Can't message on TikTok?</h2>
+        <p>Use Instagram as an alternative and send the same message to @next.gensessions.</p>
+        <a class="button submit-button submit-secondary" style="margin-top:12px" href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener noreferrer" data-submit-channel="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Message on Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <hr class="submit-guide-divider">
+        <p class="submit-contact-copy">For formal business enquiries only: <a href="mailto:contact@nextgensessions.com">contact@nextgensessions.com</a>.</p>
       </section>
     </aside>
   </div>
@@ -83,5 +164,35 @@
 
 <footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions. Original music and independent artists.</div><div class="footer-links"><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/genres/">Genres</a><a href="/mixes/">Mixes</a><a aria-current="page" href="/submit">Submit</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer>
 <script src="/site-metrics.js?v=album9" defer></script>
-<script src="/editorial-master-2027.js?v=2" defer></script></body>
+
+<script>
+(() => {
+  "use strict";
+  const button = document.getElementById("copy-template");
+  const template = document.getElementById("submission-template");
+  const status = document.getElementById("copy-status");
+  if (button && template && status) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(template.value);
+        status.textContent = "Copied. Open TikTok and paste your message.";
+      } catch (_) {
+        template.focus();
+        template.select();
+        template.setSelectionRange(0, template.value.length);
+        status.textContent = "Message selected. Copy it manually, then paste it into your TikTok message.";
+      }
+    });
+  }
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target.closest("[data-submit-channel]") : null;
+    const channel = target?.dataset.submitChannel;
+    if (channel === "tiktok" || channel === "instagram") {
+      window.NGS_METRICS?.track("submission_dm_click", channel);
+    }
+  });
+})();
+</script></body>
 </html>

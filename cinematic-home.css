@@ -1064,3 +1064,93 @@ body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-art{
 
 /* The two spotlight labels share the same editorial hierarchy. */
 body.ngs-cinematic-home.ngs-dashboard-2027 .dash-mix .dash-label h2{font-size:12px;color:#e6c77f;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+
+/* Viewport-aware desktop home: let the hero absorb the remaining height.
+   No overflow hiding, fixed-height clipping or forced compression in search,
+   player mode, expanded catalogue, or mobile layouts. */
+@media (min-width:1000px) {
+  body.ngs-cinematic-home.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) {
+    display:flex;flex-direction:column;min-height:100dvh;height:auto;padding-bottom:0;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) > :is(.site-header,.site-footer) {
+    flex:none;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) > main#main-content {
+    flex:1 0 auto;display:flex;flex-direction:column;margin:0;padding:0;
+    height:auto;min-height:0;gap:0;
+  }
+  body.ngs-cinematic-home:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) #home-feature {
+    flex:1 0 auto;min-height:clamp(175px,25dvh,255px);
+  }
+  body.ngs-cinematic-home:not(.ngs-searching):not(.ngs-player-open):not(:has(.dash-more[open])) .home-sections {
+    flex:0 0 auto;align-content:start;
+  }
+  body.ngs-cinematic-home #home-feature .home-feature-content {
+    padding-block:14px;
+  }
+  body.ngs-cinematic-home #home-feature h1 {
+    font-size:clamp(2.5rem,min(5.9vw,8.5dvh),6rem);
+    line-height:.95;
+  }
+  /* Preserve a complete landscape thumbnail rather than cropping embedded
+     artist/title lettering to the dimensions of a wide, shallow hero. */
+  body.ngs-cinematic-home #home-feature[data-layout="landscape"] .home-feature-backdrop {
+    display:block;position:absolute;inset:-10px;z-index:-2;pointer-events:none;
+    background-image:var(--feature-landscape);background-size:cover;background-position:center 42%;
+    filter:blur(8px) saturate(1.05);opacity:.82;
+  }
+  body.ngs-cinematic-home #home-feature[data-layout="landscape"]::after {
+    z-index:-1;background:linear-gradient(90deg,#090807ed 0%,#090807c9 31%,#09080772 57%,#09080738 80%,#0908077d 100%),
+      linear-gradient(0deg,#09080780,transparent 38%);
+  }
+  body.ngs-cinematic-home #home-feature[data-layout="landscape"] .home-feature-art {
+    z-index:1;inset:4% max(4vw,calc((100% - 1380px)/2)) 4% auto;
+    width:auto;height:92%;max-width:54%;object-fit:contain;object-position:right center;
+    border-radius:8px;filter:drop-shadow(0 12px 22px #0008);
+  }
+  body.ngs-cinematic-home #home-feature[data-layout="landscape"] .home-feature-content {
+    z-index:2;width:min(46%,670px);
+  }
+  body.ngs-cinematic-home #home-feature[data-layout="landscape"] .home-feature-starlight {z-index:0;}
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-sections > :is(.dash-album,.dash-mix) {
+    padding:7px 0 6px;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-sections > :is(.dash-album,.dash-mix) .dash-label {
+    margin:0 0 4px;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-card,
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-mix-card {
+    grid-template-columns:clamp(74px,12dvh,112px) minmax(0,1fr);gap:10px;
+    align-items:center;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-art,
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-mix-art {
+    aspect-ratio:16/10;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-art img,
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-mix-art img {
+    object-fit:contain;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-copy {gap:2px}
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-mix-copy h3 {margin:0 0 2px}
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-mix-copy p {margin:0}
+  body.ngs-cinematic-home.ngs-dashboard-2027 :is(.home-spotlight-actions,.home-mix-actions) {margin-top:2px;gap:0 10px}
+  body.ngs-cinematic-home.ngs-dashboard-2027 :is(.home-mix-play,.home-mix-external,.home-spotlight-tracklist,#dashAlbumSpotlight .ngs-album-link) {
+    min-height:38px;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 :is(.home-mix-play,#dashAlbumSpotlight .ngs-album-link) {
+    padding:6px 12px;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-sections>#releases {padding:6px 0 5px}
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-sections>#releases .section-heading {margin:0 0 5px}
+  body.ngs-cinematic-home #releaseGrid .release-card img {height:clamp(52px,10dvh,98px);object-fit:cover}
+  body.ngs-cinematic-home #releaseGrid .release-meta {min-height:0;padding:5px 7px}
+  body.ngs-cinematic-home #releaseGrid h3 {min-height:2.44em;margin:0}
+  body.ngs-cinematic-home #releases > .button-row {inset:2px 0 auto auto}
+  body.ngs-cinematic-home .home-browse .dash-tile {min-height:36px;padding-block:3px}
+  body.ngs-cinematic-home .home-sections>#genres {padding:3px 0 5px}
+  body.ngs-cinematic-home #genres .dash-label {margin:0 0 4px}
+  body.ngs-cinematic-home #genres .dash-division {min-height:40px;padding-block:4px}
+  body.ngs-cinematic-home .site-footer {padding-block:3px}
+  body.ngs-cinematic-home .site-footer .footer-inner {min-height:0;padding-block:0}
+}

@@ -164,6 +164,7 @@
     hero.dataset.kind = type.kind;
     hero.dataset.details = releasePath;
     hero.dataset.layout = (selected === cover || selected === alternateCover) ? "cover" : album && !customArt ? "album" : "landscape";
+    hero.style.setProperty("--feature-landscape", `url("${selected}")`);
     hero.style.setProperty("--feature-cover", (selected === cover || selected === alternateCover) ? `url("${selected}")` : "none");
     title.textContent = feature.title || match.albumTitle || match.trackTitle || match.title;
     artist.textContent = feature.artist || match.artist || "NextGen Sessions";

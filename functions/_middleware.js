@@ -35,10 +35,12 @@ export const SECURITY_HEADERS = Object.freeze({
   "X-Frame-Options": "SAMEORIGIN"
 });
 
-function withSecurityHeaders(response) {
+function withSecurityHeaders(response, allowTurnstile = false) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-    headers.set(name, value);
+    headers.set(name, allowTurnstile && name === 'Content-Security-Policy'
+      ? value.replace('https://s.ytimg.com', 'https://s.ytimg.com https://challenges.cloudflare.com').replace("frame-src https://www.youtube-nocookie.com", "frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com")
+      : value);
   }
   return new Response(response.body, {
     status: response.status,
@@ -188,5 +190,5 @@ export async function onRequest(context) {
   }
   const enhancedResponse = rewriter.transform(response);
 
-  return withSecurityHeaders(enhancedResponse);
+  return withSecurityHeaders(enhancedResponse, /^\/producers(?:\/|\/index\.html)?$/.test(url.pathname));
 }

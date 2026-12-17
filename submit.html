@@ -68,8 +68,9 @@ html body.ngs-submit-page .editorial-page .submit-secondary:hover{background:#34
   padding:0;font:14px/1.65 system-ui,sans-serif;border-radius:3px;overflow:auto;
 }
 .submit-template textarea:focus-visible{outline:2px solid #e5c478;outline-offset:4px}
-.submit-template .submit-button{margin-top:10px}
-.submit-continue{display:flex;justify-content:center;align-items:center;min-height:42px;color:#e5c478;font-size:13px;text-align:center;text-underline-offset:3px;font-weight:700;margin-top:4px}
+.submit-send-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.submit-template .submit-button{margin:0}
+.submit-continue{white-space:normal}
 .submit-template .copy-status{font-size:13px!important;color:#e5c478;margin-top:9px}
 .submit-guidance{display:flex;flex-direction:column;gap:12px;min-width:0}
 .submit-steps{display:grid;gap:9px;list-style:none;padding:0;margin:12px 0 0;counter-reset:ngs-submit-step}
@@ -100,6 +101,44 @@ html body.ngs-submit-page .editorial-page .submit-secondary:hover{background:#34
   .submit-hero-copy p:not(.eyebrow){font-size:14px}
   .submit-template{padding:12px}
 }
+/* Keep normal desktop and tablet views inside one screen. Internal scrolling is
+   only a safeguard for short windows, zoom, or unusually long edited messages. */
+@media(min-width:680px) and (min-height:480px){
+  html body.ngs-submit-page main.submit-page{width:min(1440px,calc(100% - 36px));max-width:1440px;gap:10px;padding:10px 0 12px}
+  .ngs-submit-page .editorial-page .submit-intro{grid-template-columns:minmax(0,1.35fr) minmax(230px,.9fr);gap:14px;padding:14px 20px}
+  .ngs-submit-page .editorial-page .submit-content-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+  .ngs-submit-page .editorial-page h1{font-size:clamp(26px,2.65vw,36px)!important;margin:5px 0 6px!important;max-width:none}
+  .ngs-submit-page .editorial-page h2{font-size:20px!important;margin:0 0 4px!important}
+  .ngs-submit-page .editorial-page p,.ngs-submit-page .editorial-page li{font-size:13px;line-height:1.35!important;margin:2px 0}
+  .submit-hero-copy p:not(.eyebrow){max-width:670px}
+  .submit-profile{padding:10px 12px}
+  .submit-profile-heading{gap:8px;margin-bottom:7px}
+  .submit-platform-icon{width:34px;height:34px;border-radius:8px}
+  .submit-platform-icon svg{width:20px;height:20px}
+  .submit-platform-name{font-size:15px}
+  .submit-platform-handle{font-size:12px}
+  .submit-profile .submit-hint{font-size:11px!important;margin:5px 0 0}
+  html body.ngs-submit-page .editorial-page .submit-button{min-height:44px!important;padding:8px 10px!important;font-size:13px!important}
+  .ngs-submit-page .editorial-page .dm-card{padding:12px 16px}
+  .submit-template{margin:8px 0;padding:10px 12px}
+  .submit-template label{margin-bottom:5px}
+  .submit-template textarea{height:116px;min-height:116px;font:13px/1.45 system-ui,sans-serif}
+  .submit-template .copy-status{font-size:11px!important;margin-top:5px}
+  .submit-guidance{gap:10px}
+  .submit-steps{gap:5px;margin:7px 0 0}
+  .submit-steps li{gap:8px}
+  .submit-steps li::before{flex-basis:22px;height:22px;font-size:11px}
+  .submit-steps span{padding-top:1px}
+  .submit-guide-divider{margin:8px 0}
+  .submit-social-note{margin-top:6px!important}
+}
+@media(min-width:680px) and (max-width:900px) and (min-height:480px){
+  html body.ngs-submit-page main.submit-page{width:calc(100% - 24px)}
+  .ngs-submit-page .editorial-page .submit-intro{padding:13px;gap:10px}
+  .ngs-submit-page .editorial-page .dm-card{padding:12px}
+  .submit-send-actions{grid-template-columns:1fr}
+}
+@media(max-width:380px){.submit-send-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.submit-page .button{transition:none}.submit-page .button:hover{transform:none}}
 </style>
 </head>
@@ -111,8 +150,8 @@ html body.ngs-submit-page .editorial-page .submit-secondary:hover{background:#34
   <section class="submit-intro editorial-hero" aria-labelledby="submit-heading">
     <div class="submit-hero-copy">
       <p class="eyebrow">Artist submissions &amp; collaborations</p>
-      <h1 id="submit-heading">Your music.<br>Your next chapter.</h1>
-      <p>Have a finished track or a collaboration idea? Get in touch with NextGen Sessions directly on TikTok. No website account, upload or email required.</p>
+      <h1 id="submit-heading">Your music. Your next chapter.</h1>
+      <p>Share your music or collaboration idea directly with NextGen Sessions on TikTok. No upload or email required.</p>
     </div>
     <div class="submit-profile">
       <div class="submit-profile-heading">
@@ -127,7 +166,7 @@ html body.ngs-submit-page .editorial-page .submit-secondary:hover{background:#34
   <div class="submit-content-grid">
     <section class="dm-card" aria-labelledby="dm-heading">
       <h2 id="dm-heading">Send your best track</h2>
-      <p>Complete the message below, copy it and send everything in one TikTok DM. Nothing you type here is submitted to the website.</p>
+      <p>Complete the message, then copy and send it on TikTok. Your details aren’t submitted to the website.</p>
       <div class="submit-template">
         <label for="submission-template">Your submission message</label>
         <textarea id="submission-template" autocomplete="off" spellcheck="false" aria-describedby="template-note">Artist name:
@@ -136,29 +175,29 @@ Genre:
 City / country:
 Listening link:
 Short introduction:</textarea>
-        <button class="button submit-button submit-secondary" type="button" id="copy-template" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> <span>Copy message</span></button>
+        <div class="submit-send-actions"><button class="button submit-button submit-secondary" type="button" id="copy-template" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> <span>Copy message</span></button>
+        <a class="button submit-button submit-secondary submit-continue" href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener noreferrer" data-submit-channel="tiktok">Open TikTok &amp; send</a></div>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        <a class="submit-continue" href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener noreferrer" data-submit-channel="tiktok">Open TikTok to send your message</a>
       </div>
-      <p id="template-note">Use one finished original track you have permission to share. A public YouTube or SoundCloud link is ideal; make sure it opens without requesting access.</p>
-      <p class="submit-social-note"><strong>Collaborations:</strong> Send a short introduction, your role and a link to your work instead.</p>
+      <p id="template-note">Send one finished original track you have permission to share, with a listening link that opens without requesting access.</p>
+      <p class="submit-social-note"><strong>Collaborations:</strong> Introduce yourself, your role and link to your work.</p>
     </section>
 
     <aside class="submit-guidance" aria-label="Submission guidance">
       <section class="dm-card" aria-labelledby="how-to-heading">
         <h2 id="how-to-heading">How to submit</h2>
         <ol class="submit-steps">
-          <li><span><strong>Prepare your message.</strong> Fill in the message and include one accessible listening link.</span></li>
-          <li><span><strong>Open TikTok.</strong> Visit @nextgensessions, tap Message and paste your details.</span></li>
-          <li><span><strong>Wait for a reply.</strong> We respond when there is a genuine fit. Please don't send repeated requests.</span></li>
+          <li><span><strong>Prepare your message.</strong> Fill in your details and add one accessible listening link.</span></li>
+          <li><span><strong>Open TikTok.</strong> Tap Message on @nextgensessions and paste your details.</span></li>
+          <li><span><strong>Wait for a reply.</strong> We reply when there’s a genuine fit. Please avoid repeated requests.</span></li>
         </ol>
         <hr class="submit-guide-divider">
-        <p>Submissions are reviewed for consideration. Sending a track does not guarantee a release, placement or feedback.</p>
+        <p>Sending a track does not guarantee a release, placement or feedback.</p>
       </section>
       <section class="dm-card" aria-labelledby="alternative-heading">
         <h2 id="alternative-heading">Can't message on TikTok?</h2>
-        <p>Use Instagram as an alternative and send the same message to @next.gensessions.</p>
-        <a class="button submit-button submit-secondary" style="margin-top:12px" href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener noreferrer" data-submit-channel="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Message on Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <p>Send the same message to @next.gensessions instead.</p>
+        <a class="button submit-button submit-secondary" style="margin-top:8px" href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener noreferrer" data-submit-channel="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Message on Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
         <hr class="submit-guide-divider">
         <p class="submit-contact-copy">For formal business enquiries only: <a href="mailto:contact@nextgensessions.com">contact@nextgensessions.com</a>.</p>
       </section>

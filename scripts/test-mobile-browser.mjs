@@ -314,7 +314,7 @@ try {
 
     // Check default dashboards independently of the interaction tests.
     for(const [route,marker] of [
-      ["/","main"],["/about/","main"],["/artists/","#artistRosterGrid"],["/artists/alia-bleu/","main"],["/releases/","#releaseArchiveGrid"],["/releases/rudii-marka-top-shotta/","main"],["/albums/",".ngs-album-grid"],["/albums/view/?id=pX8KaEWxzRU","main.ngs-album-view"],["/genres/",".genre-hub-grid"],["/genres/dancehall/",".genre-viewport-tabs"],["/mixes/",".mix-grid"],["/mixes/dancehall-mashups/","main.mix-detail-page"],["/library/","#listening-library"],["/search/","#siteSearchInput"],["/submit.html",".dm-grid"]
+      ["/","main"],["/about/","main"],["/artists/","#artistRosterGrid"],["/artists/alia-bleu/","main"],["/releases/","#releaseArchiveGrid"],["/releases/rudii-marka-top-shotta/","main"],["/albums/",".ngs-album-grid"],["/albums/view/?id=pX8KaEWxzRU","main.ngs-album-view"],["/genres/",".genre-hub-grid"],["/genres/dancehall/",".genre-viewport-tabs"],["/mixes/",".mix-grid"],["/mixes/dancehall-mashups/","main.mix-detail-page"],["/library/","#listening-library"],["/search/","#siteSearchInput"],["/submit.html",".submit-content-grid"]
     ]){
       await page.goto(site+route,{waitUntil:"domcontentloaded"});
       await page.locator(marker).first().waitFor({state:"visible"});
@@ -322,6 +322,20 @@ try {
       const layout=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,footer:document.querySelector(".site-footer")?.getBoundingClientRect().bottom}));
       assert.ok(layout.sw<=layout.w+2,route+" horizontal overflow "+JSON.stringify(layout));
       if(route!=="/"&&viewport.width>=680&&viewport.height>=480)assert.ok(layout.sh<=layout.h+2&&layout.footer<=layout.h+2,route+" document must fit "+JSON.stringify(layout));
+      if(route==="/submit.html"){
+        const primary=page.getByRole("link",{name:"Message us on TikTok",exact:true});
+        assert.equal(await primary.getAttribute("href"),"https://www.tiktok.com/@nextgensessions");
+        assert.equal(await page.getByRole("link",{name:"Message on Instagram",exact:true}).getAttribute("href"),"https://www.instagram.com/next.gensessions/");
+        const box=await primary.boundingBox();
+        assert.ok(box && box.height>=44 && box.y+box.height<=viewport.height,"TikTok CTA must be tappable and visible on first screen");
+        await capture(page,viewport,"submit");
+        const message=page.getByLabel("Your submission message");
+        await message.fill("Artist name: QA test\nTrack title: Test track");
+        await page.getByRole("button",{name:"Copy message",exact:true}).click();
+        await page.locator("#copy-status").filter({hasText:/Copied|selected/}).waitFor({state:"visible"});
+        assert.equal(await page.locator("main form").count(),0,"Music messages must not be submitted to the website");
+        console.log("PASS: "+viewport.label+" TikTok submission CTA, Instagram fallback and copy message");
+      }
       console.log("PASS: viewport "+viewport.label+" "+route);
     }
     await page.goto(site+"/search/?q=dancehall",{waitUntil:"domcontentloaded"});

@@ -40,6 +40,22 @@ html body.ngs-producer-page main#main-content{flex:1 1 0;min-height:0;overflow:a
 @media(min-width:901px) and (max-height:760px){html body.ngs-producer-page main#main-content{padding:10px 0;gap:9px}.ngs-producer-page .producer-hero{padding:18px 22px;gap:14px}.ngs-producer-page .producer-hero h1{font-size:37px!important;margin:5px 0!important}.ngs-producer-page .producer-date{padding:13px 16px}.ngs-producer-page .producer-panel{padding:12px 16px}}
 @media(max-width:900px){.ngs-producer-page .producer-hero{grid-template-columns:1fr;gap:12px;padding:17px}.ngs-producer-page .producer-hero h1{font-size:34px!important;margin:6px 0!important}.ngs-producer-page .producer-date{padding:13px}.ngs-producer-page .producer-panel{padding:14px}}
 @media(max-width:679px){html body.ngs-producer-page main#main-content{width:calc(100% - 24px);padding:12px 0;gap:10px}.ngs-producer-page .producer-benefits,.ngs-producer-page .producer-process{grid-template-columns:1fr}.ngs-producer-page .producer-back{align-items:flex-start;flex-direction:column}.ngs-producer-page .producer-hero h1{font-size:30px!important}.ngs-producer-page .producer-panel h2,.ngs-producer-page .producer-panel h3{font-size:17px!important}}
+.ngs-producer-page #producer-intake[hidden],.ngs-producer-page [hidden]{display:none!important}
+.ngs-producer-page #producer-intake{max-width:900px;width:100%;align-self:center}
+.ngs-producer-page #producer-form fieldset{min-width:0;border:0;margin:16px 0;padding:0;display:grid;gap:14px}
+.ngs-producer-page #producer-form legend{font-weight:750;margin-bottom:10px;color:#e5c478}
+.ngs-producer-page #producer-form label{display:grid;gap:6px;color:#f4ebd9;font-size:14px}
+.ngs-producer-page #producer-form input:not([type=checkbox]){width:100%;background:#10100f;border:1px solid #7d6b48;border-radius:6px;color:#f7eddf;padding:10px;font:inherit}
+.ngs-producer-page .producer-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ngs-producer-page .producer-legal{white-space:pre-wrap;overflow-wrap:anywhere;background:#141210;border:1px solid #7d6b48;border-radius:6px;padding:14px;max-height:320px;overflow:auto;color:#e7ddcc;line-height:1.6;font-size:14px}
+.ngs-producer-page #producer-declarations{display:grid;gap:9px}
+.ngs-producer-page #producer-declarations label{display:flex;align-items:flex-start;gap:10px}
+.ngs-producer-page #producer-declarations input{width:17px;height:17px;accent-color:#e5c478;flex:none}
+.ngs-producer-page #producer-intake button{background:#e5c478;color:#181411;border:0;border-radius:7px;padding:13px;font-weight:800;cursor:pointer}
+.ngs-producer-page #producer-intake button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:679px){.ngs-producer-page .producer-form-grid{grid-template-columns:1fr}}
+html body.ngs-producer-page.producer-open{height:auto;min-height:100dvh}
+html body.ngs-producer-page.producer-open main#main-content{flex:1 0 auto;overflow:visible}
 </style>
 </head><body class="ngs-submit-page ngs-producer-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -67,8 +83,44 @@ html body.ngs-producer-page main#main-content{flex:1 1 0;min-height:0;overflow:a
     <section class="producer-panel" aria-labelledby="producer-process-heading"><h2 id="producer-process-heading">How it will work</h2><p>When the programme opens, submit an original instrumental for consideration and review the licensing agreement before sending it.</p><ol class="producer-steps"><li><span aria-hidden="true">1</span> Submit</li><li><span aria-hidden="true">2</span> Review</li><li><span aria-hidden="true">3</span> Collaborate</li><li><span aria-hidden="true">4</span> Release</li></ol></section>
     <section class="producer-panel" aria-labelledby="producer-genres-heading"><h2 id="producer-genres-heading">Sounds from everywhere</h2><p>We welcome independent producers working across the NextGen Sessions catalogue.</p><p class="producer-genres">Hip-Hop · Dancehall · Reggae · Afrobeats · R&amp;B · UK Garage &amp; more</p></section>
   </div>
+  <section id="producer-intake" class="producer-panel" hidden aria-labelledby="intake-heading">
+  <h2 id="intake-heading">Submit your instrumental</h2>
+  <p>Review the full agreement and privacy notice before uploading. Only submit an instrumental you are authorised to license. We review each submission privately.</p>
+  <form id="producer-form" method="post" enctype="multipart/form-data">
+    <fieldset id="producer-fields" disabled>
+      <legend>Your details</legend>
+      <div class="producer-form-grid">
+        <label>Full legal name<input name="legalName" maxlength="120" required autocomplete="name"></label>
+        <label>Producer / credit name<input name="producerName" maxlength="100" required></label>
+        <label>Beat title<input name="title" maxlength="150" required></label>
+        <label>TikTok username<input name="tiktok" placeholder="@producer" maxlength="80" required pattern="@[A-Za-z0-9_.]{2,40}"></label>
+      </div>
+      <h3>Licence agreement</h3>
+      <p id="producer-version"></p>
+      <div id="producer-terms" class="producer-legal" tabindex="0"></div>
+      <h3>Privacy notice</h3>
+      <div id="producer-privacy" class="producer-legal" tabindex="0"></div>
+      <div id="producer-declarations">
+        <label><input required type="checkbox" name="adult" value="yes"> I am aged 18 or over.</label>
+        <label><input required type="checkbox" name="rights" value="yes"> I own or control all rights needed to grant this licence, including music and recordings.</label>
+        <label><input required type="checkbox" name="samples" value="yes"> I have cleared all third-party samples, loops and co-writer contributions for the agreed uses.</label>
+        <label><input required type="checkbox" name="oneSong" value="yes"> I authorise the commercial production and distribution of one finished song on the agreed terms. Additional songs need fresh permission.</label>
+        <label><input required type="checkbox" name="aiConsent" value="yes"> I expressly agree to the specific AI tools and their rights described in the full agreement.</label>
+        <label><input required type="checkbox" name="termsAccepted" value="yes"> I have read and agree to the full licence agreement shown above.</label>
+        <label><input required type="checkbox" name="privacyRead" value="yes"> I have read the privacy notice.</label>
+      </div>
+      <label>Electronic signature — type your full legal name<input name="signature" maxlength="120" required autocomplete="off"></label>
+      <input name="termsHash" type="hidden"><input name="privacyHash" type="hidden"><input name="version" type="hidden">
+      <label>Original instrumental (WAV or MP3, up to 20 MB)<input name="beat" type="file" accept=".wav,.mp3,audio/wav,audio/mpeg" required disabled></label>
+      <div id="producer-captcha"></div>
+      <button type="submit" id="producer-send" disabled>Agree &amp; submit beat</button>
+    </fieldset>
+  </form>
+  <p id="producer-message" role="status" aria-live="polite"></p>
+  <button type="button" id="producer-receipt" hidden>Download your authorisation receipt</button>
+</section>
   <div class="producer-back"><span>No registrations, uploads or licensing agreements are being accepted yet.</span><a href="/submit">Return to artist submissions</a></div>
 </main>
 <footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions. Original music and independent artists.</div><div class="footer-links"><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/genres/">Genres</a><a href="/mixes/">Mixes</a><a href="/submit">Submit</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer>
-<script src="/site-metrics.js?v=album9" defer></script>
+<script src="/producers/intake.js" defer></script>
 </body></html>

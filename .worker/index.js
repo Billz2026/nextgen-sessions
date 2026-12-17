@@ -1,3 +1,5 @@
+// Keep this route wired to its canonical Pages Function when deploying the Worker.
+import { onRequestGet as trendingGet } from "../functions/api/trending.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
@@ -1264,6 +1266,13 @@ __name(onRequest, "onRequest");
 
 // ../.wrangler/tmp/pages-xBxdvw/functionsRoutes-0.4490975765210342.mjs
 var routes = [
+  {
+    routePath: "/api/trending",
+    mountPath: "/api",
+    method: "GET",
+    middlewares: [],
+    modules: [trendingGet]
+  },
   {
     routePath: "/api/andre-portrait",
     mountPath: "/api",

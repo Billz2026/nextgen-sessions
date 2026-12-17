@@ -19,7 +19,7 @@ const WEIGHTS = Object.freeze({
 const MIN_TOTAL_SCORE = 25;
 const MIN_RELEASE_SCORE = 5;
 const MIN_QUALIFIED_RELEASES = 2;
-const MAX_RESULTS = 4;
+const MAX_RESULTS = 6;
 const CACHE_SECONDS = 600;
 
 function number(value) {
@@ -37,7 +37,9 @@ function scoreRows(rows, lookup, multiplier, scores) {
     const slug = releaseSlug(release);
     if (!slug) continue;
     const current = scores.get(slug) || { release, score: 0 };
-    current.score += number(row?.total) * weight * multiplier;
+    const total = number(row?.total);
+    if (total <= 0) continue;
+    current.score += total * weight * multiplier;
     scores.set(slug, current);
   }
 }
@@ -56,7 +58,11 @@ function publicRelease(item, rank) {
 
 async function buildTrending(context) {
   const releases = await fetchCatalogue(context);
-  const lookup = releaseLookup(releases);
+  const lookup = releaseLookup(releases.filter(release =>
+    release?.contentType === "full-release" && /^[A-Za-z0-9_-]{11}$/.test(release.id || "") &&
+    /^\/releases\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(release.url || "") &&
+    Number.isFinite(Date.parse(release.published)) && Date.parse(release.published) <= Date.now()
+  ));
   const [weekRows, dayRows] = await Promise.all([
     queryAnalytics(context.env, trendingSql(7)),
     queryAnalytics(context.env, trendingSql(1)),
@@ -68,7 +74,7 @@ async function buildTrending(context) {
 
   const ranked = [...scores.values()]
     .filter((item) => item.score >= MIN_RELEASE_SCORE)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || releaseSlug(a.release).localeCompare(releaseSlug(b.release)))
     .slice(0, MAX_RESULTS);
 
   const totalScore = ranked.reduce((sum, item) => sum + item.score, 0);
@@ -91,7 +97,7 @@ async function buildTrending(context) {
 
 export async function onRequestGet(context) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL("/api/trending?v=1", context.request.url), { method: "GET" });
+  const cacheKey = new Request(new URL("/api/trending?v=2", context.request.url), { method: "GET" });
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 

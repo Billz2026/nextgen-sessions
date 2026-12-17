@@ -342,23 +342,61 @@
     if(!releaseGrid)return;
     const heading=document.getElementById("releases-title");
     const toggle=document.getElementById("homeDiscoveryToggle");
+    const trendingToggle=document.getElementById("homeTrendingToggle");
     const latest=releases.slice(0,6);
-    let recommended=[], preference="";
+    let recommended=[], trending=[], preference="";
     try {
       const data=JSON.parse(localStorage.getItem("ngs-listening-library-v1")||"{}");
       preference=localStorage.getItem("ngs-home-shelf-v1")||"";
       if(verifiedCatalogue)recommended=homeRecommendations(verifiedCatalogue,data);
     } catch {}
-    // Only switch modes if a complete shelf of genuinely relevant music is available.
     const available=recommended.length===6;
-    let personal=available&&preference!=="latest";
+    let mode=available&&preference!=="latest"?"personal":"latest";
     function paint(){
-      if(heading)heading.textContent=personal?"For you":"Latest releases";
-      releaseGrid.innerHTML=(personal?recommended:latest).map(releaseCard).join("");
-      if(toggle){toggle.hidden=!available;toggle.textContent=personal?"Latest releases":"For you";toggle.setAttribute("aria-label",personal?"Show latest releases":"Show personalised recommendations");toggle.setAttribute("aria-pressed",String(personal));}
+      const personal=mode==="personal", isTrending=mode==="trending";
+      if(heading)heading.textContent=isTrending?"Trending this week":personal?"For you":"Latest releases";
+      releaseGrid.toggleAttribute("data-trending-feed",isTrending);
+      releaseGrid.innerHTML=(isTrending?trending:personal?recommended:latest).map(releaseCard).join("");
+      if(toggle){
+        toggle.hidden=!available;
+        toggle.textContent=personal?"Latest releases":"For you";
+        toggle.setAttribute("aria-label",personal?"Show latest releases":"Show personalised recommendations");
+        toggle.setAttribute("aria-pressed",String(personal));
+      }
+      if(trendingToggle){
+        trendingToggle.hidden=trending.length<2;
+        trendingToggle.textContent=isTrending?"Latest releases":"Trending";
+        trendingToggle.setAttribute("aria-label",isTrending?"Show latest releases":"Show trending releases this week");
+        trendingToggle.setAttribute("aria-pressed",String(isTrending));
+        trendingToggle.title=isTrending?"Return to latest releases":"Ranked by recent on-site listening and discovery activity";
+      }
     }
-    if(toggle)toggle.onclick=()=>{personal=!personal;try{localStorage.setItem("ngs-home-shelf-v1",personal?"personal":"latest");}catch{}paint();};
+    if(toggle)toggle.onclick=()=>{
+      mode=mode==="personal"?"latest":"personal";
+      try{localStorage.setItem("ngs-home-shelf-v1",mode);}catch{}
+      paint();
+    };
+    if(trendingToggle)trendingToggle.onclick=()=>{
+      if(trending.length<2)return;
+      mode=mode==="trending"?"latest":"trending";
+      paint();
+    };
     paint();
+    // Use only ranked URLs from the genuine first-party feed, matched back to
+    // the verified public catalogue. Never substitute invented rankings.
+    if(trendingToggle&&verifiedCatalogue?.length){
+      const byUrl=new Map(verifiedCatalogue.filter(x=>x.contentType==="full-release"&&dedicatedReleasePath(x.url)&&safeVideoId(x.id)&&Date.parse(x.published)<=Date.now()).map(x=>[x.url,x]));
+      fetchJson("/api/trending").then(payload=>{
+        if(payload?.active!==true||!Array.isArray(payload.releases))return;
+        const seen=new Set();
+        trending=payload.releases.slice().sort((a,b)=>a.rank-b.rank).flatMap(item=>{
+          if(!Number.isInteger(item?.rank)||item.rank<1||seen.has(item.url)||!byUrl.has(item.url))return [];
+          seen.add(item.url);
+          return [byUrl.get(item.url)];
+        }).slice(0,6);
+        if(trending.length>=2)trendingToggle.hidden=false;
+      }).catch(()=>{ /* Keep Latest / For you available if the feed is unavailable. */ });
+    }
   }
 
   function updateLatest(payload) {

@@ -1275,3 +1275,10 @@ body.ngs-cinematic-home #releaseGrid .release-card img {
 @media(min-width:600px) and (max-width:999px){
   body.ngs-cinematic-home #releaseGrid .release-card img {object-fit:contain}
 }
+
+/* The optional Trending mode reuses the existing release shelf, not a new row. */
+.ngs-cinematic-home #homeTrendingToggle[hidden]{display:none!important}
+.ngs-cinematic-home #homeTrendingToggle:not([hidden]){flex:none;white-space:nowrap;color:#f0d69a!important;background:#282116!important;border:1px solid #aa8b5188!important;min-height:32px!important;padding:5px 10px!important;font-size:11px!important;line-height:1.2}
+.ngs-cinematic-home #homeTrendingToggle:focus-visible{outline:2px solid #f4cf87;outline-offset:2px}
+@media(max-width:999px){html body.ngs-cinematic-home #homeTrendingToggle:not([hidden]){min-height:44px!important}}
+@media(max-width:599px){body.ngs-cinematic-home #releases:has(#homeTrendingToggle:not([hidden])) .section-heading{flex-wrap:wrap;padding-right:0}}

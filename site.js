@@ -355,7 +355,7 @@
     function paint(){
       const personal=mode==="personal", isTrending=mode==="trending";
       if(heading)heading.textContent=isTrending?"Trending this week":personal?"For you":"Latest releases";
-      releaseGrid.toggleAttribute("data-trending-feed",isTrending);
+      releaseGrid.toggleAttribute?.("data-trending-feed",isTrending);
       releaseGrid.innerHTML=(isTrending?trending:personal?recommended:latest).map(releaseCard).join("");
       if(toggle){
         toggle.hidden=!available;

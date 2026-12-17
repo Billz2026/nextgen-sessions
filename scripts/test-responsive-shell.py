@@ -48,9 +48,9 @@ assert 'id="main-content"' in error_page, "404 page main landmark is missing"
 assert '/site-metrics.js' in error_page, "404 page is not covered by responsive/global runtime"
 assert 'href="/genres/"' in error_page, "404 static navigation is missing Genres"
 
-# Privacy copy must describe the current DM/email submission workflow, not the retired form.
-assert "Instagram DM or email" in privacy, "Privacy page does not describe current submission channels"
-assert "does not collect or store an artist-submission form" in privacy, "Privacy page does not explicitly retire the old form"
+# Privacy copy must describe the current TikTok-first DM submission workflow, not the retired form.
+assert "TikTok DM, with Instagram DM as an alternative" in privacy, "Privacy page does not describe current submission channels"
+assert "does not collect or transmit its contents" in privacy, "Privacy page must clarify that the message template stays local"
 for stale in ("Cloudflare Turnstile", "transactional email provider sends the confirmation", "The form is protected"):
     assert stale not in privacy, f"Retired submission-system copy remains in Privacy: {stale}"
 # The exact legal-copy date changes whenever the notice is legitimately updated. Validate the
@@ -80,5 +80,12 @@ assert 'aria-current="page" href="/submit.html"' in submit, "Submit active navig
 for href in ("/artists/", "/releases/", "/genres/", "/mixes/", "/privacy/", "mailto:contact@nextgensessions.com"):
     assert href in submit, f"Submit static footer missing {href}"
 assert '/site-metrics.js' in submit, "Submit page lost shared responsive runtime"
+assert 'data-submit-channel="tiktok"' in submit, "TikTok submission link missing"
+assert 'data-submit-channel="instagram"' in submit, "Instagram fallback missing"
+assert submit.index('data-submit-channel="tiktok"') < submit.index('data-submit-channel="instagram"'), "TikTok must precede Instagram"
+assert 'id="submission-template"' in submit and 'id="copy-template"' in submit, "Copyable message template missing"
+assert '<form' not in submit, "Retired website submission form has returned"
+assert 'mailto:submissions@nextgensessions.com' not in submit, "Public music submissions should use DMs, not email"
+assert '"submission_dm_click"' in submit, "Submission click tracking is missing"
 
 print("Responsive shell QA passed: navigation, footer, 404, Privacy, Artists and Submit")

@@ -1219,3 +1219,59 @@ body.ngs-cinematic-home.ngs-dashboard-2027 .dash-mix .dash-label h2{font-size:12
  body.ngs-cinematic-home #home-feature .home-feature-credit {font-size:.75rem}
  body.ngs-cinematic-home #home-feature .home-feature-actions {gap:0 8px}
 }
+
+/* Final artwork polish: preserve the full image, keep the night-sky effect
+   restrained, and use the available viewport rather than cropping faces. */
+body.ngs-cinematic-home:not(.ngs-searching) > .ngs-starlight {opacity:.72}
+body.ngs-cinematic-home #home-feature .home-feature-starlight {opacity:.72}
+body.ngs-cinematic-home #home-feature[data-layout="cover"] .home-feature-starlight {opacity:.28}
+body.ngs-cinematic-home #releaseGrid .release-card img {
+  object-fit:contain;object-position:center;background:#10100f;
+}
+@media(min-width:1000px){
+  body.ngs-cinematic-home #home-feature[data-layout="landscape"] .home-feature-art {
+    inset-inline-end:max(7vw,calc((100% - 1260px)/2));
+    max-width:42%;
+  }
+  body.ngs-cinematic-home.ngs-dashboard-2027 #dashAlbumSpotlight .ngs-album-card,
+  body.ngs-cinematic-home.ngs-dashboard-2027 .home-mix-card {
+    grid-template-columns:clamp(108px,10.7vw,150px) minmax(0,1fr);
+    gap:12px;
+  }
+  body.ngs-cinematic-home #releaseGrid .release-card img {
+    height:clamp(80px,12dvh,130px);
+    object-fit:contain;
+  }
+}
+/* Shallow desktop windows: switch the existing six release cards to an
+   artwork-and-title row, so the whole thumbnail stays legible and the
+   dashboard still fits without scrolling. */
+@media(min-width:1000px) and (max-height:800px){
+  body.ngs-cinematic-home #home-feature[data-layout="landscape"] .home-feature-art {
+    --feature-art-inset:clamp(7%,calc(31vw - 27dvh),20%);
+    inset-inline-end:var(--feature-art-inset);
+    max-width:calc(50% - var(--feature-art-inset));
+  }
+  body.ngs-cinematic-home #releaseGrid .release-card {
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+    align-items:center;min-height:64px;
+  }
+  body.ngs-cinematic-home #releaseGrid .ngs-release-art {
+    display:block;width:100%;min-width:0;
+  }
+  body.ngs-cinematic-home #releaseGrid .release-card img {
+    height:auto;aspect-ratio:16/9;object-fit:contain;width:100%;
+  }
+  body.ngs-cinematic-home #releaseGrid .release-meta {
+    padding:5px 6px;min-width:0;min-height:0;
+  }
+  body.ngs-cinematic-home #releaseGrid h3 {
+    min-height:0;line-height:1.2;-webkit-line-clamp:4;overflow-wrap:anywhere;
+  }
+  body.ngs-cinematic-home #releaseGrid .ngs-card-play {
+    width:22px;height:22px;inset:auto 3px 3px auto;
+  }
+}
+@media(min-width:600px) and (max-width:999px){
+  body.ngs-cinematic-home #releaseGrid .release-card img {object-fit:contain}
+}

@@ -64,7 +64,7 @@ await Promise.all(contexts);
 
 const heroCode=await readFile(new URL("../cinematic-home.js",import.meta.url),"utf8");
 const nodes=new Map();
-function n(id){if(!nodes.has(id))nodes.set(id,{dataset:{},style:{setProperty(){}},addEventListener(){},toggleAttribute(){},querySelector(){return {textContent:""}},removeAttribute(){}});return nodes.get(id);}
+function n(id){if(!nodes.has(id))nodes.set(id,{dataset:{},style:{setProperty(){}},addEventListener(){},toggleAttribute(){},querySelector(){return {textContent:"",dataset:{},addEventListener(){},setAttribute(){}}},querySelectorAll(){return []},removeAttribute(){}});return nodes.get(id);}
 const old={...released,id:"OldRelease1",published:"2024-01-01T00:00:00Z",title:"Old"};
 let live=[released], mixCatalogue=[], interval;
 const doc={hidden:false,getElementById:n,querySelector(){return null},dispatchEvent(){},addEventListener(){}};

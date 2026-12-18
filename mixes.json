@@ -7,8 +7,8 @@
     "genericMixTitlesAllowed": true,
     "albumsAllowed": false
   },
-  "generatedAt": "2026-12-11T20:13:13.133573Z",
-  "total": 15,
+  "generatedAt": "2026-12-18T19:52:18.943765Z",
+  "total": 16,
   "counts": {
     "grime": 1,
     "hip-hop": 2,
@@ -16,7 +16,7 @@
     "dancehall": 4,
     "summer": 1,
     "bhangra": 2,
-    "other": 3
+    "other": 4
   },
   "mixes": [
     {
@@ -1166,6 +1166,101 @@
         }
       ],
       "thumbnail": "https://i.ytimg.com/vi/_z42Ewam020/hqdefault.jpg"
+    },
+    {
+      "id": "CTIGbQA9KHM",
+      "contentType": "long-mix",
+      "collection": "other",
+      "title": "Nextgen Sessions Presents : BEST OF 2026",
+      "label": "Full-length mix",
+      "name": "NextGen Mix",
+      "sequence": 0,
+      "published": "2026-12-18T18:00:20Z",
+      "durationSeconds": 5805,
+      "rawTitle": "Nextgen Sessions Presents : BEST OF 2026 | Special Mix | EDITOR'S PICKS (PART 2)",
+      "tracks": [
+        {
+          "start": 0,
+          "title": "Karvell Reign – California Gold"
+        },
+        {
+          "start": 312,
+          "title": "Renz Cole – False Nine"
+        },
+        {
+          "start": 594,
+          "title": "Voss Carter – Knock You Out"
+        },
+        {
+          "start": 939,
+          "title": "Deon Creed – It Is What It Is"
+        },
+        {
+          "start": 1226,
+          "title": "Renz Cole – They Know Now"
+        },
+        {
+          "start": 1442,
+          "title": "Rell Danja – Cross Me Regret It"
+        },
+        {
+          "start": 1794,
+          "title": "Keisha – Mi Know Mi Worth"
+        },
+        {
+          "start": 2080,
+          "title": "Zara Veli – Too Boujee to Beg"
+        },
+        {
+          "start": 2347,
+          "title": "Alia Bleu – Piggyback"
+        },
+        {
+          "start": 2672,
+          "title": "Marlo Saint – City Heat Love"
+        },
+        {
+          "start": 2897,
+          "title": "Omari V – Stay Till Morning"
+        },
+        {
+          "start": 3257,
+          "title": "Zion Daley – Iron Zion"
+        },
+        {
+          "start": 3639,
+          "title": "Kemar Ranka – From Lang Time"
+        },
+        {
+          "start": 3980,
+          "title": "Ravi Heer – Dil Mangda"
+        },
+        {
+          "start": 4198,
+          "title": "Ali Qadeer – Dil Di Awaaz"
+        },
+        {
+          "start": 4474,
+          "title": "Rudii Marka – Cyaan Stop Mi"
+        },
+        {
+          "start": 4760,
+          "title": "Kemar Ranka – Mi Earn Mine"
+        },
+        {
+          "start": 5087,
+          "title": "Javon Ranks – Mi Nah Switch"
+        },
+        {
+          "start": 5310,
+          "title": "Reeko – Nuff Man a Watch"
+        },
+        {
+          "start": 5533,
+          "title": "Deon Creed – Came Back Around"
+        }
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/CTIGbQA9KHM/hqdefault.jpg"
     }
   ]
 }

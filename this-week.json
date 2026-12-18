@@ -1,11 +1,28 @@
 {
-  "generatedAt": "2026-12-16T19:40:20.959Z",
+  "generatedAt": "2026-12-18T19:52:19.702Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-14",
   "weekEnd": "2026-12-20",
   "weekLabel": "14–20 December 2026",
   "mode": "week",
   "items": [
+    {
+      "artist": "NextGen Sessions",
+      "artistSlug": "",
+      "title": "Nextgen Sessions Presents : BEST OF 2026",
+      "genre": "NextGen Special Mixes",
+      "contentType": "long-mix",
+      "artistUrl": "/mixes/",
+      "releaseUrl": "/mixes/",
+      "dateLocal": "2026-12-18",
+      "dateLabel": "FRI 18 DEC",
+      "longDate": "Friday, 18 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-18T18:00:20.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=CTIGbQA9KHM&size=card",
+      "source": "mix-catalogue"
+    },
     {
       "artist": "Ravi Heer",
       "artistSlug": "",

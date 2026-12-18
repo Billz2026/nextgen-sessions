@@ -25,7 +25,7 @@
   let latestPlayerLoaded = false;
 
   // HOMEPAGE:AUTO-FALLBACK:START
-  const FALLBACK_LATEST = {"id":"kVZYszERTBM","contentType":"full-release","title":"Ravi Heer – Dil Mangda","artist":"Ravi Heer","trackTitle":"Dil Mangda","group":"Asian","published":"2026-12-16T18:00:18Z","url":"/releases/ravi-heer-dil-mangda/"};
+  const FALLBACK_LATEST = {"id":"CTIGbQA9KHM","contentType":"long-mix","title":"Nextgen Sessions Presents : BEST OF 2026","published":"2026-12-18T18:00:20Z","url":"/mixes/","durationSeconds":5805};
 
   const FALLBACK_RELEASES = [
     {"id":"kVZYszERTBM","contentType":"full-release","title":"Ravi Heer – Dil Mangda","artist":"Ravi Heer","trackTitle":"Dil Mangda","group":"Asian","published":"2026-12-16T18:00:18Z","url":"/releases/ravi-heer-dil-mangda/"},

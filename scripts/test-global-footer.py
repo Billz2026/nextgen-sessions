@@ -27,6 +27,7 @@ for path in sorted(ROOT.rglob("*.html")):
     if any(part in SKIP_PARTS for part in path.parts):
         continue
     source = path.read_text(encoding="utf-8")
+    assert 'instagram.com/next.gensessions' not in source.lower(), f"Retired social URL in {path}"
     footers = FOOTER_RE.findall(source)
     if not footers:
         continue
@@ -57,7 +58,6 @@ for href in (
     "/privacy/",
     "https://www.youtube.com/@NextGenSessions",
     "https://www.tiktok.com/@nextgensessions",
-    "https://www.instagram.com/next.gensessions/",
     "mailto:contact@nextgensessions.com",
 ):
     assert href in metrics, f"Canonical footer runtime missing {href}"

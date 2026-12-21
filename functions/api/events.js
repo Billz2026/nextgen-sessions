@@ -48,7 +48,7 @@ function safeLabel(event, value) {
   if (event === "page_view") return "";
   if (event === "archive_filter") return ALLOWED_FILTERS.has(label) ? label : "other";
   if (/^(archive_search|artist_search)$/.test(event)) return "started";
-  if (event === "submission_dm_click") return ["tiktok", "instagram"].includes(label) ? label : "unknown";
+  if (event === "submission_dm_click") return label === "tiktok" ? label : "unknown";
   if (/^submission_/.test(event)) return "form";
   if (event === "site_search" && !label) return "no-match";
   return /^[A-Za-z0-9_-]{1,64}$/.test(label) ? label : "unknown";

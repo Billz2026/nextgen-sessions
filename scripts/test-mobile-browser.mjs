@@ -49,7 +49,7 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     const primary=page.getByRole("link",{name:"Message us on TikTok",exact:true});
     assert.equal(await primary.getAttribute("href"),"https://www.tiktok.com/@nextgensessions");
-    assert.equal(await page.getByRole("link",{name:"Message on Instagram",exact:true}).getAttribute("href"),"https://www.instagram.com/next.gensessions/");
+    assert.equal(await page.getByRole("link",{name:"Subscribe on YouTube",exact:true}).getAttribute("href"),"https://www.youtube.com/@NextGenSessions?sub_confirmation=1");
     const box=await primary.boundingBox();
     assert.ok(box&&box.height>=44&&box.y+box.height<=viewport.height,"TikTok CTA must be tappable and visible on first screen");
     const layout=await page.evaluate(()=>{const main=document.querySelector("main");return {w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,mainHeight:main.clientHeight,mainScroll:main.scrollHeight,footer:document.querySelector(".site-footer").getBoundingClientRect().bottom};});
@@ -151,7 +151,7 @@ try {
     assert.equal(await page.locator("[data-ngs-conversion]").count(),0,"Homepage must not inject oversized conversion panel");
     assert.equal(await page.locator("#dash-social-title").textContent(),"CONNECT WITH NEXTGEN SESSIONS");
     const social=page.locator(".dash-quick .dash-social-grid a");
-    assert.equal(await social.count(),3);
+    assert.equal(await social.count(),2);
     for (const link of await social.all()) {
       if (viewport.width < 600 || viewport.height < 580) {
         const bounds = await link.boundingBox();
@@ -159,7 +159,7 @@ try {
       }
       assert.equal(await link.getAttribute("target"), "_blank");
     }
-    assert.deepEqual(await social.evaluateAll(links=>links.map(a=>a.href)),["https://www.youtube.com/@NextGenSessions?sub_confirmation=1","https://www.tiktok.com/@nextgensessions","https://www.instagram.com/next.gensessions/"]);
+    assert.deepEqual(await social.evaluateAll(links=>links.map(a=>a.href)),["https://www.youtube.com/@NextGenSessions?sub_confirmation=1","https://www.tiktok.com/@nextgensessions"]);
     await capture(page, viewport, "homepage");
     const spotlightId=await page.locator("#dashAlbumSpotlight [data-album-id]").getAttribute("data-album-id");
     await page.locator("#dashAlbumSpotlight .ngs-album-link").click();

@@ -11,7 +11,6 @@
   const SOCIAL = Object.freeze({
     youtube: "https://www.youtube.com/@NextGenSessions?sub_confirmation=1",
     tiktok: "https://www.tiktok.com/@nextgensessions",
-    instagram: "https://www.instagram.com/next.gensessions/"
   });
 
   const SESSION_DEDUPE = new Set([
@@ -109,7 +108,6 @@
       { label: "Privacy", href: "/privacy/" },
       { label: "YouTube", href: "https://www.youtube.com/@NextGenSessions", external: true },
       { label: "TikTok", href: SOCIAL.tiktok, external: true },
-      { label: "Instagram", href: SOCIAL.instagram, external: true },
       { label: "Contact", href: "mailto:contact@nextgensessions.com" }
     ];
 
@@ -167,7 +165,7 @@
       return {
         key: "artist",
         title: "Hear more from this artist. Stay with NextGen.",
-        copy: "Go deeper into the artist catalogue, then follow NextGen Sessions across YouTube, TikTok and Instagram for the next release.",
+        copy: "Go deeper into the artist catalogue, then follow NextGen Sessions across YouTube and TikTok for the next release.",
         listenLabel: "Artist catalogue",
         listenText: "Hear the releases",
         listenHref: "#artist-discography"
@@ -251,8 +249,7 @@
     actions.append(
       conversionAction({ platform: context.listenLabel, text: context.listenText, href: context.listenHref, primary: true, action: "listen" }),
       conversionAction({ platform: "YouTube", text: "Subscribe", href: SOCIAL.youtube, external: true, action: "youtube-subscribe" }),
-      conversionAction({ platform: "TikTok", text: "Follow", href: SOCIAL.tiktok, external: true, action: "tiktok-follow" }),
-      conversionAction({ platform: "Instagram", text: "Follow", href: SOCIAL.instagram, external: true, action: "instagram-follow" })
+      conversionAction({ platform: "TikTok", text: "Follow", href: SOCIAL.tiktok, external: true, action: "tiktok-follow" })
     );
 
     const proof = document.createElement("p");
@@ -428,7 +425,6 @@
       if (funnelAction === "listen") send("funnel_listen", safeSlug(context, "catalogue"));
       else if (funnelAction === "youtube-subscribe") send("youtube_subscribe_click", "youtube");
       else if (funnelAction === "tiktok-follow") send("social_follow_click", "tiktok");
-      else if (funnelAction === "instagram-follow") send("social_follow_click", "instagram");
       return;
     }
 

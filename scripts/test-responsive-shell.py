@@ -36,7 +36,6 @@ for href in (
     "/privacy/",
     "https://www.youtube.com/@NextGenSessions",
     "https://www.tiktok.com/@nextgensessions",
-    "https://www.instagram.com/next.gensessions/",
     "mailto:contact@nextgensessions.com",
 ):
     assert href in metrics, f"Canonical footer missing {href}"
@@ -49,7 +48,7 @@ assert '/site-metrics.js' in error_page, "404 page is not covered by responsive/
 assert 'href="/genres/"' in error_page, "404 static navigation is missing Genres"
 
 # Privacy copy must describe the current TikTok-first DM submission workflow, not the retired form.
-assert "TikTok DM, with Instagram DM as an alternative" in privacy, "Privacy page does not describe current submission channels"
+assert "TikTok DM" in privacy, "Privacy page does not describe current submission channels"
 assert "does not collect or transmit its contents" in privacy, "Privacy page must clarify that the message template stays local"
 for stale in ("Cloudflare Turnstile", "transactional email provider sends the confirmation", "The form is protected"):
     assert stale not in privacy, f"Retired submission-system copy remains in Privacy: {stale}"
@@ -81,8 +80,8 @@ for href in ("/artists/", "/releases/", "/genres/", "/mixes/", "/privacy/", "mai
     assert href in submit, f"Submit static footer missing {href}"
 assert '/site-metrics.js' in submit, "Submit page lost shared responsive runtime"
 assert 'data-submit-channel="tiktok"' in submit, "TikTok submission link missing"
-assert 'data-submit-channel="instagram"' in submit, "Instagram fallback missing"
-assert submit.index('data-submit-channel="tiktok"') < submit.index('data-submit-channel="instagram"'), "TikTok must precede Instagram"
+assert 'instagram.com' not in submit, "Retired social link remains"
+assert 'Subscribe on YouTube' in submit, "YouTube channel link missing"
 assert 'id="submission-template"' in submit and 'id="copy-template"' in submit, "Copyable message template missing"
 assert '<form' not in submit, "Retired website submission form has returned"
 assert 'mailto:submissions@nextgensessions.com' not in submit, "Public music submissions should use DMs, not email"

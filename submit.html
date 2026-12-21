@@ -205,9 +205,10 @@ Short introduction:</textarea>
         <p>Sending a track does not guarantee a release, placement or feedback.</p>
       </section>
       <section class="dm-card" aria-labelledby="alternative-heading">
-        <h2 id="alternative-heading">Can't message on TikTok?</h2>
-        <p>Send the same message to @next.gensessions instead.</p>
-        <a class="button submit-button submit-secondary" style="margin-top:8px" href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener noreferrer" data-submit-channel="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg> Message on Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <h2 id="alternative-heading">Find NextGen Sessions on YouTube</h2>
+        <p>Watch the latest releases and subscribe on YouTube. Music submissions are accepted via TikTok DM.</p>
+
+        <a class="button submit-button submit-secondary" style="margin-top:8px" href="https://www.youtube.com/@NextGenSessions?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
         <hr class="submit-guide-divider">
         <p class="submit-contact-copy">For formal business enquiries only: <a href="mailto:contact@nextgensessions.com">contact@nextgensessions.com</a>.</p>
       </section>
@@ -215,7 +216,7 @@ Short introduction:</textarea>
   </div>
 </main>
 
-<footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions. Original music and independent artists.</div><div class="footer-links"><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/genres/">Genres</a><a href="/mixes/">Mixes</a><a aria-current="page" href="/submit">Submit</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/next.gensessions/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div>© 2026 NextGen Sessions. Original music and independent artists.</div><div class="footer-links"><a href="/artists/">Artists</a><a href="/releases/">Releases</a><a href="/genres/">Genres</a><a href="/mixes/">Mixes</a><a aria-current="page" href="/submit">Submit</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@NextGenSessions" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@nextgensessions" target="_blank" rel="noopener">TikTok</a><a href="mailto:contact@nextgensessions.com">Contact</a></div></div></footer>
 <script src="/site-metrics.js?v=album9" defer></script>
 
 <script>
@@ -242,7 +243,7 @@ Short introduction:</textarea>
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target.closest("[data-submit-channel]") : null;
     const channel = target?.dataset.submitChannel;
-    if (channel === "tiktok" || channel === "instagram") {
+    if (channel === "tiktok") {
       window.NGS_METRICS?.track("submission_dm_click", channel);
     }
   });

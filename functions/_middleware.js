@@ -64,7 +64,6 @@ class SharedFooterRewriter {
       ["Submit", "/submit"], ["Privacy", "/privacy/"],
       ["YouTube", "https://www.youtube.com/@NextGenSessions"],
       ["TikTok", "https://www.tiktok.com/@nextgensessions"],
-      ["Instagram", "https://www.instagram.com/next.gensessions/"],
       ["Contact", "mailto:contact@nextgensessions.com"]
     ];
     element.setInnerContent(links.map(([label, href]) =>

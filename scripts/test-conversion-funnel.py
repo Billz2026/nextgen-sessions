@@ -13,7 +13,6 @@ for token in (
     "data-ngs-conversion",
     "youtube-subscribe",
     "tiktok-follow",
-    "instagram-follow",
     "funnel_listen",
     "youtube_subscribe_click",
     "social_follow_click",

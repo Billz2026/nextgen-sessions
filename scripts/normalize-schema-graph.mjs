@@ -127,7 +127,6 @@ function organization() {
     sameAs: [
       "https://www.youtube.com/@NextGenSessions",
       "https://www.tiktok.com/@nextgensessions",
-      "https://www.instagram.com/next.gensessions/",
     ],
     description: "Independent multi-artist music network releasing original UK rap, hip-hop, dancehall, reggae, R&B and global sounds.",
   };

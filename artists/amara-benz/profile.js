@@ -11,8 +11,8 @@ window.NGS_ARTIST_PROFILES = Object.assign(window.NGS_ARTIST_PROFILES || {}, {
     "Christmas Comes Alive introduces her festive sound to the NextGen Sessions catalogue."
   ],
   "imageKey": "amara-benz",
-  "imageAlt": "Amara Benz – Christmas Comes Alive cover artwork",
-  "imagePosition": "25% 20%",
+  "imageAlt": "Amara Benz portrait",
+  "imagePosition": "50% 38%",
   "catalogueAliases": [
     "Amara Benz"
   ],

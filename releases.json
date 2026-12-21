@@ -5,8 +5,8 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-16T19:40:18.296674Z",
-  "total": 127,
+  "generatedAt": "2026-12-21T18:15:14.508621Z",
+  "total": 128,
   "counts": {
     "US Drill": 1,
     "Dancehall": 41,
@@ -19,10 +19,22 @@
     "Late Night Afro": 4,
     "Late Night Vibes": 0,
     "Arabic": 1,
-    "Pop": 1
+    "Pop": 2
   },
   "verifiedExtras": 2,
   "releases": [
+    {
+      "id": "OtnCvGspkFI",
+      "contentType": "full-release",
+      "artist": "Amara Benz",
+      "title": "Christmas Comes Alive",
+      "group": "Pop",
+      "published": "2026-12-21T18:00:31Z",
+      "durationSeconds": 319,
+      "rawTitle": "Amara Benz – Christmas Comes Alive  | Pop 2026 | NextGen Sessions",
+      "slug": "amara-benz-christmas-comes-alive",
+      "url": "/releases/amara-benz-christmas-comes-alive/"
+    },
     {
       "id": "kVZYszERTBM",
       "contentType": "full-release",

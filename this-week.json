@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T17:16:15.998Z",
+  "generatedAt": "2026-12-21T18:15:18.176Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-21",
   "weekEnd": "2026-12-27",
@@ -12,29 +12,16 @@
       "title": "Christmas Comes Alive",
       "genre": "Pop",
       "artistUrl": "/artists/amara-benz/",
+      "releaseUrl": "/releases/amara-benz-christmas-comes-alive/",
       "dateLocal": "2026-12-21",
       "dateLabel": "MON 21 DEC",
       "longDate": "Monday, 21 December 2026",
       "timeLocal": "18:00",
       "releaseAt": "2026-12-21T18:00:00.000Z",
-      "status": "upcoming",
-      "image": "/assets/artists/amara-benz-portrait.webp",
+      "status": "live",
+      "image": "/api/release-image?id=OtnCvGspkFI&size=card",
       "source": "schedule"
     }
   ],
-  "nextUp": {
-    "artist": "Amara Benz",
-    "artistSlug": "amara-benz",
-    "title": "Christmas Comes Alive",
-    "genre": "Pop",
-    "artistUrl": "/artists/amara-benz/",
-    "dateLocal": "2026-12-21",
-    "dateLabel": "MON 21 DEC",
-    "longDate": "Monday, 21 December 2026",
-    "timeLocal": "18:00",
-    "releaseAt": "2026-12-21T18:00:00.000Z",
-    "status": "upcoming",
-    "image": "/assets/artists/amara-benz-portrait.webp",
-    "source": "schedule"
-  }
+  "nextUp": null
 }

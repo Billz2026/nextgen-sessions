@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-21T17:06:57.872Z",
+  "generatedAt": "2026-12-21T18:15:18.309Z",
   "total": 185,
   "counts": {
     "artists": 37,
     "releases": 128,
     "genres": 8,
     "mixes": 12,
-    "upcomingReleases": 1
+    "upcomingReleases": 0
   },
   "items": [
     {
@@ -451,6 +451,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Christmas Comes Alive",
+      "subtitle": "Amara Benz",
+      "description": "Pop · 2026-12-21",
+      "url": "/releases/amara-benz-christmas-comes-alive/",
+      "date": "2026-12-21T18:00:31Z",
+      "keywords": [
+        "Amara Benz",
+        "Pop",
+        "Amara Benz – Christmas Comes Alive  | Pop 2026 | NextGen Sessions",
+        "Christmas Comes Alive"
       ]
     },
     {
@@ -2559,24 +2573,6 @@
         "UK Rap Mashup 2 – In The Endz",
         "Play UK Rap Mashup 2 – In The Endz, a 37-minute full UK rap mix from NextGen Sessions released in September 2026.",
         "uk rap mashup series 2"
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Christmas Comes Alive",
-      "subtitle": "Amara Benz · Upcoming",
-      "description": "Monday, 21 December 2026 · 18:00 UK time. Release page activates after the public catalogue confirms the track.",
-      "url": "/artists/amara-benz/",
-      "date": "2026-12-21T18:00:00.000Z",
-      "status": "upcoming",
-      "source": "release-schedule",
-      "keywords": [
-        "Amara Benz",
-        "Christmas Comes Alive",
-        "upcoming",
-        "coming soon",
-        "new release",
-        "Monday, 21 December 2026"
       ]
     }
   ]

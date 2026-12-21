@@ -1,10 +1,40 @@
 {
-  "generatedAt": "2026-12-21T01:57:20.815Z",
+  "generatedAt": "2026-12-21T17:06:57.785Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-21",
   "weekEnd": "2026-12-27",
   "weekLabel": "21–27 December 2026",
-  "mode": "empty",
-  "items": [],
-  "nextUp": null
+  "mode": "week",
+  "items": [
+    {
+      "artist": "Amara Benz",
+      "artistSlug": "amara-benz",
+      "title": "Christmas Comes Alive",
+      "genre": "Pop",
+      "artistUrl": "/artists/amara-benz/",
+      "dateLocal": "2026-12-21",
+      "dateLabel": "MON 21 DEC",
+      "longDate": "Monday, 21 December 2026",
+      "timeLocal": "18:00",
+      "releaseAt": "2026-12-21T18:00:00.000Z",
+      "status": "upcoming",
+      "image": "/assets/artists/amara-benz-cover.jpg",
+      "source": "schedule"
+    }
+  ],
+  "nextUp": {
+    "artist": "Amara Benz",
+    "artistSlug": "amara-benz",
+    "title": "Christmas Comes Alive",
+    "genre": "Pop",
+    "artistUrl": "/artists/amara-benz/",
+    "dateLocal": "2026-12-21",
+    "dateLabel": "MON 21 DEC",
+    "longDate": "Monday, 21 December 2026",
+    "timeLocal": "18:00",
+    "releaseAt": "2026-12-21T18:00:00.000Z",
+    "status": "upcoming",
+    "image": "/assets/artists/amara-benz-cover.jpg",
+    "source": "schedule"
+  }
 }

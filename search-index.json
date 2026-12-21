@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T19:52:19.376Z",
+  "generatedAt": "2026-12-21T17:06:57.872Z",
   "total": 185,
   "counts": {
     "artists": 37,
@@ -31,6 +31,18 @@
         "Alonzo Ray",
         "West Coast Hip-Hop",
         "Soulful hip-hop with mature writing and a cinematic finish."
+      ]
+    },
+    {
+      "type": "artist",
+      "title": "Amara Benz",
+      "subtitle": "Pop",
+      "description": "Melodic pop with expressive vocals and uplifting seasonal songwriting.",
+      "url": "/artists/amara-benz/",
+      "keywords": [
+        "Amara Benz",
+        "Pop",
+        "Melodic pop with expressive vocals and uplifting seasonal songwriting."
       ]
     },
     {
@@ -2547,18 +2559,6 @@
         "UK Rap Mashup 2 – In The Endz",
         "Play UK Rap Mashup 2 – In The Endz, a 37-minute full UK rap mix from NextGen Sessions released in September 2026.",
         "uk rap mashup series 2"
-      ]
-    },
-    {
-      "type": "artist",
-      "title": "Amara Benz",
-      "subtitle": "Pop",
-      "description": "Melodic pop with expressive vocals and uplifting seasonal songwriting.",
-      "url": "/artists/amara-benz/",
-      "keywords": [
-        "Amara Benz",
-        "Pop",
-        "Melodic pop with expressive vocals and uplifting seasonal songwriting."
       ]
     },
     {

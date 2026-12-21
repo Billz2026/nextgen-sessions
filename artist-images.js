@@ -1,4 +1,5 @@
 window.NGS_ARTIST_IMAGES = {
+  "amara-benz": { src: "/assets/artists/amara-benz-cover.jpg", portrait: "/assets/artists/amara-benz-cover.jpg", fallback: "/assets/artists/amara-benz-cover.jpg", position: "25% 20%" },
   "brix-knox": { src: "/assets/artists/brix-knox-portrait.webp", portrait: "/assets/artists/brix-knox-portrait.webp", fallback: "/assets/artists/brix-knox-portrait.webp", position: "50% 25%" },
   // The portrait file is added separately before the artist becomes public.
   "dean-lawson": {

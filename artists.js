@@ -256,6 +256,13 @@ window.NGS_ARTISTS = [
     "genre": "US Drill",
     "summary": "US Drill with hard-hitting rhythms, dark production and direct rap delivery.",
     "featured": false
+  },
+  {
+    "name": "Amara Benz",
+    "slug": "amara-benz",
+    "genre": "Pop",
+    "summary": "Melodic pop with expressive vocals and uplifting seasonal songwriting.",
+    "featured": false
   }
 ];
 

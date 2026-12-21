@@ -10,6 +10,15 @@
       "timezone": "Europe/London",
       "artistPath": "/artists/zion-daley/",
       "releaseSlug": "zion-daley-where-we-live"
+    },
+    {
+      "artist": "Amara Benz",
+      "title": "Christmas Comes Alive",
+      "group": "Pop",
+      "releaseLocal": "2026-12-21T18:00:00",
+      "timezone": "Europe/London",
+      "artistPath": "/artists/amara-benz/",
+      "releaseSlug": "amara-benz-christmas-comes-alive"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-21T18:15:18.309Z",
-  "total": 185,
+  "generatedAt": "2026-12-23T20:07:46.907Z",
+  "total": 186,
   "counts": {
     "artists": 37,
-    "releases": 128,
+    "releases": 129,
     "genres": 8,
     "mixes": 12,
     "upcomingReleases": 0
@@ -451,6 +451,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Christmas Like We Used To",
+      "subtitle": "Omari V",
+      "description": "Lovers Rock · 2026-12-23",
+      "url": "/releases/omari-v-christmas-like-we-used-to/",
+      "date": "2026-12-23T18:00:12Z",
+      "keywords": [
+        "Omari V",
+        "Lovers Rock",
+        "Omari V – Christmas Like We Used To | Lovers Rock 2026 | NextGen Sessions",
+        "Christmas Like We Used To"
       ]
     },
     {

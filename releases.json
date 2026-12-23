@@ -5,8 +5,8 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-21T18:15:14.508621Z",
-  "total": 128,
+  "generatedAt": "2026-12-23T20:07:43.933143Z",
+  "total": 129,
   "counts": {
     "US Drill": 1,
     "Dancehall": 41,
@@ -14,7 +14,7 @@
     "UK Rap & Grime": 24,
     "Hip-Hop / G-Funk": 25,
     "Asian": 9,
-    "Lovers Rock": 8,
+    "Lovers Rock": 9,
     "R&B & Soul": 10,
     "Late Night Afro": 4,
     "Late Night Vibes": 0,
@@ -23,6 +23,18 @@
   },
   "verifiedExtras": 2,
   "releases": [
+    {
+      "id": "kH2m71sftRQ",
+      "contentType": "full-release",
+      "artist": "Omari V",
+      "title": "Christmas Like We Used To",
+      "group": "Lovers Rock",
+      "published": "2026-12-23T18:00:12Z",
+      "durationSeconds": 377,
+      "rawTitle": "Omari V – Christmas Like We Used To | Lovers Rock 2026 | NextGen Sessions",
+      "slug": "omari-v-christmas-like-we-used-to",
+      "url": "/releases/omari-v-christmas-like-we-used-to/"
+    },
     {
       "id": "OtnCvGspkFI",
       "contentType": "full-release",

@@ -7,8 +7,8 @@
     "genericMixTitlesAllowed": true,
     "albumsAllowed": false
   },
-  "generatedAt": "2026-12-18T19:52:18.943765Z",
-  "total": 16,
+  "generatedAt": "2026-12-24T20:54:25.545225Z",
+  "total": 17,
   "counts": {
     "grime": 1,
     "hip-hop": 2,
@@ -16,7 +16,7 @@
     "dancehall": 4,
     "summer": 1,
     "bhangra": 2,
-    "other": 4
+    "other": 5
   },
   "mixes": [
     {
@@ -1261,6 +1261,61 @@
         }
       ],
       "thumbnail": "https://i.ytimg.com/vi/CTIGbQA9KHM/hqdefault.jpg"
+    },
+    {
+      "id": "g0o7eKLTxJo",
+      "contentType": "long-mix",
+      "collection": "other",
+      "title": "The Christmas Collection 2026",
+      "label": "Full-length mix",
+      "name": "NextGen Mix",
+      "sequence": 0,
+      "published": "2026-12-24T18:00:18Z",
+      "durationSeconds": 3029,
+      "rawTitle": "The Christmas Collection 2026 | Special Mix 2026 | NextGen Sessions",
+      "tracks": [
+        {
+          "start": 0,
+          "title": "Dean Lawson – Christmas Never Felt So Good"
+        },
+        {
+          "start": 370,
+          "title": "Voss Carter – Christmas Is Calling Me Home"
+        },
+        {
+          "start": 649,
+          "title": "Keisha – Christmas Deh Yah"
+        },
+        {
+          "start": 893,
+          "title": "Alia Bleu – Under the Christmas Lights"
+        },
+        {
+          "start": 1213,
+          "title": "Marlo Saint – Come Through This Christmas"
+        },
+        {
+          "start": 1455,
+          "title": "Omari V – Christmas Like We Used To"
+        },
+        {
+          "start": 1825,
+          "title": "Kemarco – Wi Mek It To Christmas"
+        },
+        {
+          "start": 2162,
+          "title": "Zara Veli – Christmas Looks Good on Me"
+        },
+        {
+          "start": 2434,
+          "title": "Renz Cole – Christmas Hits Different"
+        },
+        {
+          "start": 2710,
+          "title": "Amara Benz – Christmas Comes Alive"
+        }
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/g0o7eKLTxJo/hqdefault.jpg"
     }
   ]
 }

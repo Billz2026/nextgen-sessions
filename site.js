@@ -25,7 +25,7 @@
   let latestPlayerLoaded = false;
 
   // HOMEPAGE:AUTO-FALLBACK:START
-  const FALLBACK_LATEST = {"id":"kH2m71sftRQ","contentType":"full-release","title":"Omari V – Christmas Like We Used To","artist":"Omari V","trackTitle":"Christmas Like We Used To","group":"Lovers Rock","published":"2026-12-23T18:00:12Z","url":"/releases/omari-v-christmas-like-we-used-to/"};
+  const FALLBACK_LATEST = {"id":"g0o7eKLTxJo","contentType":"long-mix","title":"The Christmas Collection 2026","published":"2026-12-24T18:00:18Z","url":"/mixes/","durationSeconds":3029};
 
   const FALLBACK_RELEASES = [
     {"id":"kH2m71sftRQ","contentType":"full-release","title":"Omari V – Christmas Like We Used To","artist":"Omari V","trackTitle":"Christmas Like We Used To","group":"Lovers Rock","published":"2026-12-23T18:00:12Z","url":"/releases/omari-v-christmas-like-we-used-to/"},

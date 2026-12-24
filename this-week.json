@@ -1,11 +1,28 @@
 {
-  "generatedAt": "2026-12-23T20:07:46.800Z",
+  "generatedAt": "2026-12-24T20:54:29.583Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-21",
   "weekEnd": "2026-12-27",
   "weekLabel": "21–27 December 2026",
   "mode": "week",
   "items": [
+    {
+      "artist": "NextGen Sessions",
+      "artistSlug": "",
+      "title": "The Christmas Collection 2026",
+      "genre": "NextGen Special Mixes",
+      "contentType": "long-mix",
+      "artistUrl": "/mixes/",
+      "releaseUrl": "/mixes/",
+      "dateLocal": "2026-12-24",
+      "dateLabel": "THU 24 DEC",
+      "longDate": "Thursday, 24 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-24T18:00:18.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=g0o7eKLTxJo&size=card",
+      "source": "mix-catalogue"
+    },
     {
       "artist": "Omari V",
       "artistSlug": "omari-v",

@@ -5,14 +5,14 @@
     "minimumDurationSeconds": 75,
     "shortsAllowed": false
   },
-  "generatedAt": "2026-12-23T20:07:43.933143Z",
-  "total": 129,
+  "generatedAt": "2026-12-28T19:50:04.764247Z",
+  "total": 130,
   "counts": {
     "US Drill": 1,
     "Dancehall": 41,
     "Reggae": 3,
     "UK Rap & Grime": 24,
-    "Hip-Hop / G-Funk": 25,
+    "Hip-Hop / G-Funk": 26,
     "Asian": 9,
     "Lovers Rock": 9,
     "R&B & Soul": 10,
@@ -23,6 +23,19 @@
   },
   "verifiedExtras": 2,
   "releases": [
+    {
+      "id": "4FTCh2xYm6c",
+      "contentType": "full-release",
+      "artist": "Jay Starks",
+      "title": "Talk Slick",
+      "group": "Hip-Hop / G-Funk",
+      "published": "2026-12-28T18:00:27Z",
+      "durationSeconds": 283,
+      "rawTitle": "Jay Starks – Talk Slick | Hip-Hop 2026 | NextGen Sessions",
+      "discoverySource": "public-channel-upload",
+      "slug": "jay-starks-talk-slick",
+      "url": "/releases/jay-starks-talk-slick/"
+    },
     {
       "id": "kH2m71sftRQ",
       "contentType": "full-release",

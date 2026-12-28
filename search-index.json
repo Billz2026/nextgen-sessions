@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-24T20:54:28.671Z",
-  "total": 186,
+  "generatedAt": "2026-12-28T19:50:07.188Z",
+  "total": 187,
   "counts": {
     "artists": 37,
-    "releases": 129,
+    "releases": 130,
     "genres": 8,
     "mixes": 12,
     "upcomingReleases": 0
@@ -451,6 +451,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Talk Slick",
+      "subtitle": "Jay Starks",
+      "description": "Hip-Hop / G-Funk · 2026-12-28",
+      "url": "/releases/jay-starks-talk-slick/",
+      "date": "2026-12-28T18:00:27Z",
+      "keywords": [
+        "Jay Starks",
+        "Hip-Hop / G-Funk",
+        "Jay Starks – Talk Slick | Hip-Hop 2026 | NextGen Sessions",
+        "Talk Slick"
       ]
     },
     {

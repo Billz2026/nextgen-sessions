@@ -25,15 +25,15 @@
   let latestPlayerLoaded = false;
 
   // HOMEPAGE:AUTO-FALLBACK:START
-  const FALLBACK_LATEST = {"id":"g0o7eKLTxJo","contentType":"long-mix","title":"The Christmas Collection 2026","published":"2026-12-24T18:00:18Z","url":"/mixes/","durationSeconds":3029};
+  const FALLBACK_LATEST = {"id":"4FTCh2xYm6c","contentType":"full-release","title":"Jay Starks – Talk Slick","artist":"Jay Starks","trackTitle":"Talk Slick","group":"Hip-Hop / G-Funk","published":"2026-12-28T18:00:27Z","url":"/releases/jay-starks-talk-slick/"};
 
   const FALLBACK_RELEASES = [
+    {"id":"4FTCh2xYm6c","contentType":"full-release","title":"Jay Starks – Talk Slick","artist":"Jay Starks","trackTitle":"Talk Slick","group":"Hip-Hop / G-Funk","published":"2026-12-28T18:00:27Z","url":"/releases/jay-starks-talk-slick/"},
     {"id":"kH2m71sftRQ","contentType":"full-release","title":"Omari V – Christmas Like We Used To","artist":"Omari V","trackTitle":"Christmas Like We Used To","group":"Lovers Rock","published":"2026-12-23T18:00:12Z","url":"/releases/omari-v-christmas-like-we-used-to/"},
     {"id":"OtnCvGspkFI","contentType":"full-release","title":"Amara Benz – Christmas Comes Alive","artist":"Amara Benz","trackTitle":"Christmas Comes Alive","group":"Pop","published":"2026-12-21T18:00:31Z","url":"/releases/amara-benz-christmas-comes-alive/"},
     {"id":"kVZYszERTBM","contentType":"full-release","title":"Ravi Heer – Dil Mangda","artist":"Ravi Heer","trackTitle":"Dil Mangda","group":"Asian","published":"2026-12-16T18:00:18Z","url":"/releases/ravi-heer-dil-mangda/"},
     {"id":"7Tc9qH7MqGc","contentType":"full-release","title":"Reiss – Scenes They'll Never See","artist":"Reiss","trackTitle":"Scenes They'll Never See","group":"UK Rap & Grime","published":"2026-12-14T18:00:01Z","url":"/releases/reiss-scenes-theyll-never-see/"},
-    {"id":"X5OGlFlVLBE","contentType":"full-release","title":"Renz Cole – Still Got Smoke","artist":"Renz Cole","trackTitle":"Still Got Smoke","group":"UK Rap & Grime","published":"2026-12-09T18:00:39Z","url":"/releases/renz-cole-still-got-smoke/"},
-    {"id":"mX4vYtoe1gs","contentType":"full-release","title":"Rudii Marka – Evil Can't Catch Mi","artist":"Rudii Marka","trackTitle":"Evil Can't Catch Mi","group":"Dancehall","published":"2026-12-07T18:00:31Z","url":"/releases/rudii-marka-evil-cant-catch-mi/"}
+    {"id":"X5OGlFlVLBE","contentType":"full-release","title":"Renz Cole – Still Got Smoke","artist":"Renz Cole","trackTitle":"Still Got Smoke","group":"UK Rap & Grime","published":"2026-12-09T18:00:39Z","url":"/releases/renz-cole-still-got-smoke/"}
   ];
   // HOMEPAGE:AUTO-FALLBACK:END
 

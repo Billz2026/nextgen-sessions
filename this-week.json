@@ -1,10 +1,27 @@
 {
-  "generatedAt": "2026-12-28T00:03:24.013Z",
+  "generatedAt": "2026-12-28T19:50:07.092Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-28",
   "weekEnd": "2027-01-03",
   "weekLabel": "28 December 2026–3 January 2027",
-  "mode": "empty",
-  "items": [],
+  "mode": "week",
+  "items": [
+    {
+      "artist": "Jay Starks",
+      "artistSlug": "jay-starks",
+      "title": "Talk Slick",
+      "genre": "Hip-Hop / G-Funk",
+      "artistUrl": "/artists/jay-starks/",
+      "releaseUrl": "/releases/jay-starks-talk-slick/",
+      "dateLocal": "2026-12-28",
+      "dateLabel": "MON 28 DEC",
+      "longDate": "Monday, 28 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-28T18:00:27.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=4FTCh2xYm6c&size=card",
+      "source": "catalogue"
+    }
+  ],
   "nextUp": null
 }

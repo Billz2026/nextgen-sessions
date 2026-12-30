@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T19:50:07.188Z",
-  "total": 187,
+  "generatedAt": "2026-12-30T21:11:50.126Z",
+  "total": 188,
   "counts": {
     "artists": 37,
-    "releases": 130,
+    "releases": 131,
     "genres": 8,
     "mixes": 12,
     "upcomingReleases": 0
@@ -451,6 +451,20 @@
         "Zion Daley",
         "Reggae",
         "Straight reggae with grounded Jamaican street perspective, conscious writing and heavyweight roots energy."
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Jay’s Side of Town",
+      "subtitle": "Voss Carter",
+      "description": "Hip-Hop / G-Funk · 2026-12-30",
+      "url": "/releases/voss-carter-jays-side-of-town/",
+      "date": "2026-12-30T18:00:22Z",
+      "keywords": [
+        "Voss Carter",
+        "Hip-Hop / G-Funk",
+        "Voss Carter – Jay’s Side of Town | HipHop 2026 | NextGen Sessions",
+        "Jay’s Side of Town"
       ]
     },
     {

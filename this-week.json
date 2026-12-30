@@ -1,11 +1,27 @@
 {
-  "generatedAt": "2026-12-28T19:50:07.092Z",
+  "generatedAt": "2026-12-30T21:11:49.970Z",
   "timezone": "Europe/London",
   "weekStart": "2026-12-28",
   "weekEnd": "2027-01-03",
   "weekLabel": "28 December 2026–3 January 2027",
   "mode": "week",
   "items": [
+    {
+      "artist": "Voss Carter",
+      "artistSlug": "voss-carter",
+      "title": "Jay’s Side of Town",
+      "genre": "Hip-Hop / G-Funk",
+      "artistUrl": "/artists/voss-carter/",
+      "releaseUrl": "/releases/voss-carter-jays-side-of-town/",
+      "dateLocal": "2026-12-30",
+      "dateLabel": "WED 30 DEC",
+      "longDate": "Wednesday, 30 December 2026",
+      "timeLocal": "",
+      "releaseAt": "2026-12-30T18:00:22.000Z",
+      "status": "live",
+      "image": "/api/release-image?id=SjLPfJdBGI8&size=card",
+      "source": "catalogue"
+    },
     {
       "artist": "Jay Starks",
       "artistSlug": "jay-starks",

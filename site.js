@@ -25,7 +25,7 @@
   let latestPlayerLoaded = false;
 
   // HOMEPAGE:AUTO-FALLBACK:START
-  const FALLBACK_LATEST = {"id":"SjLPfJdBGI8","contentType":"full-release","title":"Voss Carter – Jay’s Side of Town","artist":"Voss Carter","trackTitle":"Jay’s Side of Town","group":"Hip-Hop / G-Funk","published":"2026-12-30T18:00:22Z","url":"/releases/voss-carter-jays-side-of-town/"};
+  const FALLBACK_LATEST = {"id":"eHd0fMfmzCE","contentType":"album","title":"Jay Starks x Voss Carter – THE OG PROJECT (Full Album)","artist":"Jay Starks x Voss Carter","trackTitle":"THE OG PROJECT","published":"2027-01-01T18:00:15Z","url":"/mixes/full-albums/"};
 
   const FALLBACK_RELEASES = [
     {"id":"SjLPfJdBGI8","contentType":"full-release","title":"Voss Carter – Jay’s Side of Town","artist":"Voss Carter","trackTitle":"Jay’s Side of Town","group":"Hip-Hop / G-Funk","published":"2026-12-30T18:00:22Z","url":"/releases/voss-carter-jays-side-of-town/"},

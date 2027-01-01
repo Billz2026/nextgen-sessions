@@ -1,16 +1,16 @@
 {
   "source": "verified-youtube-channel-uploads",
   "policy": "full-length-standard-title-no-shorts",
-  "generatedAt": "2026-12-30T23:08:51.601580Z",
+  "generatedAt": "2027-01-01T21:01:15.115127Z",
   "latest": {
-    "id": "SjLPfJdBGI8",
-    "contentType": "full-release",
-    "artist": "Voss Carter",
-    "title": "Jay’s Side of Town",
-    "rawTitle": "Voss Carter – Jay’s Side of Town | HipHop 2026 | NextGen Sessions",
-    "published": "2026-12-30T18:00:22Z",
-    "durationSeconds": 326,
-    "url": "/releases/",
+    "id": "eHd0fMfmzCE",
+    "contentType": "album",
+    "artist": "Jay Starks x Voss Carter",
+    "title": "THE OG PROJECT (Full Album)",
+    "rawTitle": "Jay Starks x Voss Carter – THE OG PROJECT (Full Album) | NextGen Sessions 2027",
+    "published": "2027-01-01T18:00:15Z",
+    "durationSeconds": 3285,
+    "url": "/mixes/full-albums/",
     "discoverySource": "youtube-channel-feed"
   }
 }
